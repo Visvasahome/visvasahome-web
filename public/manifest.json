@@ -1,0 +1,16 @@
+{
+  "short_name": "VisvasaHome",
+  "name": "Visvasa Home - Instant Home Services & House Help",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192 512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#F7F7F8",
+  "theme_color": "#0E1DC7",
+  "display": "standalone",
+  "orientation": "portrait"
+}

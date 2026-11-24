@@ -1,0 +1,7 @@
+.services-section { padding:4rem 2rem; background:var(--bg-page); }
+.section-title { font-size:2rem; margin-bottom:2rem; text-align:center; color:var(--ink-0); }
+.services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; }
+.service-card { background:var(--surface); border:1px solid var(--border); padding:1.5rem; border-radius:0.75rem; box-shadow:var(--shadow-sm); text-align:center; }
+.service-icon { color:var(--primary); margin-bottom:0.5rem; }
+.service-title { font-size:1.25rem; margin:0.5rem 0; color:var(--ink-0); font-weight:700; }
+.service-desc { color:var(--ink-4); font-size:0.9rem; }

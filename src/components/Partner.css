@@ -1,0 +1,4 @@
+.partner-section { padding:4rem 2rem; background:var(--bg-page); }
+.section-title { font-size:2rem; margin-bottom:2rem; text-align:center; color:var(--ink-0); }
+.partner-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:2rem; }
+.partner-card img { max-width:100px; filter:brightness(0) invert(1); }
