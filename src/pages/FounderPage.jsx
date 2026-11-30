@@ -9,12 +9,9 @@ import {
   CheckCircle2,
   Award,
   Quote,
-  Building2,
   Clock,
   Heart,
-  ArrowRight,
-  TrendingUp,
-  MapPin
+  ArrowRight
 } from 'lucide-react';
 import founderImg from '../assets/founder_kunal.jpg';
 
@@ -416,13 +413,13 @@ export default function FounderPage() {
         <div style={{
           background: 'var(--surface)',
           borderRadius: '28px',
-          padding: '56px 44px',
+          padding: 'clamp(24px, 5vw, 56px) clamp(18px, 4vw, 44px)',
           border: '1px solid #D6D8E0',
           boxShadow: '0 16px 40px rgba(0,0,0,0.04)',
           position: 'relative'
         }}>
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid #E8E9EE', paddingBottom: '24px', marginBottom: '32px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', borderBottom: '1px solid #E8E9EE', paddingBottom: '24px', marginBottom: '32px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'var(--primary-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary)' }}>
                 <Quote size={20} />
@@ -735,7 +732,7 @@ export default function FounderPage() {
         <div style={{
           background: 'linear-gradient(135deg, var(--ink-0) 0%, var(--primary-dark) 100%)',
           borderRadius: '28px',
-          padding: '56px 36px',
+          padding: 'clamp(28px, 5vw, 56px) clamp(18px, 4vw, 36px)',
           color: 'white',
           textAlign: 'center',
           boxShadow: 'var(--shadow-lg)'

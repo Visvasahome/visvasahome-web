@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, ArrowRight, CheckCircle2, Clock } from 'lucide-react';
+import { MapPin, CheckCircle2, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO.jsx';
 
@@ -39,7 +39,7 @@ export default function CitiesPage() {
   return (
     <div className="page-container" style={{ padding: 'clamp(36px, 6vw, 64px) clamp(16px, 4vw, 24px) 80px', maxWidth: '1000px', margin: '0 auto', minHeight: '80vh' }}>
       <SEO
-        title="Service Areas &amp; Localities in Jaipur | Visvasa Home"
+        title="Service Areas & Localities in Jaipur | Visvasa Home"
         description="15-minute home service availability across Jaipur: Vaishali Nagar, Mansarovar, Malviya Nagar, C-Scheme, Raja Park, Jagatpura, and all residential zones."
         canonical="/cities"
         keywords="home service Jaipur areas, maid service Vaishali Nagar, house cleaning Mansarovar, deep cleaning Malviya Nagar, Raja Park, C-Scheme"

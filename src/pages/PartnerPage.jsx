@@ -8,7 +8,6 @@ import {
 } from 'lucide-react';
 import Api from '../api/apiClient.js';
 import logoUrl from '../assets/logo.svg';
-import footerLogoUrl from '../assets/visvasahome_footer.svg';
 
 import { partnerContentByLang } from '../data/partnerTranslations.js';
 
@@ -215,14 +214,15 @@ export default function PartnerPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim() || !locality) {
-      setError('Please fill your name, phone number, and select locality');
+    const cleanPhone = phone.replace(/\D/g, '');
+    if (!name.trim() || cleanPhone.length !== 10 || !locality) {
+      setError('Please enter your full name, a valid 10-digit mobile number, and select a locality');
       return;
     }
     setIsSubmitting(true);
     setError('');
     try {
-      const res = await Api.applyPartner({ name: name.trim(), phone: phone.trim(), gender, locality });
+      const res = await Api.applyPartner({ name: name.trim(), phone: cleanPhone, gender, locality });
       if (res && (res.success || res.status === 200)) {
         setIsSubmitted(true);
       } else {
@@ -397,7 +397,8 @@ export default function PartnerPage() {
                             type="tel"
                             placeholder="10-digit number"
                             value={phone}
-                            onChange={e => setPhone(e.target.value)}
+                            maxLength={10}
+                            onChange={e => setPhone(e.target.value.replace(/\D/g, ''))}
                             onFocus={() => setFocusedField('phone')}
                             onBlur={() => setFocusedField(null)}
                             required

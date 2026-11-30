@@ -3,10 +3,9 @@ import SEO from '../components/SEO.jsx';
 import { Link } from 'react-router-dom';
 import {
   Briefcase, GraduationCap, MapPin, Clock, DollarSign,
-  CheckCircle2, ArrowRight, Sparkles, Building2, Users,
-  Heart, Award, Send, Loader2, HelpCircle, Search, Rocket,
-  Flame, Coffee, Check, Smartphone, Database, Code, Globe,
-  Layout, Server, Cpu
+  CheckCircle2, ArrowRight,
+  Send, Loader2, HelpCircle, Search, Rocket,
+  Code
 } from 'lucide-react';
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -897,7 +896,7 @@ export default function CareersPage() {
                     What are you applying for? *
                   </label>
                   <div style={{
-                    display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8
+                    display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 8
                   }}>
                     <button
                       type="button"
@@ -1091,11 +1090,11 @@ export default function CareersPage() {
 
                   <div>
                     <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 800, color: 'var(--ink-2)', marginBottom: 5 }}>
-                      {appType === 'internship' ? 'Course & Year (e.g. B.Tech / BCA 3rd Year)' : 'When can you start?'}
+                      {appType === 'internship' ? 'Course & Year (e.g. B.Tech / BCA 3rd Year)' : 'Experience / Background'}
                     </label>
                     <input
                       type="text"
-                      placeholder={appType === 'internship' ? 'e.g. B.Tech CS (3rd Year) / MCA' : 'e.g. Immediately / Within 1 week'}
+                      placeholder={appType === 'internship' ? 'e.g. B.Tech CS (3rd Year) / MCA' : 'e.g. 1 yr React / Fresher'}
                       value={degreeOrExp}
                       onChange={e => setDegreeOrExp(e.target.value)}
                       style={{
@@ -1108,6 +1107,28 @@ export default function CareersPage() {
                       onBlur={e => e.currentTarget.style.borderColor = 'var(--border)'}
                     />
                   </div>
+                </div>
+
+                {/* 5b. Joining Availability */}
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 800, color: 'var(--ink-2)', marginBottom: 5 }}>
+                    When can you join?
+                  </label>
+                  <select
+                    value={availability}
+                    onChange={e => setAvailability(e.target.value)}
+                    style={{
+                      width: '100%', padding: '10px 12px',
+                      borderRadius: 8, border: '1.5px solid var(--border)',
+                      background: 'var(--bg-page)', color: 'var(--ink-0)',
+                      fontSize: '0.9rem', fontFamily: 'inherit', outline: 'none'
+                    }}
+                  >
+                    <option value="Immediate">Immediately</option>
+                    <option value="Within 1 week">Within 1 week</option>
+                    <option value="Within 2 weeks">Within 2 weeks</option>
+                    <option value="After exams / 1 month">After exams / Within 1 month</option>
+                  </select>
                 </div>
 
                 {/* 6. Resume Link & GitHub / Portfolio Link */}

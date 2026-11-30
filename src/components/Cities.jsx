@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { MapPin, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const jaipurLocalities = [

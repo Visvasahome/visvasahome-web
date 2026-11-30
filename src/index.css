@@ -5,12 +5,14 @@
   --sab: env(safe-area-inset-bottom, 0px);
   --sal: env(safe-area-inset-left, 0px);
   --sar: env(safe-area-inset-right, 0px);
+  --header-height: 72px;
   --primary: #0E1DC7;
   --primary-dark: #0A159E;
   --primary-light: #EEF0FF;
   --accent: #0E1DC7;
   --accent-light: #EEF0FF;
   --bg-page: #F7F7F8;
+  --bg-surface: #EEF0FF;
   --surface: #E8E9EE;
   --surface-card: #E8E9EE;
   --surface-hover: #DDDEE4;
@@ -81,6 +83,57 @@ img {
 
 .text-primary {
   color: var(--primary);
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-height, 72px) + 12px);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.svc-page-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #D6D8E0;
+  background: var(--surface);
+  color: #1B212C;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.svc-page-btn:hover:not(:disabled) {
+  background: #1B212C;
+  border-color: #1B212C;
+  color: #FFFFFF;
+}
+
+.svc-page-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.auth-mobile-logo {
+  display: none;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 900px) {
+  .auth-mobile-logo {
+    display: flex;
+  }
 }
 
 /* ── HEADER ─────────────────────────────────────────────────────────────── */
@@ -383,6 +436,7 @@ img {
 
 .mobile-drawer .nav-link {
   padding: 13px 0;
+  height: auto;
   border-bottom: 1px solid var(--border);
   font-size: 1rem;
   font-weight: 600;
@@ -442,6 +496,10 @@ img {
 @media (max-width: 1024px) {
   .desktop-nav {
     display: none;
+  }
+
+  .mobile-header-right {
+    display: flex !important;
   }
 
   .mobile-nav-btn {
@@ -745,51 +803,6 @@ img {
 
 .section-subtitle {
   font-size: 1.0625rem;
-  color: var(--ink-4);
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
-}
-
-.service-card {
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 22px 20px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  cursor: pointer;
-  transition: transform .2s, border-color .2s, box-shadow .2s;
-}
-
-.service-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--card-accent, var(--primary));
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--card-accent, var(--primary)) 15%, transparent);
-}
-
-.service-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.service-content h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.service-content p {
-  font-size: .8125rem;
   color: var(--ink-4);
 }
 
@@ -1683,10 +1696,6 @@ textarea {
     padding: 56px 16px;
   }
 
-  .services-grid {
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  }
-
   .features-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
@@ -1750,10 +1759,6 @@ textarea {
   .faq-section,
   .how-it-works-section {
     padding: 44px 16px;
-  }
-
-  .services-grid {
-    grid-template-columns: 1fr;
   }
 
   .features-grid {
@@ -1990,6 +1995,10 @@ textarea {
 
 /* 5. Standard Smartphones (<= 480px) */
 @media (max-width: 480px) {
+  :root {
+    --header-height: 60px;
+  }
+
   .header-container {
     padding: 0 16px;
     height: 60px;
@@ -1997,6 +2006,7 @@ textarea {
 
   .mobile-drawer {
     max-height: calc(100vh - 60px);
+    max-height: calc(100dvh - 60px);
   }
 
   .logo img {
@@ -2065,19 +2075,6 @@ textarea {
   .city-emoji {
     font-size: 1.5rem;
     margin-bottom: 0;
-  }
-
-  .service-card {
-    flex-direction: row;
-    text-align: left;
-    padding: 14px;
-    gap: 12px;
-  }
-
-  .service-icon {
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
   }
 
   .category-grid {
@@ -2306,10 +2303,14 @@ textarea {
   }
 
   .hero-wrapper div:has(> .star-rating),
-  .hero-wrapper div:has(> span[style*="LIVE IN JAIPUR"]) {
+  .hero-wrapper .hero-localities-wrap {
     display: flex;
     flex-direction: column;
     align-items: center;
+  }
+
+  .hero-wrapper .hero-localities-pills {
+    justify-content: center;
   }
 
   .hero-img-col {
@@ -2338,7 +2339,7 @@ textarea {
 }
 
 
-/* ── SERVICE DETAIL PAGE (PRONTO STYLE) ── */
+/* ── SERVICE DETAIL PAGE ── */
 .sd-breadcrumb {
   padding: 32px 0 16px;
   font-size: 0.88rem;
@@ -2774,6 +2775,10 @@ textarea {
 }
 
 @media (max-width: 768px) {
+  .sd-closing-section {
+    padding-bottom: 112px !important;
+  }
+
   .sd-mobile-sticky-bar {
     display: flex;
     position: fixed;

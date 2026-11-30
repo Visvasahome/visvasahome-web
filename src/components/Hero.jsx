@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Star, ArrowRight } from 'lucide-react';
 
 export default function Hero() {
@@ -104,8 +105,8 @@ export default function Hero() {
 
           {/* Request Link */}
           <div style={{ marginBottom: '22px' }}>
-            <a
-              href="#cities"
+            <Link
+              to="/cities"
               style={{
                 color: '#0E1DC7',
                 fontWeight: 700,
@@ -117,7 +118,7 @@ export default function Hero() {
               }}
             >
               Request VisvasaHome in your locality <ArrowRight size={15} />
-            </a>
+            </Link>
           </div>
 
           {/* App Store Download Badges */}
@@ -132,7 +133,10 @@ export default function Hero() {
           >
             {/* Google Play */}
             <a
-              href="#download"
+              href="https://play.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Get it on Google Play"
               style={{
                 background: '#000000',
                 color: '#FFFFFF',
@@ -161,7 +165,10 @@ export default function Hero() {
 
             {/* App Store */}
             <a
-              href="#download"
+              href="https://apple.com/app-store"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download on the App Store"
               style={{
                 background: '#000000',
                 color: '#FFFFFF',
@@ -187,7 +194,7 @@ export default function Hero() {
           </div>
 
           {/* Stars Rating */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '28px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '28px', flexWrap: 'wrap', justifyContent: 'inherit' }}>
             <div style={{ display: 'flex', gap: '3px', color: '#F59E0B' }}>
               {[1, 2, 3, 4, 5].map((i) => (
                 <Star key={i} size={15} fill="#F59E0B" color="#F59E0B" />
@@ -199,7 +206,7 @@ export default function Hero() {
           </div>
 
           {/* Live In Jaipur Localities */}
-          <div>
+          <div className="hero-localities-wrap">
             <div
               style={{
                 fontSize: '0.72rem',
@@ -212,7 +219,7 @@ export default function Hero() {
             >
               LIVE IN JAIPUR
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+            <div className="hero-localities-pills" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
               {localities.map((loc) => (
                 <span
                   key={loc}
@@ -230,8 +237,8 @@ export default function Hero() {
                   {loc}
                 </span>
               ))}
-              <a
-                href="/cities"
+              <Link
+                to="/cities"
                 style={{
                   fontSize: '0.84rem',
                   fontWeight: 700,
@@ -244,7 +251,7 @@ export default function Hero() {
                 }}
               >
                 + all Jaipur localities <ArrowRight size={14} />
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -263,11 +270,7 @@ export default function Hero() {
           className="hero-img-col"
         >
           <img
-            src="/visvasa_partner_hero.svg"
-            onError={(e) => {
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = '/visvasa_partner_hero.png';
-            }}
+            src="/visvasa_partner_hero.png"
             alt="Visvasahome Verified Partner"
             style={{
               maxHeight: '540px',

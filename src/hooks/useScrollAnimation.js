@@ -3,6 +3,8 @@
 export function useScrollAnimation(options = {}) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
+  const threshold = options.threshold ?? 0.1;
+  const rootMargin = options.rootMargin ?? "0px 0px -40px 0px";
 
   useEffect(() => {
     const el = ref.current;
@@ -14,11 +16,11 @@ export function useScrollAnimation(options = {}) {
           observer.disconnect();
         }
       },
-      { threshold: options.threshold || 0.1, rootMargin: options.rootMargin || "0px 0px -40px 0px" }
+      { threshold, rootMargin }
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold, rootMargin]);
 
   return [ref, isVisible];
 }

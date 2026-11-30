@@ -1,69 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, ShoppingCart, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { CATALOG, ALL_SERVICES_FLAT } from '../data/servicesData.js';
+import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
+import { ArrowRight, ShoppingCart, Loader2, AlertCircle, CheckCircle2, MapPin } from 'lucide-react';
+import { ALL_SERVICES_FLAT } from '../data/servicesData.js';
+import { SERVICE_SLUG_ALIASES, getServiceImage } from '../data/serviceImages.js';
 import { Api, getAuthToken, addToCart } from '../api/apiClient.js';
 import SEO from '../components/SEO.jsx';
-
-// Normalize URL slug or alias to catalog service ID
-const SLUG_ALIASES = {
-  'bathroom-surface-cleaning': 'bathroom-basic',
-  'bathroom-cleaning': 'bathroom-basic',
-  'bathroom-deep-clean': 'bathroom-deep',
-  'toilet-cleaning': 'toilet-deep',
-  'hourly-30-minutes-1-hour-90-minutes': 'hourly-1hr',
-  'hourly-bookings': 'hourly-1hr',
-  'fridge-surface-cleaning': 'fridge-cleaning',
-  'dusting': 'dusting-wiping',
-  'window': 'window-cleaning',
-  'balcony': 'balcony-cleaning',
-  'car-surface-cleaning': 'car-exterior-wash',
-  'complete-wardrobe-cleaning': 'wardrobe-cleaning',
-  'pre-party-express-clean': 'pre-party-clean',
-  'after-party-express-clean': 'after-party-clean',
-  'kitchen-cleaning': 'kitchen-surface-clean',
-  'kitchen-surface-cleaning': 'kitchen-surface-clean',
-  'fan': 'fan-cleaning',
-  'packing-unpacking': 'packing-unpacking',
-  'plant-care': 'plant-care',
-  'utensils': 'utensils',
-  'ironing-folding': 'ironing-folding',
-  'laundry': 'laundry',
-};
-
-// 3D Isometric illustration file mapping
-const SERVICE_IMAGES = {
-  'bathroom-basic': '/services/catalog/bathroom-cleaning.png',
-  'bathroom-deep': '/services/catalog/bathroom-cleaning.png',
-  'toilet-deep': '/services/catalog/bathroom-cleaning.png',
-  'hourly-1hr': '/services/catalog/hourly-bookings.png',
-  'hourly-30min': '/services/catalog/hourly-bookings.png',
-  'hourly-2hr': '/services/catalog/hourly-bookings.png',
-  'fridge-cleaning': '/services/catalog/fridge-cleaning.png',
-  'packing-unpacking': '/services/catalog/packing-unpacking.png',
-  'utensils': '/services/catalog/utensils.png',
-  'kitchen-prep': '/services/catalog/kitchen-prep.png',
-  'dusting-wiping': '/services/catalog/dusting-wiping.png',
-  'sweeping-mopping': '/services/catalog/sweeping-mopping.png',
-  'pre-party-clean': '/services/catalog/pre-party-clean.png',
-  'wardrobe-cleaning': '/services/catalog/wardrobe-cleaning.png',
-  'after-party-clean': '/services/catalog/after-party-clean.png',
-  'ironing-folding': '/services/catalog/ironing-folding.png',
-  'window-cleaning': '/services/catalog/window-cleaning.png',
-  'laundry': '/services/catalog/laundry.png',
-  'kitchen-surface-clean': '/services/catalog/kitchen-cleaning.png',
-  'balcony-cleaning': '/services/catalog/balcony-cleaning.png',
-  'fan-cleaning': '/services/catalog/fan-cleaning.png',
-  'kitchen-cabinet-cleaning': '/services/catalog/kitchen-cabinet-cleaning.png',
-  'plant-care': '/services/catalog/plant-care.png',
-  'car-exterior-wash': '/services/catalog/car-cleaning.png',
-  'ac-basic-service': '/services/catalog/ac-service.jpg',
-  'switch-socket-repair': '/services/catalog/electrician.jpg',
-  'tap-washer-repair': '/services/catalog/plumbing.jpg',
-  'cockroach-gel': '/services/catalog/pest-control.jpg',
-  'interior-painting': '/services/catalog/painting.jpg',
-  'facial-o3': '/services/catalog/salon.jpg',
-};
 
 // Tailored What's Included & Not Included for key services
 const SERVICE_SPECS = {
@@ -220,19 +161,21 @@ const RELATED_SERVICES = [
 export default function ServiceDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const passedService = location.state?.service || null;
 
   // Normalize ID (handle aliases like bathroom-surface-cleaning)
-  const normalizedId = SLUG_ALIASES[id] || id;
+  const normalizedId = SERVICE_SLUG_ALIASES[id] || id;
 
   // Search catalog for matching service
   const catalogService = ALL_SERVICES_FLAT.find(
     (s) => s.id === normalizedId || s.id === id || s.slug === id
-  );
+  ) || passedService;
 
-  // Fallback defaults
+  // Defaults
   const serviceName = catalogService?.name || (normalizedId === 'bathroom-basic' ? 'Bathroom Cleaning' : 'House Help Service');
   const servicePrice = catalogService?.price || 299;
-  const serviceImg = SERVICE_IMAGES[normalizedId] || catalogService?.img || '/services/catalog/bathroom-cleaning.png';
+  const serviceImg = getServiceImage(catalogService || { id: normalizedId });
 
   const specs = SERVICE_SPECS[normalizedId] || {
     tagline: catalogService?.desc || 'Professional house help service by verified VisvasaHome partner in Jaipur.',
@@ -250,24 +193,23 @@ export default function ServiceDetail() {
     ]
   };
 
-  // State for booking and cart
+  // State for booking, locality, and cart
+  const [selectedLocality, setSelectedLocality] = useState(JAIPUR_LOCALITIES[0].name);
   const [booked, setBooked] = useState(false);
   const [bookingId, setBookingId] = useState(null);
   const [bookingLoading, setBookingLoading] = useState(false);
   const [bookingError, setBookingError] = useState('');
   const [cartAdded, setCartAdded] = useState(false);
 
-  // Update page title
   useEffect(() => {
-    document.title = `${serviceName} - VisvasaHome house help in Jaipur`;
     window.scrollTo(0, 0);
-  }, [serviceName, normalizedId]);
+  }, [normalizedId]);
 
   const handleInstantBook = async () => {
     setBookingError('');
     const token = getAuthToken();
     if (!token) {
-      navigate('/login');
+      navigate('/login', { state: { from: location.pathname } });
       return;
     }
 
@@ -277,7 +219,7 @@ export default function ServiceDetail() {
         servicePackageId: catalogService?.id || normalizedId,
         is_instant: true,
         address: {
-          address_line: 'Vaishali Nagar, Jaipur, Rajasthan',
+          address_line: `${selectedLocality}, Jaipur, Rajasthan`,
           city: 'Jaipur',
           latitude: 26.9069,
           longitude: 75.7423
@@ -285,13 +227,13 @@ export default function ServiceDetail() {
       };
       const res = await Api.createBooking(payload);
       if (res.success || res.status === 201 || res.data?.id) {
-        const confirmedId = res.data?.id || `VH-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+        const confirmedId = res.data?.id || `VH-${Date.now().toString(36).slice(-6).toUpperCase()}`;
         setBookingId(confirmedId);
         setBooked(true);
       } else {
         setBookingError(res.error || 'Unable to place instant booking. Please try again.');
       }
-    } catch (err) {
+    } catch {
       setBookingError('Network error connecting to booking service.');
     } finally {
       setBookingLoading(false);
@@ -309,7 +251,6 @@ export default function ServiceDetail() {
     setTimeout(() => setCartAdded(false), 3500);
   };
 
-  
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -319,7 +260,7 @@ export default function ServiceDetail() {
     'provider': {
       '@type': 'LocalBusiness',
       'name': 'Visvasa Home',
-      'telephone': '+91-80005-59424',
+      'telephone': '+91-90575-67160',
       'address': {
         '@type': 'PostalAddress',
         'addressLocality': 'Jaipur',
@@ -438,9 +379,9 @@ export default function ServiceDetail() {
               Booking Confirmed #{bookingId ? bookingId.slice(0, 8).toUpperCase() : 'VH-CONFIRMED'}
             </h4>
             <p style={{ color: '#3A4253', fontSize: '0.95rem', margin: '0 0 16px', maxWidth: 440, marginInline: 'auto' }}>
-              Verified Pro arriving in ~15 minutes at your location in Jaipur. Pay cash or UPI after completion.
+              Verified Pro arriving in ~15 minutes at <strong>{selectedLocality}, Jaipur</strong>. Pay cash or UPI after completion.
             </p>
-            <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link to="/services" style={{ padding: '8px 20px', background: '#1B212C', color: '#FFF', borderRadius: 10, textDecoration: 'none', fontWeight: 600, fontSize: '0.9rem' }}>
                 Browse More Services
               </Link>
@@ -469,7 +410,10 @@ export default function ServiceDetail() {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', marginBottom: 20 }}>
                 {/* Google Play */}
                 <a
-                  href="#download"
+                  href="https://play.google.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Get it on Google Play"
                   style={{
                     background: '#000000',
                     color: '#FFFFFF',
@@ -498,7 +442,10 @@ export default function ServiceDetail() {
 
                 {/* App Store */}
                 <a
-                  href="#download"
+                  href="https://apple.com/app-store"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download on the App Store"
                   style={{
                     background: '#000000',
                     color: '#FFFFFF',
@@ -522,7 +469,7 @@ export default function ServiceDetail() {
                   </div>
                 </a>
 
-                {/* All 20 VisvasaHome services */}
+                {/* View all services */}
                 <Link
                   to="/services"
                   style={{
@@ -542,7 +489,7 @@ export default function ServiceDetail() {
                   onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#0E1DC7'; e.currentTarget.style.color = '#0E1DC7'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#D6D8E0'; e.currentTarget.style.color = '#1B212C'; }}
                 >
-                  All 20 VisvasaHome services &rarr;
+                  View all {ALL_SERVICES_FLAT.length}+ services &rarr;
                 </Link>
               </div>
 
@@ -552,12 +499,36 @@ export default function ServiceDetail() {
                 gap: 10,
                 alignItems: 'center',
                 flexWrap: 'wrap',
-                background: '#F7F7F8',
+                background: '#FFFFFF',
                 border: '1px solid #D6D8E0',
-                padding: '8px 12px',
-                borderRadius: 14
+                padding: '10px 12px',
+                borderRadius: 14,
+                boxShadow: '0 2px 10px rgba(27,33,44,0.04)'
               }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '0 6px' }}>
+                  <MapPin size={15} color="#0E1DC7" />
+                  <select
+                    aria-label="Select Jaipur locality"
+                    value={selectedLocality}
+                    onChange={(e) => setSelectedLocality(e.target.value)}
+                    style={{
+                      border: 'none',
+                      background: 'transparent',
+                      color: '#1B212C',
+                      fontWeight: 700,
+                      fontSize: '0.88rem',
+                      outline: 'none',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {JAIPUR_LOCALITIES.map((loc) => (
+                      <option key={loc.name} value={loc.name}>{loc.name}</option>
+                    ))}
+                  </select>
+                </div>
+
                 <button
+                  type="button"
                   onClick={handleInstantBook}
                   disabled={bookingLoading}
                   style={{
@@ -581,6 +552,7 @@ export default function ServiceDetail() {
                 </button>
 
                 <button
+                  type="button"
                   onClick={handleAddToCart}
                   style={{
                     background: '#E8E9EE',
@@ -610,6 +582,7 @@ export default function ServiceDetail() {
                   src={serviceImg}
                   alt={serviceName}
                   onError={(e) => {
+                    e.currentTarget.onerror = null;
                     e.currentTarget.src = '/services/catalog/hourly-bookings.png';
                   }}
                 />
@@ -727,6 +700,7 @@ export default function ServiceDetail() {
                     alt={s.name}
                     loading="lazy"
                     onError={(e) => {
+                      e.currentTarget.onerror = null;
                       e.currentTarget.src = '/services/catalog/hourly-bookings.png';
                     }}
                   />
@@ -742,10 +716,10 @@ export default function ServiceDetail() {
       </section>
 
       {/* ── 6. Closing Call to Action Banner ───────────────────────────────── */}
-      <section style={{ padding: 'clamp(64px, 9vw, 96px) 0 80px', position: 'relative', overflow: 'hidden' }}>
+      <section className="sd-closing-section" style={{ padding: 'clamp(64px, 9vw, 96px) 0 96px', position: 'relative', overflow: 'hidden' }}>
         <div style={{ maxWidth: 1040, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
           <div className="sd-cta-card">
-            
+
             {/* Companion Visual Graphic */}
             <div style={{ maxWidth: 440, margin: '0 auto 20px', display: 'flex', justifyContent: 'center' }}>
               <img
@@ -768,7 +742,10 @@ export default function ServiceDetail() {
             <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
               {/* Google Play */}
               <a
-                href="#download"
+                href="https://play.google.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Get it on Google Play"
                 style={{
                   background: '#000000',
                   color: '#FFFFFF',
@@ -797,7 +774,10 @@ export default function ServiceDetail() {
 
               {/* App Store */}
               <a
-                href="#download"
+                href="https://apple.com/app-store"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Download on the App Store"
                 style={{
                   background: '#000000',
                   color: '#FFFFFF',
@@ -826,7 +806,7 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      {/* ── 6. Mobile Sticky Action Bar ────────────────────────────────────── */}
+      {/* ── 7. Mobile Sticky Action Bar ────────────────────────────────────── */}
       <div className="sd-mobile-sticky-bar">
         <div>
           <span style={{ fontSize: '0.72rem', color: '#5E6879', fontWeight: 600, display: 'block', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
@@ -840,6 +820,7 @@ export default function ServiceDetail() {
 
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <button
+            type="button"
             onClick={handleAddToCart}
             style={{
               background: '#E8E9EE',
@@ -858,6 +839,7 @@ export default function ServiceDetail() {
           </button>
 
           <button
+            type="button"
             onClick={handleInstantBook}
             disabled={bookingLoading}
             style={{
@@ -884,4 +866,3 @@ export default function ServiceDetail() {
     </div>
   );
 }
-

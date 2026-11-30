@@ -1,13 +1,14 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useSearchParams, useLocation, Link } from 'react-router-dom';
 import {
   ChevronDown, ChevronUp, ChevronRight, ChevronLeft,
-  Globe, Languages, User, AlertTriangle, Check,
-  Search, Printer, Share2, Copy, FileText, ShieldCheck,
-  X, ExternalLink, ArrowUpRight, BookOpen, Sparkles, List
+  Globe, Languages, Check,
+  Search, Printer, Copy, ShieldCheck,
+  X, List
 } from 'lucide-react';
 import ProviderTermsContent from './ProviderTermsContent';
 import ProviderPrivacyPolicyContent from './ProviderPrivacyPolicyContent';
+import SEO from '../components/SEO.jsx';
 
 /* ─────────────────────────────────────────────────────────────
    DATA: COUNTRIES & LANGUAGES
@@ -238,6 +239,57 @@ const bodyUL = {
 
 const sectionGap = { marginBottom: 36 };
 
+/* ─── left sidebar accordion ───────────────── */
+function SidebarAccordion({ open, toggle, icon: Icon, label, children }) {
+  return (
+    <div style={{ borderBottom: '1px solid #ECEFF1', paddingBottom: 10, marginBottom: 10 }}>
+      <button
+        type="button"
+        onClick={toggle}
+        style={{
+          width: '100%', display: 'flex', alignItems: 'center',
+          justifyContent: 'space-between', background: 'none', border: 'none',
+          cursor: 'pointer', padding: '6px 0', color: '#212121',
+          fontSize: '0.85rem', fontWeight: 600,
+        }}
+      >
+        <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Icon size={16} color="var(--primary)" /> {label}
+        </span>
+        {open ? <ChevronUp size={14} color="#757575" /> : <ChevronDown size={14} color="#757575" />}
+      </button>
+      {open && <div style={{ paddingLeft: 4, marginTop: 4 }}>{children}</div>}
+    </div>
+  );
+}
+
+/* ─── TOC right pane item ─────────────────── */
+function TocItem({ id, label, active, onSelect }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(id)}
+      style={{
+        display: 'block', width: '100%', textAlign: 'left',
+        background: 'none', border: 'none',
+        borderLeft: active ? '3px solid var(--primary)' : '3px solid transparent',
+        padding: '6px 12px',
+        fontSize: '0.74rem',
+        fontWeight: active ? 700 : 400,
+        color: active ? 'var(--primary)' : '#757575',
+        cursor: 'pointer', lineHeight: 1.45,
+        transition: 'all 0.12s ease',
+        letterSpacing: '0.02em',
+        textTransform: 'uppercase',
+      }}
+      onMouseEnter={e => { if (!active) e.currentTarget.style.color = 'var(--primary)'; }}
+      onMouseLeave={e => { if (!active) e.currentTarget.style.color = '#757575'; }}
+    >
+      {label}
+    </button>
+  );
+}
+
 /* ─────────────────────────────────────────────────────────────
    COMPONENT
    ───────────────────────────────────────────────────────────── */
@@ -317,7 +369,7 @@ export default function PoliciesPage() {
 
   const topAnchorId = policyType === 'privacy_policy' ? 'privacy-policy' : 'terms-and-conditions';
 
-  const scrollTo = (id) => {
+  const scrollTo = useCallback((id) => {
     if (id === 'terms-and-conditions' || id === 'privacy-policy') {
       if (mainContentRef.current) {
         mainContentRef.current.scrollTo({ top: 0, behavior: 'smooth' });
@@ -342,35 +394,28 @@ export default function PoliciesPage() {
 
     setActiveTocId(id);
     window.history.replaceState(null, '', window.location.pathname + window.location.search + `#${id}`);
-  };
+  }, [topAnchorId]);
 
   // Scroll to hash or top on load/change
   useEffect(() => {
     if (window.location.hash) {
       const hashId = window.location.hash.replace('#', '');
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         scrollTo(hashId);
       }, 150);
-    } else {
+      return () => clearTimeout(timer);
+    }
+
+    const timer = setTimeout(() => {
       if (mainContentRef.current) {
         mainContentRef.current.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
       setActiveTocId(topAnchorId);
-    }
-
-    const titleMap = {
-      terms_and_conditions: 'Terms and Conditions',
-      privacy_policy: isProvider ? 'Provider Privacy Policy' : 'Privacy Policy',
-      partner_terms: 'Provider Terms and Conditions',
-      wall_panels_terms: 'Wall Panels',
-      cancellation_policy: 'Cancellation & Refund Policy',
-      safety_guidelines: 'Safety & Community Guidelines',
-      photo_credits: 'Photo Credits',
-    };
-    document.title = `${titleMap[policyType] || 'Policies'} — VisvasaHome`;
-  }, [policyType, language, userType, topAnchorId, isProvider]);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [policyType, language, userType, topAnchorId, isProvider, scrollTo]);
 
   // Scroll spy for Right TOC on main content container
   useEffect(() => {
@@ -401,12 +446,12 @@ export default function PoliciesPage() {
   const effectiveTocKey = (policyType === 'privacy_policy' && isProvider)
     ? 'provider_privacy_policy'
     : policyType;
-  const tocItems = TOC[effectiveTocKey] || [];
   const filteredTocItems = useMemo(() => {
-    if (!searchQuery.trim()) return tocItems;
+    const items = TOC[effectiveTocKey] || [];
+    if (!searchQuery.trim()) return items;
     const q = searchQuery.toLowerCase();
-    return tocItems.filter(item => item.label.toLowerCase().includes(q));
-  }, [tocItems, searchQuery]);
+    return items.filter(item => item.label.toLowerCase().includes(q));
+  }, [effectiveTocKey, searchQuery]);
 
   const isTopActive = activeTocId === topAnchorId || activeTocId === 'terms-and-conditions' || activeTocId === 'privacy-policy' || !activeTocId;
 
@@ -431,54 +476,6 @@ export default function PoliciesPage() {
     return policyType === polId && userType === polUserType;
   };
 
-  /* ─── left sidebar accordion ───────────────── */
-  const SidebarAccordion = ({ open, toggle, icon: Icon, label, children }) => (
-    <div style={{ borderBottom: '1px solid #ECEFF1', paddingBottom: 10, marginBottom: 10 }}>
-      <button
-        onClick={toggle}
-        style={{
-          width: '100%', display: 'flex', alignItems: 'center',
-          justifyContent: 'space-between', background: 'none', border: 'none',
-          cursor: 'pointer', padding: '6px 0', color: '#212121',
-          fontSize: '0.85rem', fontWeight: 600,
-        }}
-      >
-        <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Icon size={16} color="var(--primary)" /> {label}
-        </span>
-        {open ? <ChevronUp size={14} color="#757575" /> : <ChevronDown size={14} color="#757575" />}
-      </button>
-      {open && <div style={{ paddingLeft: 4, marginTop: 4 }}>{children}</div>}
-    </div>
-  );
-
-  /* ─── TOC right pane item ─────────────────── */
-  const TocItem = ({ id, label }) => {
-    const active = activeTocId === id;
-    return (
-      <button
-        onClick={() => scrollTo(id)}
-        style={{
-          display: 'block', width: '100%', textAlign: 'left',
-          background: 'none', border: 'none',
-          borderLeft: active ? '3px solid var(--primary)' : '3px solid transparent',
-          padding: '6px 12px',
-          fontSize: '0.74rem',
-          fontWeight: active ? 700 : 400,
-          color: active ? 'var(--primary)' : '#757575',
-          cursor: 'pointer', lineHeight: 1.45,
-          transition: 'all 0.12s ease',
-          letterSpacing: '0.02em',
-          textTransform: 'uppercase',
-        }}
-        onMouseEnter={e => { if (!active) e.currentTarget.style.color = 'var(--primary)'; }}
-        onMouseLeave={e => { if (!active) e.currentTarget.style.color = '#757575'; }}
-      >
-        {label}
-      </button>
-    );
-  };
-
   return (
     <div style={{
       minHeight: '100vh',
@@ -486,6 +483,11 @@ export default function PoliciesPage() {
       color: '#212121',
       fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
     }}>
+      <SEO
+        title={`${activeTitle} | Visvasa Home`}
+        description={`Official ${activeTitle} for VisvasaHome Technologies Private Limited in India.`}
+        canonical={location.pathname}
+      />
 
       {/* ─── 3-Column layout (starts directly below Header) ──── */}
       <div style={{
@@ -493,7 +495,7 @@ export default function PoliciesPage() {
         margin: '0 auto',
         display: 'grid',
         gridTemplateColumns: sidebarCollapsed ? '52px 1fr 270px' : '260px 1fr 270px',
-        height: 'calc(100vh - 72px)',
+        height: 'calc(100vh - var(--header-height, 72px))',
         overflow: 'hidden',
         transition: 'grid-template-columns 0.22s ease',
       }} className="pol-grid">
@@ -2003,7 +2005,15 @@ export default function PoliciesPage() {
           {/* Section TOC items */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             {filteredTocItems.length > 0 ? (
-              filteredTocItems.map(item => <TocItem key={item.id} {...item} />)
+              filteredTocItems.map(item => (
+                <TocItem
+                  key={item.id}
+                  id={item.id}
+                  label={item.label}
+                  active={activeTocId === item.id}
+                  onSelect={scrollTo}
+                />
+              ))
             ) : (
               <div style={{ fontSize: '0.74rem', color: '#94A3B8', padding: '12px 8px', textAlign: 'center' }}>
                 No sections matching &ldquo;{searchQuery}&rdquo;

@@ -1,5 +1,4 @@
 import React from 'react';
-import { Smartphone, Calendar, CheckCircle } from 'lucide-react';
 
 const steps = [
   {

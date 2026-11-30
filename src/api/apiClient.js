@@ -39,6 +39,7 @@ export function getCart() {
 
 export function saveCart(items) {
   localStorage.setItem('visvasa_cart', JSON.stringify(items));
+  window.dispatchEvent(new Event('visvasa-cart-updated'));
 }
 
 export function addToCart(service) {
@@ -56,6 +57,7 @@ export function addToCart(service) {
 
 export function clearCart() {
   localStorage.removeItem('visvasa_cart');
+  window.dispatchEvent(new Event('visvasa-cart-updated'));
 }
 
 async function request(path, options = {}) {

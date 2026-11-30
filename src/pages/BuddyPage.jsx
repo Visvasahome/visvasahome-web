@@ -3,7 +3,6 @@ import SEO from '../components/SEO.jsx';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Play, X } from 'lucide-react';
 import logoUrl from '../assets/logo.svg';
-import footerLogoUrl from '../assets/visvasahome_footer.svg';
 
 const languages = [
   { id: 'en', native: 'English', name: 'English' },
@@ -44,7 +43,7 @@ export default function BuddyPage() {
   return (
     <div style={{ background: '#F7F7F8', minHeight: '100vh', color: '#1B212C', fontFamily: 'system-ui, -apple-system, "Inter", sans-serif' }}>
       <SEO
-        title="Visvasa Buddy Program | Refer Partners &amp; Earn"
+        title="Visvasa Buddy Program | Refer Partners & Earn"
         description="Join the Visvasa Buddy Program. Onboard and refer verified service professionals in Jaipur and earn recurring commissions and incentives."
         canonical="/buddy"
         keywords="visvasa buddy, partner referral Jaipur, earn commissions Jaipur"
@@ -518,7 +517,7 @@ export default function BuddyPage() {
                         color: '#5E6879',
                         fontSize: '0.93rem',
                         lineHeight: 1.6,
-                        borderTop: '1px solid #E8E9EE',
+                        borderTop: '1px solid #D6D8E0',
                         paddingTop: 14,
                       }}>
                         {faq.a}
@@ -643,13 +642,13 @@ export default function BuddyPage() {
             gap: 16,
           }}>
             <div style={{ display: 'flex', gap: 12 }}>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style={{ width: 36, height: 36, borderRadius: '50%', background: '#FFFFFF', border: '1px solid #DEDEDE', color: '#374151', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s', textDecoration: 'none' }}>
+              <a href="https://www.instagram.com/visvasahome.in/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style={{ width: 36, height: 36, borderRadius: '50%', background: '#FFFFFF', border: '1px solid #DEDEDE', color: '#374151', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s', textDecoration: 'none' }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ width: 36, height: 36, borderRadius: '50%', background: '#FFFFFF', border: '1px solid #DEDEDE', color: '#374151', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s', textDecoration: 'none' }}>
+              <a href="https://in.linkedin.com/company/visvasahome" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ width: 36, height: 36, borderRadius: '50%', background: '#FFFFFF', border: '1px solid #DEDEDE', color: '#374151', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s', textDecoration: 'none' }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
               </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style={{ width: 36, height: 36, borderRadius: '50%', background: '#FFFFFF', border: '1px solid #DEDEDE', color: '#374151', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s', textDecoration: 'none' }}>
+              <a href="https://www.youtube.com/@visvasahome" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style={{ width: 36, height: 36, borderRadius: '50%', background: '#FFFFFF', border: '1px solid #DEDEDE', color: '#374151', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s', textDecoration: 'none' }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor"></polygon></svg>
               </a>
             </div>

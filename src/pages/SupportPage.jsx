@@ -1,6 +1,6 @@
 import React from 'react';
 import SEO from '../components/SEO.jsx';
-import { MessageSquare, PhoneCall, Mail, Clock, HelpCircle, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
+import { PhoneCall, Mail, Clock, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const topFaqs = [
@@ -22,7 +22,7 @@ export default function SupportPage() {
   return (
     <div className="page-container" style={{ padding: '0 0 80px 0', background: 'var(--bg-page)', minHeight: '80vh' }}>
       <SEO
-        title="Customer Support &amp; Help Center | Visvasa Home"
+        title="Customer Support & Help Center | Visvasa Home"
         description="24x7 customer support, booking inquiries, grievance redressal, and safety assistance for Visvasa Home users in Jaipur."
         canonical="/support"
       />

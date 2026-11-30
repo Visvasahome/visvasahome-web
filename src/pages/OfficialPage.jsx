@@ -1,24 +1,18 @@
 import React from 'react';
 import SEO from '../components/SEO.jsx';
 import { Link } from 'react-router-dom';
-import { 
-  Building2, 
-  ShieldCheck, 
-  CheckCircle2, 
-  MapPin, 
-  Mail, 
-  Phone, 
-  Users, 
-  Award, 
-  TrendingUp, 
-  FileText, 
+import {
+  Building2,
+  ShieldCheck,
+  CheckCircle2,
+  MapPin,
+  Mail,
+  Users,
+  Award,
   ArrowRight,
-  ExternalLink,
   HeartHandshake,
   Download,
-  Lock,
-  Globe2,
-  Briefcase
+  Lock
 } from 'lucide-react';
 import hqImg from '../assets/visvasa_hq.jpg';
 import founderImg from '../assets/founder_kunal.jpg';
@@ -389,7 +383,7 @@ export default function OfficialPage() {
         <div style={{ 
           background: 'var(--surface)', 
           borderRadius: '28px', 
-          padding: '48px 36px', 
+          padding: 'clamp(24px, 4vw, 48px) clamp(18px, 4vw, 36px)', 
           border: '1px solid var(--border)',
           boxShadow: '0 12px 36px rgba(27,33,44,0.04)' 
         }}>

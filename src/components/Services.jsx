@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { CATALOG, ALL_SERVICES_FLAT } from '../data/servicesData.js';
+import { getServiceImage } from '../data/serviceImages.js';
 
 /* ─── 1. Exact 20 Reference Services for Page 1 ────────────────────────────── */
 const PAGE_1_SERVICES = [
@@ -34,145 +35,13 @@ const PAGE_1_SERVICES = [
   { id: 'car-exterior-wash', name: 'Car Surface Cleaning', img: '/services/catalog/car-cleaning.png', categoryId: 'vehicle-care', categoryName: 'Vehicle Care' },
 ];
 
-/* ─── 2. 3D Isometric Image Mapping for ALL Catalog Services ───────────────── */
-const SERVICE_IMAGE_MAP = {
-  // Housework & Hourly
-  'hourly-30min': '/services/catalog/hourly-bookings.png',
-  'hourly-1hr': '/services/catalog/hourly-bookings.png',
-  'hourly-2hr': '/services/catalog/hourly-bookings.png',
-  'hourly-bookings': '/services/catalog/hourly-bookings.png',
-  'packing-unpacking': '/services/catalog/packing-unpacking.png',
-  'house-organization': '/services/catalog/packing-unpacking.png',
-  'wardrobe-cleaning': '/services/catalog/wardrobe-cleaning.png',
-  'ironing-folding': '/services/catalog/ironing-folding.png',
-  'laundry': '/services/catalog/laundry.png',
-  'laundry-ironing-combo': '/services/catalog/ironing-folding.png',
-  'plant-care': '/services/catalog/plant-care.png',
-  'garden-cleaning': '/services/catalog/plant-care.png',
-
-  // Cleaning
-  'sweeping-mopping': '/services/catalog/sweeping-mopping.png',
-  'dusting-wiping': '/services/catalog/dusting-wiping.png',
-  'bathroom-basic': '/services/catalog/bathroom-cleaning.png',
-  'bathroom-deep': '/services/catalog/bathroom-cleaning.png',
-  'toilet-deep': '/services/catalog/bathroom-cleaning.png',
-  'pre-party-clean': '/services/catalog/pre-party-clean.png',
-  'after-party-clean': '/services/catalog/after-party-clean.png',
-  'window-cleaning': '/services/catalog/window-cleaning.png',
-  'balcony-cleaning': '/services/catalog/balcony-cleaning.png',
-  'fan-cleaning': '/services/catalog/fan-cleaning.png',
-  '1bhk-deep-clean': '/services/catalog/sweeping-mopping.png',
-  '2bhk-deep-clean': '/services/catalog/sweeping-mopping.png',
-  '3bhk-deep-clean': '/services/catalog/sweeping-mopping.png',
-  'sofa-cleaning': '/services/catalog/dusting-wiping.png',
-  'carpet-cleaning': '/services/catalog/sweeping-mopping.png',
-  'mattress-cleaning': '/services/catalog/dusting-wiping.png',
-
-  // Kitchen
-  'utensils': '/services/catalog/utensils.png',
-  'kitchen-prep': '/services/catalog/kitchen-prep.png',
-  'kitchen-surface-clean': '/services/catalog/kitchen-cleaning.png',
-  'kitchen-cleaning': '/services/catalog/kitchen-cleaning.png',
-  'fridge-cleaning': '/services/catalog/fridge-cleaning.png',
-  'kitchen-cabinet-cleaning': '/services/catalog/kitchen-cabinet-cleaning.png',
-  'chimney-cleaning': '/services/catalog/kitchen-cabinet-cleaning.png',
-  'microwave-cleaning': '/services/catalog/kitchen-cleaning.png',
-
-  // AC Services
-  'ac-basic-service': '/services/catalog/ac-service.jpg',
-  'ac-deep-service': '/services/catalog/ac-service.jpg',
-  'ac-gas-refill': '/services/catalog/ac-service.jpg',
-  'ac-installation': '/services/catalog/ac-service.jpg',
-  'ac-uninstallation': '/services/catalog/ac-service.jpg',
-  'ac-not-cooling': '/services/catalog/ac-service.jpg',
-  'ac-water-leaking': '/services/catalog/ac-service.jpg',
-  'ac-pcb-repair': '/services/catalog/ac-service.jpg',
-
-  // Plumbing
-  'tap-washer-repair': '/services/catalog/plumbing.jpg',
-  'pipe-leak-repair': '/services/catalog/plumbing.jpg',
-  'toilet-flush-repair': '/services/catalog/plumbing.jpg',
-  'drainage-blockage': '/services/catalog/plumbing.jpg',
-  'tap-installation': '/services/catalog/plumbing.jpg',
-  'geyser-installation': '/services/catalog/plumbing.jpg',
-  'wash-basin-install': '/services/catalog/plumbing.jpg',
-  'shower-install': '/services/catalog/plumbing.jpg',
-  'water-tank-cleaning': '/services/catalog/plumbing.jpg',
-  'motor-pump-repair': '/services/catalog/plumbing.jpg',
-
-  // Electrician
-  'switch-socket-repair': '/services/catalog/electrician.jpg',
-  'mcb-fuse-repair': '/services/catalog/electrician.jpg',
-  'short-circuit-fix': '/services/catalog/electrician.jpg',
-  'light-fitting-install': '/services/catalog/electrician.jpg',
-  'ceiling-fan-install': '/services/catalog/fan-cleaning.png',
-  'chandelier-install': '/services/catalog/electrician.jpg',
-  'exhaust-fan-install': '/services/catalog/fan-cleaning.png',
-  'geyser-wiring': '/services/catalog/electrician.jpg',
-  'ac-wiring': '/services/catalog/electrician.jpg',
-  'inverter-battery-install': '/services/catalog/electrician.jpg',
-
-  // Pest Control
-  'cockroach-gel': '/services/catalog/pest-control.jpg',
-  'cockroach-spray': '/services/catalog/pest-control.jpg',
-  'ant-control': '/services/catalog/pest-control.jpg',
-  'mosquito-fogging': '/services/catalog/pest-control.jpg',
-  'bed-bug-treatment': '/services/catalog/pest-control.jpg',
-  'rodent-control': '/services/catalog/pest-control.jpg',
-  'termite-treatment': '/services/catalog/pest-control.jpg',
-  'pre-construction-termite': '/services/catalog/pest-control.jpg',
-
-  // Painting
-  'interior-painting': '/services/catalog/painting.jpg',
-  'exterior-painting': '/services/catalog/painting.jpg',
-  'waterproofing': '/services/catalog/painting.jpg',
-
-  // Salon & Grooming
-  'facial-o3': '/services/catalog/salon.jpg',
-  'rica-waxing': '/services/catalog/salon.jpg',
-  'raaga-waxing': '/services/catalog/salon.jpg',
-  'loreal-hair-spa': '/services/catalog/salon.jpg',
-  'schwarzkopf-smooth': '/services/catalog/salon.jpg',
-  'philips-grooming': '/services/catalog/salon.jpg',
-  'beardo-detan': '/services/catalog/salon.jpg',
-
-  // Vehicle Care
-  'car-exterior-wash': '/services/catalog/car-cleaning.png',
-  'car-surface-cleaning': '/services/catalog/car-cleaning.png',
-  'car-interior-clean': '/services/catalog/car-cleaning.png',
-  'car-deep-spa': '/services/catalog/car-cleaning.png',
-  'bike-wash': '/services/catalog/car-cleaning.png',
-};
-
-const CATEGORY_FALLBACK = {
-  'cleaning': '/services/catalog/sweeping-mopping.png',
-  'kitchen': '/services/catalog/kitchen-cleaning.png',
-  'housework': '/services/catalog/hourly-bookings.png',
-  'ac-services': '/services/catalog/ac-service.jpg',
-  'electrician': '/services/catalog/electrician.jpg',
-  'plumbing': '/services/catalog/plumbing.jpg',
-  'pest-control': '/services/catalog/pest-control.jpg',
-  'painting': '/services/catalog/painting.jpg',
-  'salon': '/services/catalog/salon.jpg',
-  'vehicle-care': '/services/catalog/car-cleaning.png',
-  'carpentry': '/services/catalog/wardrobe-cleaning.png',
-  'appliance-repair': '/services/catalog/fridge-cleaning.png',
-};
-
-function getServiceImage(service) {
-  if (service.img) return service.img;
-  if (SERVICE_IMAGE_MAP[service.id]) return SERVICE_IMAGE_MAP[service.id];
-  if (CATEGORY_FALLBACK[service.categoryId]) return CATEGORY_FALLBACK[service.categoryId];
-  return '/services/catalog/hourly-bookings.png';
-}
-
-/* ─── 3. Single Uniform Card Component ─────────────────────────────────────── */
+/* ─── 2. Single Uniform Card Component ─────────────────────────────────────── */
 function ServiceCard({ service }) {
   const imgSrc = getServiceImage(service);
 
   return (
     <Link
-      to={`/service/${service.id}`}
+      to={`/services/${service.id}`}
       className="service-card"
       id={`svc-card-${service.id}`}
       title={service.name}
@@ -184,6 +53,7 @@ function ServiceCard({ service }) {
           alt={service.name}
           loading="lazy"
           onError={(e) => {
+            e.currentTarget.onerror = null;
             e.currentTarget.src = '/services/catalog/hourly-bookings.png';
           }}
         />
@@ -202,7 +72,7 @@ function ServiceCard({ service }) {
   );
 }
 
-/* ─── 4. Main Services Component ───────────────────────────────────────────── */
+/* ─── 3. Main Services Component ───────────────────────────────────────────── */
 export default function Services() {
   const [activeTab, setActiveTab] = useState('All');
   const [page, setPage] = useState(0);
@@ -213,7 +83,6 @@ export default function Services() {
   // Prepare full list for active tab
   let allTabServices = [];
   if (activeTab === 'All') {
-    // Page 1 gets the exact 20 reference items; the rest follow
     const page1Ids = new Set(PAGE_1_SERVICES.map((s) => s.id));
     const remainingCatalogServices = ALL_SERVICES_FLAT.filter((s) => !page1Ids.has(s.id));
     allTabServices = [...PAGE_1_SERVICES, ...remainingCatalogServices];
@@ -221,7 +90,6 @@ export default function Services() {
     allTabServices = ALL_SERVICES_FLAT.filter((s) => s.categoryName === activeTab);
   }
 
-  // Determine items per page: 20 on Page 1 (matches reference 6+6+6+2), 24 on next pages (4 rows of 6)
   const pageSize = 24;
   const totalPages = Math.max(1, Math.ceil(allTabServices.length / pageSize));
 
@@ -253,7 +121,7 @@ export default function Services() {
     <section id="services" style={{ padding: 'clamp(48px, 6vw, 76px) 0', background: 'var(--bg-page)' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 clamp(16px, 4vw, 36px)' }}>
 
-        {/* ── Section Header matching Reference ───────────────────────────── */}
+        {/* ── Section Header ──────────────────────────────────────────────── */}
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginBottom: 28 }}>
           <div>
             <span style={{
@@ -283,7 +151,7 @@ export default function Services() {
               lineHeight: 1.55,
               maxWidth: 480,
             }}>
-              From hourly bookings to express cleans to daily upkeep, VisvasaHome’s got you covered. 80+ services, transparent flat pricing.
+              From hourly bookings to express cleans to daily upkeep, VisvasaHome&apos;s got you covered. {ALL_SERVICES_FLAT.length}+ services, transparent flat pricing.
             </p>
           </div>
 
@@ -296,74 +164,24 @@ export default function Services() {
             )}
             <button
               id="svc-prev-btn"
+              type="button"
+              className="svc-page-btn"
               onClick={handlePrev}
               disabled={page === 0}
               aria-label="Previous services page"
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: '50%',
-                border: '1.5px solid #D6D8E0',
-                background: 'var(--surface)',
-                cursor: page === 0 ? 'not-allowed' : 'pointer',
-                opacity: page === 0 ? 0.35 : 1,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'all 0.2s ease',
-              }}
-              onMouseEnter={(e) => {
-                if (page > 0) {
-                  e.currentTarget.style.background = '#1B212C';
-                  e.currentTarget.style.borderColor = '#1B212C';
-                  const svg = e.currentTarget.querySelector('svg');
-                  if (svg) svg.style.color = '#FFFFFF';
-                }
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'var(--surface)';
-                e.currentTarget.style.borderColor = '#D6D8E0';
-                const svg = e.currentTarget.querySelector('svg');
-                if (svg) svg.style.color = '#1B212C';
-              }}
             >
-              <ChevronLeft size={18} color="#1B212C" strokeWidth={2.4} />
+              <ChevronLeft size={18} strokeWidth={2.4} />
             </button>
 
             <button
               id="svc-next-btn"
+              type="button"
+              className="svc-page-btn"
               onClick={handleNext}
               disabled={page >= totalPages - 1}
               aria-label="Next services page"
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: '50%',
-                border: '1.5px solid #D6D8E0',
-                background: 'var(--surface)',
-                cursor: page >= totalPages - 1 ? 'not-allowed' : 'pointer',
-                opacity: page >= totalPages - 1 ? 0.35 : 1,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'all 0.2s ease',
-              }}
-              onMouseEnter={(e) => {
-                if (page < totalPages - 1) {
-                  e.currentTarget.style.background = '#1B212C';
-                  e.currentTarget.style.borderColor = '#1B212C';
-                  const svg = e.currentTarget.querySelector('svg');
-                  if (svg) svg.style.color = '#FFFFFF';
-                }
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'var(--surface)';
-                e.currentTarget.style.borderColor = '#D6D8E0';
-                const svg = e.currentTarget.querySelector('svg');
-                if (svg) svg.style.color = '#1B212C';
-              }}
             >
-              <ChevronRight size={18} color="#1B212C" strokeWidth={2.4} />
+              <ChevronRight size={18} strokeWidth={2.4} />
             </button>
           </div>
         </div>
@@ -379,11 +197,11 @@ export default function Services() {
           paddingBottom: 4,
         }}>
           {tabs.map((tab) => {
-            const cat = CATALOG.find((c) => c.name === tab);
             const active = activeTab === tab;
             return (
               <button
                 key={tab}
+                type="button"
                 id={`tab-${tab.replace(/\s+/g, '-').toLowerCase()}`}
                 onClick={() => handleTabChange(tab)}
                 style={{
@@ -426,12 +244,12 @@ export default function Services() {
           paddingTop: 20,
           borderTop: '1px solid #E8E9EE',
         }}>
-          {/* Quick Page Number Pills */}
           {totalPages > 1 ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               {Array.from({ length: totalPages }).map((_, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => {
                     setPage(idx);
                     document.getElementById('services')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -455,7 +273,6 @@ export default function Services() {
             </div>
           ) : <div />}
 
-          {/* View All Services Link */}
           <Link
             to="/services"
             id="view-all-services-btn"

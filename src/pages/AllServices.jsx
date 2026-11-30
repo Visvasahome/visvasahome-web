@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import SEO from '../components/SEO.jsx';
 import {
-  Search, Star, ChevronRight, ArrowLeft, CheckCircle2, Clock,
+  Search, Star, ChevronRight, ArrowLeft, Clock,
   Zap, ArrowRight, X, LayoutGrid, Sparkles, UtensilsCrossed, Home as HomeIcon,
   Bug, Wrench, Wind, Hammer, Paintbrush, Tv, Car, Scissors
 } from 'lucide-react';
@@ -29,7 +29,8 @@ const CATEGORY_ICONS = {
 function ServiceCard({ service }) {
   return (
     <Link
-      to={`/service/${service.id}`}
+      to={`/services/${service.id}`}
+      state={{ service }}
       style={{ textDecoration: 'none', display: 'flex' }}
     >
       <div
@@ -248,7 +249,7 @@ export default function AllServices() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-page)', color: 'var(--ink-0)' }}>
       <SEO
-        title="All Home Services &amp; Upfront Pricing | Visvasa Home"
+        title="All Home Services & Upfront Pricing | Visvasa Home"
         description="Browse 100+ verified home services in Jaipur: home cleaning, bathroom cleaning, kitchen prep, maid help, AC servicing, plumbing, and electrical works."
         canonical="/services"
         keywords="home services list, cleaning services Jaipur, plumber Jaipur, electrician Jaipur, AC repair Jaipur, kitchen helper Jaipur"
@@ -274,7 +275,7 @@ export default function AllServices() {
             marginBottom: 16, border: '1px solid rgba(14, 29, 199, 0.15)'
           }}>
             <Sparkles size={13} fill="currentColor" />
-            Jaipur's Trusted Service Network · 11 Categories · 80+ Services
+            Jaipur&apos;s Trusted Service Network · {CATALOG.length} Categories · {ALL_SERVICES_FLAT.length}+ Services
           </div>
 
           <h1 style={{
@@ -413,7 +414,7 @@ export default function AllServices() {
           background: 'var(--surface)',
           borderBottom: '1px solid var(--border)',
           position: 'sticky',
-          top: 72,
+          top: 'var(--header-height, 72px)',
           zIndex: 30,
         }}
       >

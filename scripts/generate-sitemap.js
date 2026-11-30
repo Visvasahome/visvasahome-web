@@ -16,12 +16,18 @@ const corePages = [
   { url: '/official', priority: '0.8', changefreq: 'monthly' },
   { url: '/frequently-asked-questions', priority: '0.8', changefreq: 'weekly' },
   { url: '/blog', priority: '0.7', changefreq: 'weekly' },
+  { url: '/blog/1', priority: '0.6', changefreq: 'monthly' },
+  { url: '/blog/2', priority: '0.6', changefreq: 'monthly' },
+  { url: '/blog/3', priority: '0.6', changefreq: 'monthly' },
+  { url: '/blog/4', priority: '0.6', changefreq: 'monthly' },
+  { url: '/blog/5', priority: '0.6', changefreq: 'monthly' },
   { url: '/founder', priority: '0.7', changefreq: 'monthly' },
   { url: '/support', priority: '0.7', changefreq: 'monthly' },
   { url: '/policies', priority: '0.6', changefreq: 'monthly' },
   { url: '/terms', priority: '0.6', changefreq: 'monthly' },
   { url: '/privacy', priority: '0.6', changefreq: 'monthly' },
   { url: '/cancellation', priority: '0.6', changefreq: 'monthly' },
+  { url: '/safety-guidelines', priority: '0.6', changefreq: 'monthly' },
   { url: '/photo-credits', priority: '0.5', changefreq: 'monthly' }
 ];
 

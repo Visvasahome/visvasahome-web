@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import SEO from '../components/SEO.jsx';
-import { ArrowRight, Calendar, User } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowLeft, Calendar, User, Clock } from 'lucide-react';
+import { Link, useParams } from 'react-router-dom';
+import founderImg from '../assets/founder_kunal.jpg';
 
 const blogPosts = [
   {
@@ -9,35 +10,174 @@ const blogPosts = [
     title: 'VisvasaHome: Our Journey in the Pink City',
     excerpt: 'How we started building the most reliable home services platform in Jaipur, and our vision for the future of local services in India.',
     date: 'Oct 8, 2026',
+    readTime: '4 min read',
     author: 'Kunal Mittal',
     category: 'Company News',
-    imageUrl: 'https://media.licdn.com/dms/image/v2/D5603AQF9bQ6BLGd3XA/profile-displayphoto-scale_400_400/B56Zwej3epJEAg-/0/1770039247074?e=1793232000&v=beta&t=f2Pnr-dK0Y2aZbQQm0u75C_Xh-I5CRteAJkTn9NilEU',
+    imageUrl: founderImg,
+    imagePosition: 'center 20%',
+    content: [
+      'When we launched VisvasaHome in Jaipur, our goal was simple: make booking a trustworthy, trained domestic professional as reliable and transparent as ordering groceries in 15 minutes.',
+      'Across Vaishali Nagar, Mansarovar, Malviya Nagar, and C-Scheme, families told us the same story — unpredictable absences, unclear pricing, and constant anxiety about letting unverified help into their homes.',
+      'We spent months listening to both sides: households seeking peace of mind, and hardworking domestic professionals seeking dignity, timely bank payouts, and safety protections. Today, every Visvasa Pro completes identity authentication, permanent address verification, and practical SOP training before their first booking.',
+      'Jaipur is our launchpad, and we are expanding neighborhood by neighborhood with one promise: transparent pricing, verified professionals, and doorstep arrival in minutes.'
+    ]
   },
   {
     id: 2,
     title: '5 Tips for Maintaining Your AC During Summer',
     excerpt: 'Keep your cooling systems running efficiently with these simple, expert-approved maintenance tips before the intense summer hits.',
     date: 'Sep 24, 2026',
+    readTime: '3 min read',
     author: 'Operations Team',
     category: 'Home Care',
     imageUrl: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=800&q=80',
+    imagePosition: 'center center',
+    content: [
+      'Jaipur summers push air conditioners to peak load for months on end. A clogged filter or dusty condenser coil forces your compressor to work 30% harder, driving up electricity bills and causing sudden water leaks.',
+      '1. Wash indoor mesh filters every 2–3 weeks during peak dust storms. Clean filters restore airflow immediately.',
+      '2. Book a foam-jet deep service once before peak summer to clear evaporator coils and flush the drain line.',
+      '3. Keep the outdoor condenser unit shaded and unobstructed so hot air exhausts freely.',
+      '4. Set your thermostat to 24°C paired with a ceiling fan — it cuts power draw while keeping rooms evenly cool.',
+      '5. Check refrigerant pressure if cooling drops noticeably rather than running the unit continuously on low.'
+    ]
   },
   {
     id: 3,
     title: 'Why We Background Check Every Professional',
-    excerpt: 'Trust is the foundation of VisvasaHome. Learn about our rigorous 5-step verification process for every service partner we onboard.',
+    excerpt: 'Trust is the foundation of VisvasaHome. Learn about our rigorous multi-step verification process for every service partner we onboard.',
     date: 'Sep 15, 2026',
+    readTime: '3 min read',
     author: 'Trust & Safety',
     category: 'Safety',
     imageUrl: 'https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?w=800&q=80',
+    imagePosition: 'center center',
+    content: [
+      'Inviting someone into your personal living space requires complete confidence. That is why background verification at VisvasaHome is non-negotiable.',
+      'Every partner completes government-issued ID verification (Aadhaar & PAN), permanent address checks, reference screening, and an in-person skills orientation at our Jaipur hub.',
+      'Once live, every job is backed by OTP start verification, live arrival tracking, an in-app SOS safety line, and continuous post-visit customer ratings.'
+    ]
+  },
+  {
+    id: 4,
+    title: 'Monsoon Home Prep: Preventing Dampness, Pests & Leaks',
+    excerpt: 'A practical Jaipur homeowner checklist for clearing balcony drains, sealing seepage points, and keeping pests out during monsoon rains.',
+    date: 'Aug 29, 2026',
+    readTime: '4 min read',
+    author: 'Home Care Desk',
+    category: 'Maintenance',
+    imageUrl: '/services/catalog/pest-control.jpg',
+    imagePosition: 'center center',
+    content: [
+      'A few hours of preventive checks before heavy monsoon showers can save thousands in wall repairs and appliance damage.',
+      'Clear terrace and balcony drain traps of dry leaves and dust so rainwater never backs up toward wooden doors.',
+      'Inspect bathroom silicone joints, under-sink pipes, and window tracks for early seepage or mold growth.',
+      'Seal kitchen cabinet gaps with odorless cockroach gel treatment before humidity drives insects indoors.'
+    ]
+  },
+  {
+    id: 5,
+    title: 'How Hourly Bookings Save Time for Busy Households',
+    excerpt: 'Why stacking dusting, utensils, laundry folding, and kitchen prep into a single 60-minute booking beats juggling multiple schedules.',
+    date: 'Aug 12, 2026',
+    readTime: '3 min read',
+    author: 'Product Team',
+    category: 'Guides',
+    imageUrl: '/services/catalog/hourly-bookings.png',
+    imagePosition: 'center center',
+    content: [
+      'Some days you do not need a 5-hour deep clean — you just need an extra pair of reliable hands for 60 minutes before guests arrive or after a hectic workday.',
+      'With VisvasaHome Hourly Bookings, you choose 30, 60, or 120 minutes and prioritize whichever chores matter most that day: sweeping & mopping, dishwashing, ironing, or vegetable prep.',
+      'One verified Pro handles your custom checklist in a single visit at a flat, upfront hourly rate.'
+    ]
   }
 ];
 
 export default function BlogPage() {
+  const { id } = useParams();
+  const [visibleCount, setVisibleCount] = useState(3);
+
+  const selectedPost = id ? blogPosts.find(p => String(p.id) === String(id)) : null;
+
+  if (id && selectedPost) {
+    return (
+      <div className="page-container" style={{ padding: 'clamp(36px, 6vw, 64px) 16px 80px', maxWidth: '820px', margin: '0 auto', minHeight: '80vh' }}>
+        <SEO
+          title={`${selectedPost.title} | Visvasa Home Blog`}
+          description={selectedPost.excerpt}
+          canonical={`/blog/${selectedPost.id}`}
+        />
+
+        <Link
+          to="/blog"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            color: 'var(--primary)',
+            fontWeight: 700,
+            fontSize: '0.92rem',
+            marginBottom: 24,
+          }}
+        >
+          <ArrowLeft size={16} /> Back to all articles
+        </Link>
+
+        <article style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 24, overflow: 'hidden' }}>
+          <div style={{ height: 'clamp(220px, 35vw, 360px)', width: '100%', overflow: 'hidden', background: 'var(--bg-page)' }}>
+            <img
+              src={selectedPost.imageUrl}
+              alt={selectedPost.title}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: selectedPost.imagePosition || 'center' }}
+            />
+          </div>
+
+          <div style={{ padding: 'clamp(24px, 4vw, 44px)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', marginBottom: 16, fontSize: '0.85rem', color: 'var(--ink-4)', fontWeight: 600 }}>
+              <span style={{ color: 'var(--primary)', background: 'var(--primary-light)', padding: '4px 12px', borderRadius: 999 }}>
+                {selectedPost.category}
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <Calendar size={14} /> {selectedPost.date}
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <Clock size={14} /> {selectedPost.readTime}
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <User size={14} /> {selectedPost.author}
+              </span>
+            </div>
+
+            <h1 style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', fontWeight: 900, color: 'var(--ink-0)', lineHeight: 1.2, marginBottom: 20 }}>
+              {selectedPost.title}
+            </h1>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16, color: 'var(--ink-2)', fontSize: '1.04rem', lineHeight: 1.75 }}>
+              {selectedPost.content.map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
+            </div>
+
+            <div style={{ marginTop: 36, paddingTop: 24, borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+              <Link to="/services" className="btn-primary">
+                Explore Home Services <ArrowRight size={16} />
+              </Link>
+              <Link to="/blog" style={{ color: 'var(--ink-2)', fontWeight: 600, fontSize: '0.92rem' }}>
+                More from the blog &rarr;
+              </Link>
+            </div>
+          </div>
+        </article>
+      </div>
+    );
+  }
+
+  const visiblePosts = blogPosts.slice(0, visibleCount);
+  const hasMore = visibleCount < blogPosts.length;
+
   return (
     <div className="page-container" style={{ padding: 'clamp(40px, 6vw, 80px) 16px 80px', maxWidth: '1000px', margin: '0 auto', minHeight: '80vh' }}>
       <SEO
-        title="Home Care Blog &amp; Maintenance Guides | Visvasa Home"
+        title="Home Care Blog & Maintenance Guides | Visvasa Home"
         description="Expert cleaning tips, seasonal home maintenance, electrical safety, and urban living advice for Jaipur households."
         canonical="/blog"
       />
@@ -49,11 +189,11 @@ export default function BlogPage() {
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 'clamp(20px, 4vw, 32px)' }}>
-        {blogPosts.map((post) => (
-          <article key={post.id} style={{ display: 'flex', flexDirection: 'column', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '16px', overflow: 'hidden', transition: 'box-shadow 0.2s', cursor: 'pointer' }}>
-            <div style={{ height: '200px', width: '100%', overflow: 'hidden' }}>
-              <img src={post.imageUrl} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-            </div>
+        {visiblePosts.map((post) => (
+          <article key={post.id} style={{ display: 'flex', flexDirection: 'column', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '16px', overflow: 'hidden', transition: 'box-shadow 0.2s' }}>
+            <Link to={`/blog/${post.id}`} style={{ height: '200px', width: '100%', overflow: 'hidden', display: 'block', background: 'var(--bg-page)' }}>
+              <img src={post.imageUrl} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: post.imagePosition || 'center' }} />
+            </Link>
 
             <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', flex: 1 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px', fontSize: '0.85rem', color: 'var(--ink-4)', fontWeight: 600 }}>
@@ -65,8 +205,10 @@ export default function BlogPage() {
                 </span>
               </div>
 
-              <h2 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '12px', lineHeight: 1.3 }}>
-                {post.title}
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '12px', lineHeight: 1.3 }}>
+                <Link to={`/blog/${post.id}`} style={{ color: 'var(--ink-0)' }}>
+                  {post.title}
+                </Link>
               </h2>
 
               <p style={{ color: 'var(--ink-4)', marginBottom: '24px', lineHeight: 1.6, flex: 1 }}>
@@ -86,11 +228,18 @@ export default function BlogPage() {
         ))}
       </div>
 
-      <div style={{ textAlign: 'center', marginTop: '64px' }}>
-        <button className="btn-primary" style={{ background: 'transparent', color: 'var(--ink-2)', border: '1px solid var(--border)', display: 'inline-flex' }}>
-          Load More Posts
-        </button>
-      </div>
+      {hasMore && (
+        <div style={{ textAlign: 'center', marginTop: '48px' }}>
+          <button
+            type="button"
+            onClick={() => setVisibleCount(blogPosts.length)}
+            className="btn-primary"
+            style={{ background: 'transparent', color: 'var(--ink-2)', border: '1px solid var(--border)', display: 'inline-flex' }}
+          >
+            Load More Posts
+          </button>
+        </div>
+      )}
     </div>
   );
 }

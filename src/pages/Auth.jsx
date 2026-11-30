@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowRight, ShieldCheck, CheckCircle2, AlertCircle, Loader2, LogOut, Star } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Api, setAuthSession, clearAuthSession, getCurrentUser } from '../api/apiClient.js';
+import SEO from '../components/SEO.jsx';
 import logoUrl from '../assets/logo.svg';
 
 const REVIEWS = [
@@ -80,6 +81,8 @@ function MarqueeRow({ items, reverse }) {
 
 export default function Auth() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTo = location.state?.from || '/';
   const [currentUser, setCurrentUser] = useState(getCurrentUser());
   const [step, setStep] = useState(1);
   const [phone, setPhone] = useState('');
@@ -109,7 +112,7 @@ export default function Auth() {
       } else {
         setError(res.error || 'Failed to send OTP. Please try again.');
       }
-    } catch (err) {
+    } catch {
       setError('Network connection error. Please try again.');
     } finally {
       setLoading(false);
@@ -130,15 +133,16 @@ export default function Auth() {
       const res = await Api.verifyOtp(cleanPhone, cleanOtp);
       if (res.success && res.data?.access_token) {
         setAuthSession(res.data.access_token, res.data.user);
+        window.dispatchEvent(new Event('visvasa-cart-updated'));
         setCurrentUser(res.data.user);
         setSuccessMsg('Successfully logged in! Redirecting...');
         setTimeout(() => {
-          navigate('/');
-        }, 800);
+          navigate(redirectTo);
+        }, 700);
       } else {
         setError(res.error || 'Invalid OTP code. Please check and try again.');
       }
-    } catch (err) {
+    } catch {
       setError('Verification failed. Please retry.');
     } finally {
       setLoading(false);
@@ -147,6 +151,7 @@ export default function Auth() {
 
   const handleLogout = () => {
     clearAuthSession();
+    window.dispatchEvent(new Event('visvasa-cart-updated'));
     setCurrentUser(null);
     setStep(1);
     setPhone('');
@@ -159,6 +164,11 @@ export default function Auth() {
 
   return (
     <>
+      <SEO
+        title="Sign In | Visvasa Home"
+        description="Sign in with your mobile number via instant OTP to book verified house help in Jaipur."
+        canonical="/login"
+      />
       <style>{`
         @keyframes authScrollLeft {
           0%   { transform: translateX(0px); }
@@ -251,7 +261,7 @@ export default function Auth() {
           <div style={{ width: '100%', maxWidth: 380 }}>
 
             {/* Logo (mobile only) */}
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 32 }}>
+            <div className="auth-mobile-logo">
               <Link to="/">
                 <img src={logoUrl} alt="VisvasaHome" style={{ height: 32 }} />
               </Link>
