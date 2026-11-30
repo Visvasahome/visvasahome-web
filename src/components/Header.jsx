@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ChevronDown, ArrowRight, Phone, Sparkles, MapPin, ShoppingCart, User } from 'lucide-react';
+import { Menu, X, ChevronDown, ArrowRight, Phone, Sparkles, MapPin } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import logoUrl from '../assets/logo.svg';
-import { getCart, getAuthToken } from '../api/apiClient.js';
 
 const headerServices = [
   { id: 'hourly-1hr', name: 'Hourly bookings', img: '/services/catalog/hourly-bookings.png' },
@@ -34,36 +33,17 @@ const citiesList = [
   'Bani Park', 'Tonk Road', 'Civil Lines'
 ];
 
-function getCartCount() {
-  return getCart().reduce((sum, item) => sum + (item.qty || 1), 0);
-}
-
 export default function Header() {
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [citiesOpen, setCitiesOpen] = useState(false);
-  const [cartCount, setCartCount] = useState(() => getCartCount());
-  const [isLoggedIn, setIsLoggedIn] = useState(() => !!getAuthToken());
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    const syncHeaderState = () => {
-      setCartCount(getCartCount());
-      setIsLoggedIn(!!getAuthToken());
-    };
-    window.addEventListener('visvasa-cart-updated', syncHeaderState);
-    window.addEventListener('storage', syncHeaderState);
-    return () => {
-      window.removeEventListener('visvasa-cart-updated', syncHeaderState);
-      window.removeEventListener('storage', syncHeaderState);
-    };
   }, []);
 
   // Lock body scroll when mobile drawer is open
@@ -182,103 +162,10 @@ export default function Header() {
 
           {/* 5. FAQs */}
           <Link to="/#faqs" className="nav-link" onClick={() => handleAnchorNav('faqs')}>FAQs</Link>
-
-          {/* Desktop Action Pills (Cart + Account) */}
-          <div className="header-actions" style={{ marginLeft: '4px' }}>
-            <Link
-              to="/cart"
-              aria-label={`Cart (${cartCount} items)`}
-              style={{
-                position: 'relative',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: 38,
-                height: 38,
-                borderRadius: '50%',
-                background: 'var(--surface)',
-                border: '1px solid var(--border)',
-                color: 'var(--ink-0)',
-              }}
-            >
-              <ShoppingCart size={17} />
-              {cartCount > 0 && (
-                <span style={{
-                  position: 'absolute',
-                  top: -4,
-                  right: -4,
-                  minWidth: 18,
-                  height: 18,
-                  borderRadius: 999,
-                  background: 'var(--primary)',
-                  color: '#fff',
-                  fontSize: '0.68rem',
-                  fontWeight: 800,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: '0 4px',
-                }}>
-                  {cartCount}
-                </span>
-              )}
-            </Link>
-
-            <Link
-              to="/login"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                padding: '8px 16px',
-                borderRadius: 999,
-                background: isLoggedIn ? 'var(--primary-light)' : 'var(--primary)',
-                color: isLoggedIn ? 'var(--primary)' : '#fff',
-                border: isLoggedIn ? '1px solid var(--border-blue)' : '1px solid transparent',
-                fontSize: '0.86rem',
-                fontWeight: 700,
-                whiteSpace: 'nowrap',
-              }}
-            >
-              <User size={15} />
-              <span>{isLoggedIn ? 'Account' : 'Sign In'}</span>
-            </Link>
-          </div>
-
         </nav>
 
-        {/* Mobile Actions + Hamburger Button */}
+        {/* Mobile Hamburger Button */}
         <div className="mobile-header-right" style={{ display: 'none', alignItems: 'center', gap: 8 }}>
-          <Link
-            to="/cart"
-            onClick={closeDrawer}
-            aria-label={`Cart (${cartCount} items)`}
-            className="mobile-nav-btn"
-            style={{ position: 'relative' }}
-          >
-            <ShoppingCart size={20} />
-            {cartCount > 0 && (
-              <span style={{
-                position: 'absolute',
-                top: -4,
-                right: -4,
-                minWidth: 17,
-                height: 17,
-                borderRadius: 999,
-                background: 'var(--primary)',
-                color: '#fff',
-                fontSize: '0.65rem',
-                fontWeight: 800,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '0 4px',
-              }}>
-                {cartCount}
-              </span>
-            )}
-          </Link>
-
           <button
             className="mobile-nav-btn"
             onClick={() => setOpen(!open)}
@@ -388,8 +275,6 @@ export default function Header() {
 
           <Link to="/#how-it-works" className="nav-link" onClick={() => handleAnchorNav('how-it-works')}>How it Works</Link>
           <Link to="/#faqs" className="nav-link" onClick={() => handleAnchorNav('faqs')}>FAQs</Link>
-          <Link to="/cart" className="nav-link" onClick={closeDrawer}>Your Cart {cartCount > 0 ? `(${cartCount})` : ''}</Link>
-          <Link to="/login" className="nav-link" onClick={closeDrawer}>{isLoggedIn ? 'My Account' : 'Sign In / Login'}</Link>
           <Link to="/about" className="nav-link" onClick={closeDrawer}>About Us (Official)</Link>
           <Link to="/founder" className="nav-link" onClick={closeDrawer}>Founder&apos;s Story</Link>
           <Link to="/careers" className="nav-link" onClick={closeDrawer}>Careers &amp; Internships</Link>

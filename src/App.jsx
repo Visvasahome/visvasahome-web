@@ -13,8 +13,6 @@ import Home from './pages/Home.jsx';
 // Lazy-loaded secondary routes for fast initial page load
 const AllServices = lazy(() => import('./pages/AllServices.jsx'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail.jsx'));
-const Cart = lazy(() => import('./pages/Cart.jsx'));
-const Auth = lazy(() => import('./pages/Auth.jsx'));
 const CitiesPage = lazy(() => import('./pages/CitiesPage.jsx'));
 const FAQPage = lazy(() => import('./pages/FAQPage.jsx'));
 const SupportPage = lazy(() => import('./pages/SupportPage.jsx'));
@@ -31,8 +29,7 @@ const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 function Layout() {
   const location = useLocation();
   const isPartnerPage = location.pathname === '/partner' || location.pathname === '/buddy' || location.pathname === '/partner/buddy';
-  const isAuthPage = location.pathname === '/login';
-  const hideChrome = isPartnerPage || isAuthPage;
+  const hideChrome = isPartnerPage;
 
   const policyRoutes = [
     '/policies',
@@ -60,8 +57,6 @@ function Layout() {
           <Route path="/services" element={<AllServices />} />
           <Route path="/services/:id" element={<ServiceDetail />} />
           <Route path="/service/:id" element={<ServiceDetail />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/login" element={<Auth />} />
           <Route path="/cities" element={<CitiesPage />} />
           <Route path="/frequently-asked-questions" element={<FAQPage />} />
           <Route path="/support" element={<SupportPage />} />

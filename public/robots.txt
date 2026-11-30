@@ -5,8 +5,6 @@
 
 User-agent: Googlebot
 Allow: /
-Disallow: /cart
-Disallow: /login
 Disallow: /delete-account
 
 User-agent: Googlebot-Image
@@ -16,14 +14,10 @@ Allow: /services/
 
 User-agent: Bingbot
 Allow: /
-Disallow: /cart
-Disallow: /login
 Disallow: /delete-account
 
 User-agent: *
 Allow: /
-Disallow: /cart
-Disallow: /login
 Disallow: /delete-account
 
 # Sitemap location for Search Engines

@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
-import { ArrowRight, ShoppingCart, Loader2, AlertCircle, CheckCircle2, MapPin } from 'lucide-react';
+import { useParams, Link, useLocation } from 'react-router-dom';
+import { ArrowRight, MapPin, Phone } from 'lucide-react';
 import { ALL_SERVICES_FLAT } from '../data/servicesData.js';
 import { SERVICE_SLUG_ALIASES, getServiceImage } from '../data/serviceImages.js';
-import { Api, getAuthToken, addToCart } from '../api/apiClient.js';
 import SEO from '../components/SEO.jsx';
 
 // Tailored What's Included & Not Included for key services
@@ -160,7 +159,6 @@ const RELATED_SERVICES = [
 
 export default function ServiceDetail() {
   const { id } = useParams();
-  const navigate = useNavigate();
   const location = useLocation();
   const passedService = location.state?.service || null;
 
@@ -193,63 +191,12 @@ export default function ServiceDetail() {
     ]
   };
 
-  // State for booking, locality, and cart
+  // Selected Jaipur locality for display and schema
   const [selectedLocality, setSelectedLocality] = useState(JAIPUR_LOCALITIES[0].name);
-  const [booked, setBooked] = useState(false);
-  const [bookingId, setBookingId] = useState(null);
-  const [bookingLoading, setBookingLoading] = useState(false);
-  const [bookingError, setBookingError] = useState('');
-  const [cartAdded, setCartAdded] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [normalizedId]);
-
-  const handleInstantBook = async () => {
-    setBookingError('');
-    const token = getAuthToken();
-    if (!token) {
-      navigate('/login', { state: { from: location.pathname } });
-      return;
-    }
-
-    setBookingLoading(true);
-    try {
-      const payload = {
-        servicePackageId: catalogService?.id || normalizedId,
-        is_instant: true,
-        address: {
-          address_line: `${selectedLocality}, Jaipur, Rajasthan`,
-          city: 'Jaipur',
-          latitude: 26.9069,
-          longitude: 75.7423
-        }
-      };
-      const res = await Api.createBooking(payload);
-      if (res.success || res.status === 201 || res.data?.id) {
-        const confirmedId = res.data?.id || `VH-${Date.now().toString(36).slice(-6).toUpperCase()}`;
-        setBookingId(confirmedId);
-        setBooked(true);
-      } else {
-        setBookingError(res.error || 'Unable to place instant booking. Please try again.');
-      }
-    } catch {
-      setBookingError('Network error connecting to booking service.');
-    } finally {
-      setBookingLoading(false);
-    }
-  };
-
-  const handleAddToCart = () => {
-    addToCart({
-      id: catalogService?.id || normalizedId,
-      name: serviceName,
-      price: servicePrice,
-      time: catalogService?.time || '45 min'
-    });
-    setCartAdded(true);
-    setTimeout(() => setCartAdded(false), 3500);
-  };
 
   const serviceSchema = {
     '@context': 'https://schema.org',
@@ -310,88 +257,6 @@ export default function ServiceDetail() {
           </nav>
         </div>
       </section>
-
-      {/* ── Alerts: Booking Errors or Cart Confirmation ───────────────────── */}
-      <div style={{ maxWidth: 1040, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
-        {bookingError && (
-          <div style={{
-            background: '#FEF2F2',
-            border: '1px solid #FEE2E2',
-            color: '#DC2626',
-            padding: '14px 18px',
-            borderRadius: 14,
-            marginBottom: 20,
-            fontSize: '0.92rem',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 10
-          }}>
-            <AlertCircle size={18} />
-            <span>{bookingError}</span>
-          </div>
-        )}
-
-        {cartAdded && (
-          <div style={{
-            background: '#EEF0FF',
-            border: '1px solid #BFDBFE',
-            color: '#0A159E',
-            padding: '14px 18px',
-            borderRadius: 14,
-            marginBottom: 20,
-            fontSize: '0.92rem',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center'
-          }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <CheckCircle2 size={18} />
-              <span><strong>{serviceName}</strong> added to cart!</span>
-            </div>
-            <Link to="/cart" style={{ color: '#0E1DC7', fontWeight: 700, textDecoration: 'underline' }}>
-              View Cart &rarr;
-            </Link>
-          </div>
-        )}
-
-        {booked && (
-          <div style={{
-            background: '#EEF0FF',
-            border: '1.5px solid #BFDBFE',
-            borderRadius: '16px',
-            padding: '24px',
-            marginBottom: 24,
-            textAlign: 'center'
-          }}>
-            <div style={{
-              width: 48,
-              height: 48,
-              borderRadius: '50%',
-              background: '#C7CDFC',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: 10
-            }}>
-              <CheckCircle2 size={28} color="#0E1DC7" />
-            </div>
-            <h4 style={{ color: '#0E1DC7', fontWeight: 900, fontSize: '1.3rem', margin: '0 0 6px' }}>
-              Booking Confirmed #{bookingId ? bookingId.slice(0, 8).toUpperCase() : 'VH-CONFIRMED'}
-            </h4>
-            <p style={{ color: '#3A4253', fontSize: '0.95rem', margin: '0 0 16px', maxWidth: 440, marginInline: 'auto' }}>
-              Verified Pro arriving in ~15 minutes at <strong>{selectedLocality}, Jaipur</strong>. Pay cash or UPI after completion.
-            </p>
-            <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link to="/services" style={{ padding: '8px 20px', background: '#1B212C', color: '#FFF', borderRadius: 10, textDecoration: 'none', fontWeight: 600, fontSize: '0.9rem' }}>
-                Browse More Services
-              </Link>
-              <Link to="/cart" style={{ padding: '8px 20px', background: '#E8E9EE', color: '#1B212C', borderRadius: 10, textDecoration: 'none', fontWeight: 600, fontSize: '0.9rem' }}>
-                View Cart
-              </Link>
-            </div>
-          </div>
-        )}
-      </div>
 
       {/* ── 2. Hero Section ────────────────────────────────────────────────── */}
       <section className="sd-hero-section">
@@ -527,19 +392,16 @@ export default function ServiceDetail() {
                   </select>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleInstantBook}
-                  disabled={bookingLoading}
+                <a
+                  href="tel:+919057567160"
                   style={{
                     background: '#0E1DC7',
                     color: '#FFFFFF',
-                    border: 'none',
                     borderRadius: 10,
                     padding: '10px 20px',
                     fontSize: '0.95rem',
                     fontWeight: 700,
-                    cursor: bookingLoading ? 'not-allowed' : 'pointer',
+                    textDecoration: 'none',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 8,
@@ -548,30 +410,9 @@ export default function ServiceDetail() {
                   onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.9'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.opacity = '1'; }}
                 >
-                  {bookingLoading ? <Loader2 size={16} className="animate-spin" /> : `⚡ Instant Book (₹${servicePrice})`}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleAddToCart}
-                  style={{
-                    background: '#E8E9EE',
-                    color: '#1B212C',
-                    border: '1.5px solid #D6D8E0',
-                    borderRadius: 10,
-                    padding: '10px 16px',
-                    fontSize: '0.92rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 6
-                  }}
-                  onMouseEnter={(e) => { e.currentTarget.style.background = '#EEF0FF'; e.currentTarget.style.borderColor = '#0E1DC7'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.background = '#E8E9EE'; e.currentTarget.style.borderColor = '#D6D8E0'; }}
-                >
-                  <ShoppingCart size={15} /> Add to Cart
-                </button>
+                  <Phone size={15} />
+                  <span>Call to Book (Starts ₹{servicePrice})</span>
+                </a>
               </div>
             </div>
 
@@ -819,38 +660,16 @@ export default function ServiceDetail() {
         </div>
 
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <button
-            type="button"
-            onClick={handleAddToCart}
-            style={{
-              background: '#E8E9EE',
-              color: '#1B212C',
-              border: '1px solid #D6D8E0',
-              borderRadius: 10,
-              padding: '10px 14px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-            aria-label="Add to cart"
-          >
-            <ShoppingCart size={18} />
-          </button>
-
-          <button
-            type="button"
-            onClick={handleInstantBook}
-            disabled={bookingLoading}
+          <a
+            href="tel:+919057567160"
             style={{
               background: '#0E1DC7',
               color: '#FFFFFF',
-              border: 'none',
               borderRadius: 10,
               padding: '10px 18px',
               fontSize: '0.92rem',
               fontWeight: 800,
-              cursor: bookingLoading ? 'not-allowed' : 'pointer',
+              textDecoration: 'none',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
@@ -858,8 +677,9 @@ export default function ServiceDetail() {
               whiteSpace: 'nowrap'
             }}
           >
-            {bookingLoading ? <Loader2 size={16} className="animate-spin" /> : '⚡ Instant Book'}
-          </button>
+            <Phone size={15} />
+            <span>Call to Book</span>
+          </a>
         </div>
       </div>
 
