@@ -234,7 +234,7 @@ export default function Services() {
         </div>
 
         {/* ── Bottom Pagination & View All ─────────────────────────────────── */}
-        <div style={{
+        <div className="svc-bottom-bar" style={{
           marginTop: 36,
           display: 'flex',
           alignItems: 'center',

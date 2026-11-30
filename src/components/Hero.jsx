@@ -45,13 +45,15 @@ export default function Hero() {
         className="hero-wrapper"
       >
         {/* ── Left Content Column ────────────────────────────────────────── */}
-        <div style={{ flex: '1 1 520px', maxWidth: '620px', paddingBottom: 'clamp(32px, 5vw, 60px)' }}>
+        <div className="hero-left-col" style={{ flex: '1 1 440px', maxWidth: '620px', paddingBottom: 'clamp(32px, 5vw, 60px)' }}>
 
           {/* Pill Badge */}
           <div
             style={{
               display: 'inline-flex',
               alignItems: 'center',
+              justifyContent: 'center',
+              flexWrap: 'wrap',
               gap: '8px',
               padding: '6px 14px',
               borderRadius: '9999px',
@@ -59,6 +61,7 @@ export default function Hero() {
               border: '1px solid #D6D8E0',
               boxShadow: '0 2px 6px rgba(27,33,44,0.04)',
               marginBottom: '20px',
+              maxWidth: '100%',
             }}
           >
             <span
@@ -260,7 +263,7 @@ export default function Hero() {
         {/* ── Right Column: Visvasa Home Official Verified Partner ───────── */}
         <div
           style={{
-            flex: '1 1 380px',
+            flex: '1 1 340px',
             maxWidth: '520px',
             display: 'flex',
             alignItems: 'flex-end',

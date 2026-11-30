@@ -500,12 +500,12 @@ export default function FounderPage() {
           <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
             Our Trajectory
           </span>
-          <h2 style={{ fontSize: '2.3rem', fontWeight: 900, color: 'var(--ink-0)', marginTop: '8px', letterSpacing: '-0.02em' }}>
+          <h2 style={{ fontSize: 'clamp(1.65rem, 4vw, 2.3rem)', fontWeight: 900, color: 'var(--ink-0)', marginTop: '8px', letterSpacing: '-0.02em' }}>
             Milestones of Trust & Growth
           </h2>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '20px' }}>
 
           <div style={{ background: 'var(--surface)', padding: '28px', borderRadius: '20px', border: '1px solid #D6D8E0', boxShadow: 'var(--shadow-sm)' }}>
             <span style={{ display: 'inline-block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary)', background: 'var(--primary-light)', padding: '4px 12px', borderRadius: '8px', marginBottom: '14px' }}>

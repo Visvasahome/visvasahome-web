@@ -263,7 +263,7 @@ export default function AllServices() {
       <section style={{
         background: 'linear-gradient(180deg, rgba(14, 29, 199, 0.04) 0%, transparent 100%)',
         borderBottom: '1px solid var(--border)',
-        padding: '52px 20px 44px',
+        padding: 'clamp(32px, 5vw, 52px) 16px clamp(28px, 4vw, 44px)',
         textAlign: 'center',
         position: 'relative',
       }}>
@@ -425,7 +425,7 @@ export default function AllServices() {
         <div style={{
           maxWidth: 1280,
           margin: '0 auto',
-          padding: '10px 20px',
+          padding: '10px 16px',
           display: 'flex',
           gap: 8,
           overflowX: 'auto',

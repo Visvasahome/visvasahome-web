@@ -514,7 +514,7 @@ export default function CareersPage() {
           {/* 4 Startup Badges */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
             gap: 12,
             maxWidth: 960,
             margin: '0 auto'
@@ -737,7 +737,7 @@ export default function CareersPage() {
                         </p>
 
                         <div style={{
-                          display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                          display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
                           gap: 16, marginBottom: 14
                         }}>
                           {/* Responsibilities */}
@@ -960,7 +960,7 @@ export default function CareersPage() {
 
                 {/* 3. Name & Email row */}
                 <div style={{
-                  display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                  display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
                   gap: 14
                 }}>
                   <div>
@@ -1008,7 +1008,7 @@ export default function CareersPage() {
 
                 {/* 4. Phone & Current City */}
                 <div style={{
-                  display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                  display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
                   gap: 14
                 }}>
                   <div>
@@ -1065,7 +1065,7 @@ export default function CareersPage() {
 
                 {/* 5. College / Experience */}
                 <div style={{
-                  display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                  display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
                   gap: 14
                 }}>
                   <div>
@@ -1133,7 +1133,7 @@ export default function CareersPage() {
 
                 {/* 6. Resume Link & GitHub / Portfolio Link */}
                 <div style={{
-                  display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                  display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
                   gap: 14
                 }}>
                   <div>

@@ -12,22 +12,19 @@ const reviews = [
   { name: 'Karishma',    initial: 'K', locality: 'Suncity, Jaipur',        rating: 5, text: 'Absolutely excellent service! The team was prompt and professional throughout. Would love to use it again.' },
 ];
 
-/* Each card slot = 320px wide + 16px gap = 336px */
-const SLOT = 336;
-
 function ReviewCard({ r }) {
   return (
     <div
       className="tm-card"
       style={{
-        width: 320,
-        minHeight: 210,
-        marginRight: 16,
+        width: 'var(--tm-card-w, 320px)',
+        minHeight: 200,
+        marginRight: 'var(--tm-gap, 16px)',
         flexShrink: 0,
         background: 'var(--surface)',
         borderRadius: '20px',
         border: '1px solid var(--border)',
-        padding: '24px',
+        padding: 'clamp(18px, 3vw, 24px)',
         boxShadow: 'var(--shadow-sm)',
         display: 'flex',
         flexDirection: 'column',
@@ -113,14 +110,18 @@ export default function Testimonials() {
   const row2 = reviews.slice(4);
 
   return (
-    <section className="testimonials-section" id="testimonials" style={{ padding: '96px 0', background: 'var(--bg-page)', overflow: 'hidden' }}>
+    <section className="testimonials-section" id="testimonials" style={{ padding: 'clamp(52px, 7vw, 96px) 0', background: 'var(--bg-page)', overflow: 'hidden' }}>
       <style>{`
+        .testimonials-section {
+          --tm-card-w: 320px;
+          --tm-gap: 16px;
+        }
         @keyframes tmScrollLeft {
           0%   { transform: translateX(0px); }
-          100% { transform: translateX(calc(-4 * ${SLOT}px)); }
+          100% { transform: translateX(calc(-4 * (var(--tm-card-w) + var(--tm-gap)))); }
         }
         @keyframes tmScrollRight {
-          0%   { transform: translateX(calc(-4 * ${SLOT}px)); }
+          0%   { transform: translateX(calc(-4 * (var(--tm-card-w) + var(--tm-gap)))); }
           100% { transform: translateX(0px); }
         }
         .tm-outer:hover .tm-track {
@@ -134,9 +135,19 @@ export default function Testimonials() {
           box-shadow: 0 12px 28px -4px rgba(14, 29, 199, 0.12), 0 4px 10px -2px rgba(27, 33, 44, 0.05);
           border-color: var(--border-blue);
         }
+        @media (max-width: 768px) {
+          .testimonials-section {
+            --tm-card-w: 280px;
+            --tm-gap: 14px;
+          }
+        }
         @media (max-width: 640px) {
+          .testimonials-section {
+            --tm-card-w: 264px;
+            --tm-gap: 12px;
+          }
           .tm-fade {
-            width: 40px !important;
+            width: 32px !important;
           }
         }
       `}</style>

@@ -9,8 +9,8 @@ const steps = [
   },
   {
     step: 'STEP 2',
-    title: 'Add it to your cart',
-    desc: 'Stack multiple tasks into one booking. Your Pro handles them all in a single visit.',
+    title: 'Pick your duration & slot',
+    desc: 'Select hourly help or individual tasks tailored to your home needs.',
     mockup: 'cart'
   },
   {
@@ -62,7 +62,7 @@ export default function HowItWorks() {
                         <div className="mockup-opt">1 hr</div>
                         <div className="mockup-opt active">1.5 hrs</div>
                       </div>
-                      <div className="mockup-btn">ADD TO CART</div>
+                      <div className="mockup-btn">BOOK SERVICE</div>
                     </div>
                   )}
                   {s.mockup === 'checkout' && (

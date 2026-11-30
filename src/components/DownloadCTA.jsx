@@ -3,7 +3,7 @@ import logoUrl from '../assets/logo.svg';
 
 export default function DownloadCTA() {
   return (
-    <section style={{ padding: '36px 20px 72px', background: 'var(--bg-page)' }}>
+    <section style={{ padding: 'clamp(24px, 4vw, 36px) clamp(12px, 3vw, 20px) clamp(44px, 7vw, 72px)', background: 'var(--bg-page)' }}>
       <div 
         id="download-cta-card"
         style={{ 
@@ -140,36 +140,36 @@ export default function DownloadCTA() {
               border-radius: 99px;
             }
 
-            @media (max-width: 800px) {
+            @media (max-width: 900px) {
               .vh-mockup-wrapper {
-                height: 385px;
+                height: 390px;
               }
               .vh-mockup-stage {
-                transform: scale(0.85);
+                transform: scale(0.86);
               }
             }
             @media (max-width: 640px) {
               .vh-mockup-wrapper {
-                height: 320px;
+                height: 300px;
               }
               .vh-mockup-stage {
-                transform: scale(0.70);
+                transform: scale(0.66);
               }
             }
             @media (max-width: 480px) {
               .vh-mockup-wrapper {
-                height: 260px;
+                height: 235px;
               }
               .vh-mockup-stage {
-                transform: scale(0.56);
+                transform: scale(0.51);
               }
             }
             @media (max-width: 380px) {
               .vh-mockup-wrapper {
-                height: 220px;
+                height: 195px;
               }
               .vh-mockup-stage {
-                transform: scale(0.48);
+                transform: scale(0.42);
               }
             }
           `}</style>
