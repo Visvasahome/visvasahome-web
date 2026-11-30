@@ -1,8 +1,0 @@
-.footer { padding: 4rem 2rem; background: #F5F5F5; color: #262626; border-top: 1px solid #E5E7EB; }
-.footer-top { display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem; }
-.footer-links { display: flex; gap: 1.5rem; margin-bottom: 1rem; }
-.footer-link { color: #545454; text-decoration: none; font-weight: 500; transition: color 0.2s ease; }
-.footer-link:hover { color: #0E1DC7; }
-.footer-social { display: flex; gap: 1rem; }
-.social-icon { color: #4B5563; }
-.footer-bottom { text-align: center; font-size: 0.88rem; color: #737373; }

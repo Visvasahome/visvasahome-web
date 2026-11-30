@@ -1,6 +1,0 @@
-.cities-section { padding:4rem 2rem; background:var(--bg-page); }
-.section-title { font-size:2rem; margin-bottom:2rem; text-align:center; color:var(--ink-0); }
-.cities-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1.5rem; }
-.city-card { text-align:center; background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1.5rem; }
-.city-img { width:100%; height:auto; border-radius:0.5rem; }
-.city-name { margin-top:0.5rem; font-size:1.1rem; color:var(--ink-0); font-weight:600; }
