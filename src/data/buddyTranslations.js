@@ -14,19 +14,19 @@ export const buddyContentByLang = {
         "num": 1,
         "title": "Install the app and join as Buddy",
         "desc": "Get the Visvasa Partner app from the Play Store. When you sign up, choose Buddy.",
-        "img": "/buddy/step-1.jpg"
+        "img": "/media/buddy/step-1.jpg"
       },
       {
         "num": 2,
         "title": "Add your details and bank account",
         "desc": "Enter your name and gender. Add your bank account details and PAN number for payouts.",
-        "img": "/buddy/step-2.jpg"
+        "img": "/media/buddy/step-2.jpg"
       },
       {
         "num": 3,
         "title": "Share your referral code",
         "desc": "Share your code on WhatsApp with anyone who could work as a Visvasa Pro. Earn up to ₹3,000 for every one who joins.",
-        "img": "/buddy/step-3.jpg"
+        "img": "/media/buddy/step-3.jpg"
       }
     ],
     "faqTitle": "Frequently asked questions",
@@ -78,19 +78,19 @@ export const buddyContentByLang = {
         "num": 1,
         "title": "app इंस्टॉल करें और Buddy के तौर पर जुड़ें",
         "desc": "Play Store से Visvasa Partner app लें। साइन अप करते समय, Buddy चुनें।",
-        "img": "/buddy/step-1.jpg"
+        "img": "/media/buddy/step-1.jpg"
       },
       {
         "num": 2,
         "title": "अपनी डिटेल्स और बैंक अकाउंट जोड़ें",
         "desc": "अपना नाम और जेंडर दर्ज करें। पेआउट के लिए अपनी बैंक अकाउंट डिटेल्स और PAN नंबर जोड़ें।",
-        "img": "/buddy/step-2.jpg"
+        "img": "/media/buddy/step-2.jpg"
       },
       {
         "num": 3,
         "title": "अपना रेफरल कोड शेयर करें",
         "desc": "अपना कोड WhatsApp पर किसी भी ऐसे व्यक्ति के साथ शेयर करें जो Visvasa Pro के रूप में काम कर सके। जुड़ने वाले हर व्यक्ति पर ₹3,000 तक कमाएं।",
-        "img": "/buddy/step-3.jpg"
+        "img": "/media/buddy/step-3.jpg"
       }
     ],
     "faqTitle": "अक्सर पूछे जाने वाले सवाल",
@@ -142,19 +142,19 @@ export const buddyContentByLang = {
         "num": 1,
         "title": "app ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಮತ್ತು Buddy ಆಗಿ ಸೇರಿ",
         "desc": "Play Store ನಿಂದ Visvasa Partner app ಪಡೆಯಿರಿ. ಸೈನ್ ಅಪ್ ಮಾಡುವಾಗ, Buddy ಆಯ್ಕೆಮಾಡಿ.",
-        "img": "/buddy/step-1.jpg"
+        "img": "/media/buddy/step-1.jpg"
       },
       {
         "num": 2,
         "title": "ನಿಮ್ಮ ಡೀಟೇಲ್ಸ್ ಮತ್ತು ಬ್ಯಾಂಕ್ ಅಕೌಂಟ್ ಸೇರಿಸಿ",
         "desc": "ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಜೆಂಡರ್ ನಮೂದಿಸಿ. ಪೇಔಟ್‌ಗಳಿಗಾಗಿ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಅಕೌಂಟ್ ಡೀಟೇಲ್ಸ್ ಮತ್ತು PAN ನಂಬರ್ ಸೇರಿಸಿ.",
-        "img": "/buddy/step-2.jpg"
+        "img": "/media/buddy/step-2.jpg"
       },
       {
         "num": 3,
         "title": "ನಿಮ್ಮ ರೆಫರಲ್ ಕೋಡ್ ಶೇರ್ ಮಾಡಿ",
         "desc": "Visvasa Pro ಆಗಿ ಕೆಲಸ ಮಾಡಬಲ್ಲ ಯಾರೊಂದಿಗಾದರೂ ನಿಮ್ಮ ಕೋಡ್ ಅನ್ನು WhatsApp ನಲ್ಲಿ ಶೇರ್ ಮಾಡಿ. ಸೇರುವ ಪ್ರತಿಯೊಬ್ಬರಿಗೂ ₹3,000 ವರೆಗೆ ಗಳಿಸಿ.",
-        "img": "/buddy/step-3.jpg"
+        "img": "/media/buddy/step-3.jpg"
       }
     ],
     "faqTitle": "ಪದೇ ಪದೇ ಕೇಳಲಾಗುವ ಪ್ರಶ್ನೆಗಳು",
@@ -206,19 +206,19 @@ export const buddyContentByLang = {
         "num": 1,
         "title": "app इन्स्टॉल करा आणि Buddy म्हणून जॉईन व्हा",
         "desc": "Play Store वरून Visvasa Partner app मिळवा. साईन अप करताना, Buddy निवडा.",
-        "img": "/buddy/step-1.jpg"
+        "img": "/media/buddy/step-1.jpg"
       },
       {
         "num": 2,
         "title": "तुमचे डिटेल्स आणि बँक अकाउंट ॲड करा",
         "desc": "तुमचे नाव आणि जेंडर टाका. पेआउट्ससाठी तुमचे बँक अकाउंट डिटेल्स आणि PAN नंबर ॲड करा.",
-        "img": "/buddy/step-2.jpg"
+        "img": "/media/buddy/step-2.jpg"
       },
       {
         "num": 3,
         "title": "तुमचा रेफरल कोड शेअर करा",
         "desc": "जो कोणी Visvasa Pro म्हणून काम करू शकेल अशा कोणासोबतही तुमचा कोड WhatsApp वर शेअर करा. जॉईन होणाऱ्या प्रत्येकामागे ₹3,000 पर्यंत कमवा.",
-        "img": "/buddy/step-3.jpg"
+        "img": "/media/buddy/step-3.jpg"
       }
     ],
     "faqTitle": "वारंवार विचारले जाणारे प्रश्न",
@@ -270,19 +270,19 @@ export const buddyContentByLang = {
         "num": 1,
         "title": "app ইনস্টল করুন এবং Buddy হিসেবে যোগ দিন",
         "desc": "Play Store থেকে Visvasa Partner app নিন। সাইন আপ করার সময় Buddy বেছে নিন।",
-        "img": "/buddy/step-1.jpg"
+        "img": "/media/buddy/step-1.jpg"
       },
       {
         "num": 2,
         "title": "আপনার ডিটেইলস এবং ব্যাংক একাউন্ট যোগ করুন",
         "desc": "আপনার নাম এবং জেন্ডার দিন। পেআউট-এর জন্য আপনার ব্যাংক একাউন্ট ডিটেইলস এবং PAN নম্বর যোগ করুন।",
-        "img": "/buddy/step-2.jpg"
+        "img": "/media/buddy/step-2.jpg"
       },
       {
         "num": 3,
         "title": "আপনার রেফারেল কোড শেয়ার করুন",
         "desc": "Visvasa Pro হিসেবে কাজ করতে পারে এমন যে কারো সাথে WhatsApp-এ আপনার কোড শেয়ার করুন। যোগ দেওয়া প্রতিটি মানুষের জন্য ₹3,000 পর্যন্ত আয় করুন।",
-        "img": "/buddy/step-3.jpg"
+        "img": "/media/buddy/step-3.jpg"
       }
     ],
     "faqTitle": "সচরাচর জিজ্ঞাস্য প্রশ্ন",
@@ -334,19 +334,19 @@ export const buddyContentByLang = {
         "num": 1,
         "title": "app ఇన్‌స్టాల్ చేయండి మరియు Buddy గా జాయిన్ అవ్వండి",
         "desc": "Play Store నుండి Visvasa Partner app పొందండి. సైన్ అప్ చేసేటప్పుడు, Buddy ని ఎంచుకోండి.",
-        "img": "/buddy/step-1.jpg"
+        "img": "/media/buddy/step-1.jpg"
       },
       {
         "num": 2,
         "title": "మీ డీటెయిల్స్ మరియు బ్యాంక్ అకౌంట్ యాడ్ చేయండి",
         "desc": "మీ పేరు మరియు జెండర్ ఎంటర్ చేయండి. పేఅవుట్స్ కోసం మీ బ్యాంక్ అకౌంట్ డీటెయిల్స్ మరియు PAN నంబర్ యాడ్ చేయండి.",
-        "img": "/buddy/step-2.jpg"
+        "img": "/media/buddy/step-2.jpg"
       },
       {
         "num": 3,
         "title": "మీ రెఫరల్ కోడ్ షేర్ చేయండి",
         "desc": "Visvasa Pro గా పని చేయగలిగే వారితో మీ కోడ్ ను WhatsApp లో షేర్ చేయండి. జాయిన్ అయ్యే ప్రతి ఒక్కరిపై ₹3,000 వరకు సంపాదించండి.",
-        "img": "/buddy/step-3.jpg"
+        "img": "/media/buddy/step-3.jpg"
       }
     ],
     "faqTitle": "తరచుగా అడిగే ప్రశ్నలు",
@@ -398,19 +398,19 @@ export const buddyContentByLang = {
         "num": 1,
         "title": "app இன்ஸ்டால் செய்து Buddy-ஆக இணையுங்கள்",
         "desc": "Play Store-இல் இருந்து Visvasa Partner app-ஐ பெறுங்கள். சைன் அப் செய்யும் போது, Buddy-ஐ தேர்வு செய்யவும்.",
-        "img": "/buddy/step-1.jpg"
+        "img": "/media/buddy/step-1.jpg"
       },
       {
         "num": 2,
         "title": "உங்கள் டீடெயில்ஸ் மற்றும் பேங்க் அக்கவுண்ட்-ஐ சேர்க்கவும்",
         "desc": "உங்கள் பெயர் மற்றும் ஜெண்டர்-ஐ உள்ளிடவும். பேஅவுட்-க்காக உங்கள் பேங்க் அக்கவுண்ட் டீடெயில்ஸ் மற்றும் PAN நம்பர்-ஐ சேர்க்கவும்.",
-        "img": "/buddy/step-2.jpg"
+        "img": "/media/buddy/step-2.jpg"
       },
       {
         "num": 3,
         "title": "உங்கள் ரெஃபரல் கோடு-ஐ ஷேர் செய்யவும்",
         "desc": "Visvasa Pro-வாக வேலை செய்யக்கூடிய யாருடனும் உங்கள் கோடு-ஐ WhatsApp-இல் ஷேர் செய்யவும். இணையும் ஒவ்வொருவருக்கும் ₹3,000 வரை சம்பாதியுங்கள்.",
-        "img": "/buddy/step-3.jpg"
+        "img": "/media/buddy/step-3.jpg"
       }
     ],
     "faqTitle": "அடிக்கடி கேட்கப்படும் கேள்விகள்",
@@ -462,19 +462,19 @@ export const buddyContentByLang = {
         "num": 1,
         "title": "app ઇન્સ્ટોલ કરો અને Buddy તરીકે જોડાઓ",
         "desc": "Play Store પરથી Visvasa Partner app મેળવો. સાઇન અપ કરતી વખતે, Buddy પસંદ કરો.",
-        "img": "/buddy/step-1.jpg"
+        "img": "/media/buddy/step-1.jpg"
       },
       {
         "num": 2,
         "title": "તમારી ડિટેલ્સ અને બેંક એકાઉન્ટ ઉમેરો",
         "desc": "તમારું નામ અને જેન્ડર દાખલ કરો. પેઆઉટ માટે તમારી બેંક એકાઉન્ટ ડિટેલ્સ અને PAN નંબર ઉમેરો.",
-        "img": "/buddy/step-2.jpg"
+        "img": "/media/buddy/step-2.jpg"
       },
       {
         "num": 3,
         "title": "તમારો રેફરલ કોડ શેર કરો",
         "desc": "જે કોઈ Visvasa Pro તરીકે કામ કરી શકે તેમની સાથે તમારો કોડ WhatsApp પર શેર કરો. જોડાનાર દરેક વ્યક્તિ પર ₹3,000 સુધી કમાઓ.",
-        "img": "/buddy/step-3.jpg"
+        "img": "/media/buddy/step-3.jpg"
       }
     ],
     "faqTitle": "વારંવાર પૂછાતા પ્રશ્નો",

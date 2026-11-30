@@ -10,7 +10,7 @@ Disallow: /delete-account
 User-agent: Googlebot-Image
 Allow: /
 Allow: /assets/
-Allow: /services/
+Allow: /media/
 
 User-agent: Bingbot
 Allow: /

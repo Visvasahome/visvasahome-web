@@ -145,16 +145,16 @@ const JAIPUR_LOCALITIES = [
 
 // 10 Curated related services for the bottom grid
 const RELATED_SERVICES = [
-  { id: 'hourly-1hr', name: 'Hourly bookings', img: '/services/catalog/hourly-bookings.png' },
-  { id: 'fridge-cleaning', name: 'Fridge Cleaning', img: '/services/catalog/fridge-cleaning.png' },
-  { id: 'packing-unpacking', name: 'Packing or Unpacking', img: '/services/catalog/packing-unpacking.png' },
-  { id: 'utensils', name: 'Utensils', img: '/services/catalog/utensils.png' },
-  { id: 'kitchen-prep', name: 'Kitchen Prep', img: '/services/catalog/kitchen-prep.png' },
-  { id: 'dusting-wiping', name: 'Dusting & Wiping', img: '/services/catalog/dusting-wiping.png' },
-  { id: 'sweeping-mopping', name: 'Sweeping & Mopping', img: '/services/catalog/sweeping-mopping.png' },
-  { id: 'pre-party-clean', name: 'Pre-Party Express Clean', img: '/services/catalog/pre-party-clean.png' },
-  { id: 'wardrobe-cleaning', name: 'Complete Wardrobe Cleaning', img: '/services/catalog/wardrobe-cleaning.png' },
-  { id: 'after-party-clean', name: 'After-Party Express Clean', img: '/services/catalog/after-party-clean.png' },
+  { id: 'hourly-1hr', name: 'Hourly bookings', img: '/media/services/catalog/hourly-bookings.png' },
+  { id: 'fridge-cleaning', name: 'Fridge Cleaning', img: '/media/services/catalog/fridge-cleaning.png' },
+  { id: 'packing-unpacking', name: 'Packing or Unpacking', img: '/media/services/catalog/packing-unpacking.png' },
+  { id: 'utensils', name: 'Utensils', img: '/media/services/catalog/utensils.png' },
+  { id: 'kitchen-prep', name: 'Kitchen Prep', img: '/media/services/catalog/kitchen-prep.png' },
+  { id: 'dusting-wiping', name: 'Dusting & Wiping', img: '/media/services/catalog/dusting-wiping.png' },
+  { id: 'sweeping-mopping', name: 'Sweeping & Mopping', img: '/media/services/catalog/sweeping-mopping.png' },
+  { id: 'pre-party-clean', name: 'Pre-Party Express Clean', img: '/media/services/catalog/pre-party-clean.png' },
+  { id: 'wardrobe-cleaning', name: 'Complete Wardrobe Cleaning', img: '/media/services/catalog/wardrobe-cleaning.png' },
+  { id: 'after-party-clean', name: 'After-Party Express Clean', img: '/media/services/catalog/after-party-clean.png' },
 ];
 
 export default function ServiceDetail() {
@@ -424,7 +424,7 @@ export default function ServiceDetail() {
                   alt={serviceName}
                   onError={(e) => {
                     e.currentTarget.onerror = null;
-                    e.currentTarget.src = '/services/catalog/hourly-bookings.png';
+                    e.currentTarget.src = '/media/services/catalog/hourly-bookings.png';
                   }}
                 />
               </div>
@@ -542,7 +542,7 @@ export default function ServiceDetail() {
                     loading="lazy"
                     onError={(e) => {
                       e.currentTarget.onerror = null;
-                      e.currentTarget.src = '/services/catalog/hourly-bookings.png';
+                      e.currentTarget.src = '/media/services/catalog/hourly-bookings.png';
                     }}
                   />
                 </div>

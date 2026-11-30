@@ -7,32 +7,32 @@ import { getServiceImage } from '../data/serviceImages.js';
 /* ─── 1. Exact 20 Reference Services for Page 1 ────────────────────────────── */
 const PAGE_1_SERVICES = [
   // Row 1
-  { id: 'hourly-1hr', name: 'Hourly bookings', img: '/services/catalog/hourly-bookings.png', categoryId: 'housework', categoryName: 'Housework' },
-  { id: 'bathroom-basic', name: 'Bathroom Cleaning', img: '/services/catalog/bathroom-cleaning.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
-  { id: 'fridge-cleaning', name: 'Fridge Cleaning', img: '/services/catalog/fridge-cleaning.png', categoryId: 'kitchen', categoryName: 'Kitchen' },
-  { id: 'packing-unpacking', name: 'Packing or Unpacking', img: '/services/catalog/packing-unpacking.png', categoryId: 'housework', categoryName: 'Housework' },
-  { id: 'utensils', name: 'Utensils', img: '/services/catalog/utensils.png', categoryId: 'kitchen', categoryName: 'Kitchen' },
-  { id: 'kitchen-prep', name: 'Kitchen Prep', img: '/services/catalog/kitchen-prep.png', categoryId: 'kitchen', categoryName: 'Kitchen' },
+  { id: 'hourly-1hr', name: 'Hourly bookings', img: '/media/services/catalog/hourly-bookings.png', categoryId: 'housework', categoryName: 'Housework' },
+  { id: 'bathroom-basic', name: 'Bathroom Cleaning', img: '/media/services/catalog/bathroom-cleaning.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
+  { id: 'fridge-cleaning', name: 'Fridge Cleaning', img: '/media/services/catalog/fridge-cleaning.png', categoryId: 'kitchen', categoryName: 'Kitchen' },
+  { id: 'packing-unpacking', name: 'Packing or Unpacking', img: '/media/services/catalog/packing-unpacking.png', categoryId: 'housework', categoryName: 'Housework' },
+  { id: 'utensils', name: 'Utensils', img: '/media/services/catalog/utensils.png', categoryId: 'kitchen', categoryName: 'Kitchen' },
+  { id: 'kitchen-prep', name: 'Kitchen Prep', img: '/media/services/catalog/kitchen-prep.png', categoryId: 'kitchen', categoryName: 'Kitchen' },
 
   // Row 2
-  { id: 'dusting-wiping', name: 'Dusting & Wiping', img: '/services/catalog/dusting-wiping.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
-  { id: 'sweeping-mopping', name: 'Sweeping & Mopping', img: '/services/catalog/sweeping-mopping.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
-  { id: 'pre-party-clean', name: 'Pre-Party Express Clean', img: '/services/catalog/pre-party-clean.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
-  { id: 'wardrobe-cleaning', name: 'Complete Wardrobe Cleaning', img: '/services/catalog/wardrobe-cleaning.png', categoryId: 'housework', categoryName: 'Housework' },
-  { id: 'after-party-clean', name: 'After-Party Express Clean', img: '/services/catalog/after-party-clean.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
-  { id: 'ironing-folding', name: 'Ironing & Folding', img: '/services/catalog/ironing-folding.png', categoryId: 'housework', categoryName: 'Housework' },
+  { id: 'dusting-wiping', name: 'Dusting & Wiping', img: '/media/services/catalog/dusting-wiping.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
+  { id: 'sweeping-mopping', name: 'Sweeping & Mopping', img: '/media/services/catalog/sweeping-mopping.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
+  { id: 'pre-party-clean', name: 'Pre-Party Express Clean', img: '/media/services/catalog/pre-party-clean.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
+  { id: 'wardrobe-cleaning', name: 'Complete Wardrobe Cleaning', img: '/media/services/catalog/wardrobe-cleaning.png', categoryId: 'housework', categoryName: 'Housework' },
+  { id: 'after-party-clean', name: 'After-Party Express Clean', img: '/media/services/catalog/after-party-clean.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
+  { id: 'ironing-folding', name: 'Ironing & Folding', img: '/media/services/catalog/ironing-folding.png', categoryId: 'housework', categoryName: 'Housework' },
 
   // Row 3
-  { id: 'window-cleaning', name: 'Window Cleaning', img: '/services/catalog/window-cleaning.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
-  { id: 'laundry', name: 'Laundry', img: '/services/catalog/laundry.png', categoryId: 'housework', categoryName: 'Housework' },
-  { id: 'kitchen-surface-clean', name: 'Kitchen Cleaning', img: '/services/catalog/kitchen-cleaning.png', categoryId: 'kitchen', categoryName: 'Kitchen' },
-  { id: 'balcony-cleaning', name: 'Balcony Cleaning', img: '/services/catalog/balcony-cleaning.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
-  { id: 'fan-cleaning', name: 'Fan Cleaning', img: '/services/catalog/fan-cleaning.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
-  { id: 'kitchen-cabinet-cleaning', name: 'Kitchen Cabinet Cleaning', img: '/services/catalog/kitchen-cabinet-cleaning.png', categoryId: 'kitchen', categoryName: 'Kitchen' },
+  { id: 'window-cleaning', name: 'Window Cleaning', img: '/media/services/catalog/window-cleaning.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
+  { id: 'laundry', name: 'Laundry', img: '/media/services/catalog/laundry.png', categoryId: 'housework', categoryName: 'Housework' },
+  { id: 'kitchen-surface-clean', name: 'Kitchen Cleaning', img: '/media/services/catalog/kitchen-cleaning.png', categoryId: 'kitchen', categoryName: 'Kitchen' },
+  { id: 'balcony-cleaning', name: 'Balcony Cleaning', img: '/media/services/catalog/balcony-cleaning.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
+  { id: 'fan-cleaning', name: 'Fan Cleaning', img: '/media/services/catalog/fan-cleaning.png', categoryId: 'cleaning', categoryName: 'Cleaning' },
+  { id: 'kitchen-cabinet-cleaning', name: 'Kitchen Cabinet Cleaning', img: '/media/services/catalog/kitchen-cabinet-cleaning.png', categoryId: 'kitchen', categoryName: 'Kitchen' },
 
   // Row 4
-  { id: 'plant-care', name: 'Plant Care', img: '/services/catalog/plant-care.png', categoryId: 'housework', categoryName: 'Housework' },
-  { id: 'car-exterior-wash', name: 'Car Surface Cleaning', img: '/services/catalog/car-cleaning.png', categoryId: 'vehicle-care', categoryName: 'Vehicle Care' },
+  { id: 'plant-care', name: 'Plant Care', img: '/media/services/catalog/plant-care.png', categoryId: 'housework', categoryName: 'Housework' },
+  { id: 'car-exterior-wash', name: 'Car Surface Cleaning', img: '/media/services/catalog/car-cleaning.png', categoryId: 'vehicle-care', categoryName: 'Vehicle Care' },
 ];
 
 /* ─── 2. Single Uniform Card Component ─────────────────────────────────────── */
@@ -54,7 +54,7 @@ function ServiceCard({ service }) {
           loading="lazy"
           onError={(e) => {
             e.currentTarget.onerror = null;
-            e.currentTarget.src = '/services/catalog/hourly-bookings.png';
+            e.currentTarget.src = '/media/services/catalog/hourly-bookings.png';
           }}
         />
       </div>

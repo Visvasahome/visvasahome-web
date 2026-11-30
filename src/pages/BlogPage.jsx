@@ -65,7 +65,7 @@ const blogPosts = [
     readTime: '4 min read',
     author: 'Home Care Desk',
     category: 'Maintenance',
-    imageUrl: '/services/catalog/pest-control.jpg',
+    imageUrl: '/media/services/catalog/pest-control.jpg',
     imagePosition: 'center center',
     content: [
       'A few hours of preventive checks before heavy monsoon showers can save thousands in wall repairs and appliance damage.',
@@ -82,7 +82,7 @@ const blogPosts = [
     readTime: '3 min read',
     author: 'Product Team',
     category: 'Guides',
-    imageUrl: '/services/catalog/hourly-bookings.png',
+    imageUrl: '/media/services/catalog/hourly-bookings.png',
     imagePosition: 'center center',
     content: [
       'Some days you do not need a 5-hour deep clean — you just need an extra pair of reliable hands for 60 minutes before guests arrive or after a hectic workday.',

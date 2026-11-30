@@ -251,7 +251,7 @@ export default function BuddyPage() {
                   onClick={() => setActiveVideo('nuJUcaMZQfE')}
                 >
                   <img
-                    src="/buddy/hero-video-thumb.jpg"
+                    src="/media/buddy/hero-video-thumb.jpg"
                     alt={langData.heroVideoLabel}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
@@ -342,7 +342,7 @@ export default function BuddyPage() {
                 onClick={() => setActiveVideo('smPEH2Mlal8')}
               >
                 <img
-                  src="/buddy/walkthrough-thumb.jpg"
+                  src="/media/buddy/walkthrough-thumb.jpg"
                   alt={langData.walkthroughLabel}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
