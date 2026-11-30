@@ -12,7 +12,8 @@ export default function SEO({
   canonical,
   ogImage,
   keywords,
-  schema
+  schema,
+  noindex = false
 }) {
   const location = useLocation();
 
@@ -27,11 +28,15 @@ export default function SEO({
       : `${siteTitle} | On-Demand Home Services & Verified House Help in Jaipur`;
     document.title = formattedTitle;
 
-    // 2. Canonical URL
-    const canonicalPath = canonical || location.pathname;
-    const fullCanonicalUrl = canonicalPath.startsWith('http')
-      ? canonicalPath
-      : `${baseUrl}${canonicalPath.startsWith('/') ? '' : '/'}${canonicalPath}`;
+    // 2. Canonical URL (normalized without trailing slash except root '/')
+    const rawCanonicalPath = canonical || location.pathname || '/';
+    const fullCanonicalUrl = rawCanonicalPath.startsWith('http')
+      ? (rawCanonicalPath.endsWith('.com/') ? rawCanonicalPath : rawCanonicalPath.replace(/\/+$/, ''))
+      : (() => {
+          const withLeadingSlash = rawCanonicalPath.startsWith('/') ? rawCanonicalPath : `/${rawCanonicalPath}`;
+          const normalized = withLeadingSlash.length > 1 ? withLeadingSlash.replace(/\/+$/, '') : '/';
+          return `${baseUrl}${normalized}`;
+        })();
 
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
@@ -54,6 +59,20 @@ export default function SEO({
     };
 
     const effectiveDesc = description || defaultDesc;
+    setMeta(
+      'name',
+      'robots',
+      noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
+    setMeta(
+      'name',
+      'googlebot',
+      noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-snippet:-1, max-image-preview:large'
+    );
     setMeta('name', 'description', effectiveDesc);
     setMeta('property', 'og:title', formattedTitle);
     setMeta('property', 'og:description', effectiveDesc);
@@ -85,7 +104,7 @@ export default function SEO({
         scriptTag.parentNode.removeChild(scriptTag);
       }
     };
-  }, [title, description, canonical, ogImage, keywords, schema, location.pathname]);
+  }, [title, description, canonical, ogImage, keywords, schema, noindex, location.pathname]);
 
   return null;
 }

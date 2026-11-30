@@ -168,6 +168,7 @@ export default function Auth() {
         title="Sign In | Visvasa Home"
         description="Sign in with your mobile number via instant OTP to book verified house help in Jaipur."
         canonical="/login"
+        noindex
       />
       <style>{`
         @keyframes authScrollLeft {

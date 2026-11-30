@@ -5,7 +5,7 @@ import {
   Zap, ArrowRight, X, LayoutGrid, Sparkles, UtensilsCrossed, Home as HomeIcon,
   Bug, Wrench, Wind, Hammer, Paintbrush, Tv, Car, Scissors
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { CATALOG, ALL_SERVICES_FLAT } from '../data/servicesData.js';
 import Api from '../api/apiClient.js';
 
@@ -166,8 +166,12 @@ function SubCatPill({ sub, active, onClick }) {
 
 // ─── Main Component ───────────────────────────────────────────────────────
 export default function AllServices() {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCatId, setSelectedCatId] = useState(null);
+  const [searchParams] = useSearchParams();
+  const [searchTerm, setSearchTerm] = useState(() => searchParams.get('q') || '');
+  const [selectedCatId, setSelectedCatId] = useState(() => {
+    const cat = searchParams.get('category');
+    return cat && CATALOG.some(c => c.id === cat) ? cat : null;
+  });
   const [selectedSubId, setSelectedSubId] = useState(null);
   const [flatServices, setFlatServices] = useState(ALL_SERVICES_FLAT);
 

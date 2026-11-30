@@ -109,7 +109,7 @@ export default function Cart() {
   if (bookingSuccess) {
     return (
       <div className="page-container" style={{ padding: '96px 24px 80px', maxWidth: '640px', margin: '0 auto', textAlign: 'center', minHeight: '80vh' }}>
-        <SEO title="Booking Confirmed | Visvasa Home" canonical="/cart" />
+        <SEO title="Booking Confirmed | Visvasa Home" canonical="/cart" noindex />
         <div style={{ background: 'var(--surface)', borderRadius: 24, border: '1px solid var(--border)', padding: 'clamp(28px, 5vw, 48px)', boxShadow: 'var(--shadow-md)' }}>
           <div style={{ width: 72, height: 72, borderRadius: '50%', background: '#C7CDFC', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 20 }}>
             <CheckCircle2 size={40} color="#0E1DC7" />
@@ -144,7 +144,7 @@ export default function Cart() {
 
   return (
     <div className="page-container" style={{ padding: '64px 20px 80px', maxWidth: '1000px', margin: '0 auto', minHeight: '80vh' }}>
-      <SEO title="Your Cart | Visvasa Home" description="Review your selected home services and confirm instant 15-minute doorstep booking in Jaipur." canonical="/cart" />
+      <SEO title="Your Cart | Visvasa Home" description="Review your selected home services and confirm instant 15-minute doorstep booking in Jaipur." canonical="/cart" noindex />
       <h1 style={{ fontSize: 'clamp(1.85rem, 4vw, 2.5rem)', fontWeight: 800, marginBottom: '24px', color: 'var(--ink-0)' }}>Your Cart</h1>
 
       {error && (

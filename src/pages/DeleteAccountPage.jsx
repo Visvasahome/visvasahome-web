@@ -27,6 +27,7 @@ export default function DeleteAccountPage() {
         title="Delete Your Account | Visvasa Home"
         description="Submit a permanent account and personal data deletion request for VisvasaHome."
         canonical="/delete-account"
+        noindex
       />
 
       <div style={{ textAlign: 'center', marginBottom: 'clamp(28px, 5vw, 48px)' }}>

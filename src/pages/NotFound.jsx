@@ -16,6 +16,7 @@ export default function NotFound() {
       <SEO
         title="Page Not Found | Visvasa Home"
         description="The page you are looking for could not be found. Explore Visvasa Home verified home services in Jaipur."
+        noindex
       />
       <div style={{
         maxWidth: 520,
