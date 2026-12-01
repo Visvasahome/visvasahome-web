@@ -151,7 +151,7 @@ export const partnerContentByLang = {
       "eyebrow": "A word from our founder",
       "quote": "A year ago I set out to rebuild how India's home economy works. Today, 10,000+ Pros have joined. Their work, their training, their dignity - that's what we've built. If you want to be part of it, I hope you'll apply.",
       "attribution": "Kunal Mittal, Founder, VisvasaHome",
-      "read_more_cta": "Read her full story"
+      "read_more_cta": "Read his full story"
     },
     "faq": {
       "h2": "Frequently asked questions",
@@ -270,8 +270,8 @@ export const partnerContentByLang = {
     "trust_stats": {
       "items": [
         {
-          "value": "450,000+",
-          "numeric": 450000,
+          "value": "1,000+",
+          "numeric": 1000,
           "label": "Homes trust us"
         },
         {
@@ -444,7 +444,7 @@ export const partnerContentByLang = {
     "anjali": {
       "eyebrow": "हमारी फाउंडर की तरफ़ से दो शब्द",
       "quote": "एक साल पहले मैंने भारत की होम इकोनॉमी को बेहतर बनाने की शुरुआत की थी। आज, 10,000+ Pros हमसे जुड़ चुकी हैं। उनका काम, उनकी ट्रेनिंग, उनका सम्मान - यही हमने बनाया है। अगर आप इसका हिस्सा बनना चाहती हैं, तो मुझे उम्मीद है कि आप अप्लाई करेंगी।",
-      "attribution": "अंजलि सरदाना, फाउंडर, VisvasaHome",
+      "attribution": "कुणाल मित्तल, फाउंडर, VisvasaHome",
       "read_more_cta": "उनकी पूरी कहानी पढ़ें"
     },
     "faq": {
@@ -564,8 +564,8 @@ export const partnerContentByLang = {
     "trust_stats": {
       "items": [
         {
-          "value": "450,000+",
-          "numeric": 450000,
+          "value": "1,000+",
+          "numeric": 1000,
           "label": "घरों का हम पर भरोसा"
         },
         {
@@ -738,7 +738,7 @@ export const partnerContentByLang = {
     "anjali": {
       "eyebrow": "ನಮ್ಮ ಫೌಂಡರ್ ಅವರಿಂದ ಒಂದು ಮಾತು",
       "quote": "ಒಂದು ವರ್ಷದ ಹಿಂದೆ ನಾನು ಭಾರತದ ಮನೆ ಕೆಲಸದ ಆರ್ಥಿಕತೆಯು ಹೇಗೆ ನಡೆಯುತ್ತದೆ ಎಂಬುದನ್ನು ಮರುರೂಪಿಸಲು ಹೊರಟೆ. ಇಂದು, 10,000+ Pros ಸೇರಿಕೊಂಡಿದ್ದಾರೆ. ಅವರ ಕೆಲಸ, ಅವರ ಟ್ರೈನಿಂಗ್, ಅವರ ಘನತೆ - ಅದನ್ನೇ ನಾವು ನಿರ್ಮಿಸಿದ್ದೇವೆ. ನೀವು ಇದರ ಭಾಗವಾಗಲು ಬಯಸಿದರೆ, ನೀವು ಅಪ್ಲೈ ಮಾಡುತ್ತೀರಿ ಎಂದು ನಾನು ಆಶಿಸುತ್ತೇನೆ.",
-      "attribution": "ಅಂಜಲಿ ಸರದಾನ, ಫೌಂಡರ್, VisvasaHome",
+      "attribution": "ಕುಣಾಲ್ ಮಿತ್ತಲ್, ಫೌಂಡರ್, VisvasaHome",
       "read_more_cta": "ಅವರ ಸಂಪೂರ್ಣ ಕಥೆಯನ್ನು ಓದಿ"
     },
     "faq": {
@@ -858,8 +858,8 @@ export const partnerContentByLang = {
     "trust_stats": {
       "items": [
         {
-          "value": "450,000+",
-          "numeric": 450000,
+          "value": "1,000+",
+          "numeric": 1000,
           "label": "ನಮ್ಮನ್ನು ನಂಬುವ ಮನೆಗಳು"
         },
         {
@@ -1032,7 +1032,7 @@ export const partnerContentByLang = {
     "anjali": {
       "eyebrow": "आमच्या फाऊंडरकडून दोन शब्द",
       "quote": "एका वर्षापूर्वी मी भारतातील घरातील कामे करण्याच्या पद्धतीत बदल घडवून आणण्याचा निर्णय घेतला होता. आज 10,000+ Pros आमच्यासोबत जोडले गेले आहेत. त्यांचे काम, त्यांची ट्रेनिंग, त्यांचा सन्मान - हे आम्ही मिळवले आहे. तुम्हालाही यात सहभागी व्हायचे असेल, तर मला आशा आहे की तुम्ही अप्लाय कराल.",
-      "attribution": "अंजली सरदाना, फाऊंडर, VisvasaHome",
+      "attribution": "कुणाल मित्तल, फाऊंडर, VisvasaHome",
       "read_more_cta": "त्यांची पूर्ण स्टोरी वाचा"
     },
     "faq": {
@@ -1152,8 +1152,8 @@ export const partnerContentByLang = {
     "trust_stats": {
       "items": [
         {
-          "value": "450,000+",
-          "numeric": 450000,
+          "value": "1,000+",
+          "numeric": 1000,
           "label": "घरांचा आमच्यावर विश्वास"
         },
         {
@@ -1326,7 +1326,7 @@ export const partnerContentByLang = {
     "anjali": {
       "eyebrow": "আমাদের ফাউন্ডারের কিছু কথা",
       "quote": "এক বছর আগে আমি ভারতের হোম ইকোনমি কীভাবে কাজ করে তা নতুন করে গড়ে তোলার লক্ষ্য নিয়েছিলাম। আজ, 10,000+ Pros জয়েন করেছেন। তাদের কাজ, তাদের ট্রেনিং, তাদের সম্মান - এটাই আমরা তৈরি করেছি। আপনি যদি এর অংশ হতে চান, তবে আমি আশা করি আপনি অ্যাপ্লাই করবেন।",
-      "attribution": "অঞ্জলি সারদানা, ফাউন্ডার, VisvasaHome",
+      "attribution": "কুনাল মিত্তল, ফাউন্ডার, VisvasaHome",
       "read_more_cta": "তার পুরো গল্প পড়ুন"
     },
     "faq": {
@@ -1446,8 +1446,8 @@ export const partnerContentByLang = {
     "trust_stats": {
       "items": [
         {
-          "value": "450,000+",
-          "numeric": 450000,
+          "value": "1,000+",
+          "numeric": 1000,
           "label": "বাড়ি আমাদের বিশ্বাস করে"
         },
         {
@@ -1621,7 +1621,7 @@ export const partnerContentByLang = {
       "eyebrow": "మా ఫౌండర్ నుండి ఒక మాట",
       "quote": "ఒక సంవత్సరం క్రితం నేను ఇండియాలో ఇళ్ళల్లో చేసే పనుల వ్యవస్థను మార్చాలని మొదలుపెట్టాను. ఈరోజు, 10,000+ Pros మాతో చేరారు. వాళ్ళ పని, వాళ్ళ ట్రైనింగ్, వాళ్ళ గౌరవం - అదే మేము నిర్మించింది. మీరు కూడా ఇందులో భాగం అవ్వాలనుకుంటే, మీరు అప్లై చేస్తారని ఆశిస్తున్నాను.",
       "attribution": "అంజలి సర్దానా, ఫౌండర్, VisvasaHome",
-      "read_more_cta": "ఆమె పూర్తి స్టోరీ చదవండి"
+      "read_more_cta": "ఆయన పూర్తి స్టోరీ చదవండి"
     },
     "faq": {
       "h2": "తరచుగా అడిగే ప్రశ్నలు",
@@ -1740,8 +1740,8 @@ export const partnerContentByLang = {
     "trust_stats": {
       "items": [
         {
-          "value": "450,000+",
-          "numeric": 450000,
+          "value": "1,000+",
+          "numeric": 1000,
           "label": "ఇళ్ళు మమ్మల్ని నమ్ముతున్నాయి"
         },
         {
@@ -1914,7 +1914,7 @@ export const partnerContentByLang = {
     "anjali": {
       "eyebrow": "எங்கள் நிறுவனரிடம் இருந்து சில வார்த்தைகள்",
       "quote": "ஒரு வருடத்திற்கு முன்பு, இந்தியாவின் வீட்டுப் பொருளாதாரம் எப்படிச் செயல்படுகிறது என்பதை மாற்றி அமைக்க நான் தொடங்கினேன். இன்று, 10,000+ Pros இணைந்துள்ளனர். அவர்களின் வேலை, அவர்களின் டிரெய்னிங், அவர்களின் மரியாதை - அதைத்தான் நாங்கள் உருவாக்கியுள்ளோம். நீங்களும் இதில் ஒரு பகுதியாக இருக்க விரும்பினால், நீங்கள் அப்ளை செய்வீர்கள் என்று நம்புகிறேன்.",
-      "attribution": "அஞ்சலி சர்தானா, நிறுவனர், VisvasaHome",
+      "attribution": "குணால் மிட்டல், நிறுவனர், VisvasaHome",
       "read_more_cta": "அவரது முழு கதையையும் படிக்கவும்"
     },
     "faq": {
@@ -2034,8 +2034,8 @@ export const partnerContentByLang = {
     "trust_stats": {
       "items": [
         {
-          "value": "450,000+",
-          "numeric": 450000,
+          "value": "1,000+",
+          "numeric": 1000,
           "label": "எங்களை நம்பும் வீடுகள்"
         },
         {
@@ -2208,7 +2208,7 @@ export const partnerContentByLang = {
     "anjali": {
       "eyebrow": "અમારા ફાઉન્ડર તરફથી એક વાત",
       "quote": "એક વર્ષ પહેલાં મેં ભારતમાં ઘરકામનું અર્થતંત્ર કેવી રીતે ચાલે છે તેને નવેસરથી બનાવવાનું નક્કી કર્યું. આજે 10,000+ Pros જોડાયા છે. તેમનું કામ, તેમની ટ્રેનિંગ, તેમનું સન્માન - તે જ અમે બનાવ્યું છે. જો તમે તેનો ભાગ બનવા માંગતા હોવ, તો મને આશા છે કે તમે એપ્લાય કરશો.",
-      "attribution": "અંજલિ સરદાના, ફાઉન્ડર, VisvasaHome",
+      "attribution": "કુણાલ મિત્તલ, ફાઉન્ડર, VisvasaHome",
       "read_more_cta": "તેમની પૂરી સ્ટોરી વાંચો"
     },
     "faq": {
@@ -2328,8 +2328,8 @@ export const partnerContentByLang = {
     "trust_stats": {
       "items": [
         {
-          "value": "450,000+",
-          "numeric": 450000,
+          "value": "1,000+",
+          "numeric": 1000,
           "label": "ઘરોનો અમારા પર ભરોસો"
         },
         {
