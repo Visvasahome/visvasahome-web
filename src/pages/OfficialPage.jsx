@@ -174,7 +174,7 @@ export default function OfficialPage() {
           textAlign: 'center'
         }}>
           <div>
-            <div style={{ fontSize: '2.5rem', fontWeight: 900, color: 'var(--primary)', letterSpacing: '-0.02em' }}>50,000+</div>
+            <div style={{ fontSize: '2.5rem', fontWeight: 900, color: 'var(--primary)', letterSpacing: '-0.02em' }}>1,000+</div>
             <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--ink-0)', marginTop: '4px' }}>Households Protected</div>
             <div style={{ fontSize: '0.82rem', color: 'var(--ink-4)', marginTop: '2px' }}>Across 11+ Indian metros</div>
           </div>

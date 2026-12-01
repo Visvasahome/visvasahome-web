@@ -160,8 +160,8 @@ export default function FounderPage() {
                 paddingTop: '20px'
               }}>
                 <div>
-                  <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--primary)' }}>50k+</div>
-                  <div style={{ fontSize: '0.82rem', color: 'var(--ink-4)', fontWeight: 600 }}>Homes Protected</div>
+                  <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--primary)' }}>1,000+</div>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--ink-4)', fontWeight: 600 }}>Households Protected</div>
                 </div>
                 <div>
                   <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--ink-0)' }}>2,500+</div>
@@ -531,9 +531,9 @@ export default function FounderPage() {
             <span style={{ display: 'inline-block', fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary)', background: 'var(--primary-light)', padding: '4px 12px', borderRadius: '8px', marginBottom: '14px' }}>
               Phase 3 • 2026
             </span>
-            <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--ink-0)', marginBottom: '8px' }}>50,000+ Happy Households</h4>
+            <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--ink-0)', marginBottom: '8px' }}>1,000+ Happy Households</h4>
             <p style={{ fontSize: '0.9rem', color: 'var(--ink-4)', lineHeight: 1.5 }}>
-              Crossing 50,000 households served with an average rating of 4.8★. Pioneered 15-minute quick dispatch and complete home AMC coverage.
+              Crossing 1,000+ households served with an average rating of 4.8★. Pioneered 15-minute quick dispatch and complete home AMC coverage.
             </p>
           </div>
 

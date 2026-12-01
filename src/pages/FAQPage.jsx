@@ -64,7 +64,7 @@ const faqs = [
   },
   {
     "q": "How can I trust your service?",
-    "a": "All the VisvasaHome professionals undergo a formal training process and thorough background check. We ensure services provided by trained and trusted professionals. In the case of any occurrence that makes you uncomfortable, feel free to reach out to us immediately and our team will work promptly towards resolving the issue. We have proudly cleaned over 15,000 homes with an over 99% satisfaction rate."
+    "a": "All the VisvasaHome professionals undergo a formal training process and thorough background check. We ensure services provided by trained and trusted professionals. In the case of any occurrence that makes you uncomfortable, feel free to reach out to us immediately and our team will work promptly towards resolving the issue. We have proudly served over 1,000+ households with an over 99% satisfaction rate."
   },
   {
     "q": "What if I'm not happy with the service?",

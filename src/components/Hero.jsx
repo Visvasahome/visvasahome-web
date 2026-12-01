@@ -75,7 +75,7 @@ export default function Hero() {
               }}
             />
             <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#1B212C', letterSpacing: '0.01em' }}>
-              Trusted by 50,000+ homes · Verified House Help in 15 Mins
+              Trusted by 1,000+ households · Verified House Help in 15 Mins
             </span>
           </div>
 
@@ -204,7 +204,7 @@ export default function Hero() {
               ))}
             </div>
             <span style={{ fontSize: '0.86rem', color: '#5E6879' }}>
-              <strong style={{ color: '#1B212C', fontWeight: 700 }}>4.8</strong> from 12,500+ happy Jaipur homes
+              <strong style={{ color: '#1B212C', fontWeight: 700 }}>4.8</strong> from 1,000+ happy Jaipur households
             </span>
           </div>
 

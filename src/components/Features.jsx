@@ -2,7 +2,7 @@ import React from 'react';
 import { Home, Clock, User } from 'lucide-react';
 
 const stats = [
-  { icon: Home,  number: '5,00,000+', label: 'Homes that trust us' },
+  { icon: Home,  number: '1,000+', label: 'Households that trust us' },
   { icon: Clock, number: '10,00,000+', label: 'Hours saved' },
   { icon: User,  number: '10,000+', label: 'VisvasaHome Professionals' },
 ];

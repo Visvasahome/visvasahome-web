@@ -47,7 +47,7 @@ export default function BuddyPage() {
         canonical="/buddy"
         keywords="visvasa buddy, partner referral Jaipur, earn commissions Jaipur"
       />
-      
+
       {/* ── 1. Sticky Header ─────────────────────────────────────────────── */}
       <header style={{
         position: 'sticky',
@@ -277,7 +277,7 @@ export default function BuddyPage() {
         {/* ── 4. How to become a Buddy (3 Steps) ────────────────────────── */}
         <section style={{ padding: 'clamp(56px, 8vw, 96px) 0', background: '#F7F7F8' }}>
           <div style={{ maxWidth: 1152, margin: '0 auto', padding: '0 24px' }}>
-            
+
             {/* Header */}
             <div style={{ textAlign: 'center', maxWidth: 680, margin: '0 auto 48px' }}>
               <span style={{
@@ -548,9 +548,9 @@ export default function BuddyPage() {
       </main>
 
       {/* ── 7. Footer ─────────────────────────────────────────────────── */}
-            <footer style={{ background: '#F5F5F5', color: '#262626', padding: '64px 0 36px', borderTop: '1px solid #E5E7EB' }}>
+      <footer style={{ background: '#F5F5F5', color: '#262626', padding: '64px 0 36px', borderTop: '1px solid #E5E7EB' }}>
         <div style={{ maxWidth: 1152, margin: '0 auto', padding: '0 24px' }}>
-          
+
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
@@ -625,6 +625,69 @@ export default function BuddyPage() {
 
         </div>
       </footer>
+      {/* ── Video Modal ─────────────────────────────────────────────────── */}
+      {activeVideo && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1000,
+            background: 'rgba(0, 0, 0, 0.85)',
+            backdropFilter: 'blur(8px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 20,
+          }}
+          onClick={() => setActiveVideo(null)}
+        >
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              maxWidth: 420,
+              aspectRatio: '9 / 16',
+              background: '#000000',
+              borderRadius: 20,
+              overflow: 'hidden',
+              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.7)',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setActiveVideo(null)}
+              aria-label="Close video"
+              style={{
+                position: 'absolute',
+                top: 14,
+                right: 14,
+                zIndex: 10,
+                width: 36,
+                height: 36,
+                borderRadius: '50%',
+                background: 'rgba(0,0,0,0.6)',
+                color: '#FFFFFF',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                border: 'none',
+                cursor: 'pointer',
+              }}
+            >
+              <X size={20} />
+            </button>
+
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${activeVideo}?autoplay=1`}
+              title="Video player"
+              style={{ width: '100%', height: '100%', border: 'none' }}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      )}
+
 
     </div>
   );
