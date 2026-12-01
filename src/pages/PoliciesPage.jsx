@@ -9,6 +9,7 @@ import {
 import ProviderTermsContent from './ProviderTermsContent';
 import ProviderPrivacyPolicyContent from './ProviderPrivacyPolicyContent';
 import SEO from '../components/SEO.jsx';
+import { POLICY_UI_BY_LANG, POLICY_SUMMARIES } from '../data/policyTranslations.js';
 
 /* ─────────────────────────────────────────────────────────────
    DATA: COUNTRIES & LANGUAGES
@@ -36,6 +37,7 @@ const LANGUAGES = [
 const POLICY_GROUPS = [
   {
     group: 'Customer',
+    groupKey: 'customer',
     items: [
       { id: 'terms_and_conditions', title: 'Terms And Conditions', userType: 'customer' },
       { id: 'privacy_policy', title: 'Privacy Policy', userType: 'customer' },
@@ -43,6 +45,7 @@ const POLICY_GROUPS = [
   },
   {
     group: 'Provider',
+    groupKey: 'provider',
     items: [
       { id: 'partner_terms', title: 'Terms And Conditions', userType: 'partner' },
       { id: 'privacy_policy', title: 'Privacy Policy', userType: 'partner' },
@@ -50,12 +53,14 @@ const POLICY_GROUPS = [
   },
   {
     group: 'Wall Panels',
+    groupKey: 'wall_panels',
     items: [
       { id: 'wall_panels_terms', title: 'Wall Panels', userType: 'provider' },
     ],
   },
   {
     group: 'Additional Policies',
+    groupKey: 'additional',
     items: [
       { id: 'cancellation_policy', title: 'Cancellation & Refund Policy', userType: 'customer' },
       { id: 'safety_guidelines', title: 'Safety & Community Guidelines', userType: 'both' },
@@ -309,12 +314,31 @@ export default function PoliciesPage() {
   };
 
   const countryId = searchParams.get('countryId') || 'IND';
-  const language = searchParams.get('language') || 'en';
+  const rawLang = searchParams.get('language');
+  const language = LANGUAGES.some(l => l.id === rawLang) ? rawLang : (() => {
+    if (rawLang) return 'en';
+    try {
+      const saved = localStorage.getItem('visvasa_lang');
+      if (saved && LANGUAGES.some(l => l.id === saved)) return saved;
+    } catch {
+      // Ignore storage failures
+    }
+    return 'en';
+  })();
+  const pUi = POLICY_UI_BY_LANG[language] || POLICY_UI_BY_LANG.en;
   const category = searchParams.get('category');
   const rawPolicyType = searchParams.get('policyType') || getPolicyTypeFromPath();
   const policyType = (category === 'wall_panels' || rawPolicyType === 'wall_panels_terms') ? 'wall_panels_terms' : rawPolicyType;
   const userType = searchParams.get('userType') || (policyType === 'wall_panels_terms' ? 'provider' : (policyType === 'partner_terms' ? 'partner' : 'customer'));
   const isProvider = userType === 'partner' || userType === 'provider';
+  const localizedSummary = POLICY_SUMMARIES[language]?.[policyType] || null;
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    return () => {
+      document.documentElement.lang = 'en';
+    };
+  }, [language]);
 
   const [countriesOpen, setCountriesOpen] = useState(false);
   const [languagesOpen, setLanguagesOpen] = useState(true);
@@ -326,6 +350,13 @@ export default function PoliciesPage() {
   const mainContentRef = useRef(null);
 
   const updateParam = (key, value) => {
+    if (key === 'language') {
+      try {
+        localStorage.setItem('visvasa_lang', value);
+      } catch {
+        // Ignore storage failures
+      }
+    }
     const p = new URLSearchParams(searchParams);
     p.set(key, value);
     setSearchParams(p);
@@ -465,6 +496,7 @@ export default function PoliciesPage() {
     photo_credits: 'Photo Credits & Attributions',
   };
   const activeTitle = titleMap[policyType] || 'Legal Policies';
+  const displayTitle = (language !== 'en' && pUi.items?.[policyType]) || activeTitle;
 
   /* Helper to check if a policy link is currently active */
   const isPolicyActive = (polId, polUserType) => {
@@ -525,7 +557,7 @@ export default function PoliciesPage() {
                 padding: '4px', cursor: 'pointer',
                 display: 'flex', alignItems: 'center', color: '#757575',
               }}
-              title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              title={sidebarCollapsed ? pUi.expandSidebar : pUi.collapseSidebar}
             >
               {sidebarCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
             </button>
@@ -535,13 +567,14 @@ export default function PoliciesPage() {
           {!sidebarCollapsed && (
             <>
               {/* Language Selector: Exact 7 languages */}
-              <SidebarAccordion open={languagesOpen} toggle={() => setLanguagesOpen(!languagesOpen)} icon={Languages} label="Language">
+              <SidebarAccordion open={languagesOpen} toggle={() => setLanguagesOpen(!languagesOpen)} icon={Languages} label={pUi.languageLabel}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                   {LANGUAGES.map(l => {
                     const active = language === l.id;
                     return (
                       <button
                         key={l.id}
+                        type="button"
                         onClick={() => updateParam('language', l.id)}
                         style={{
                           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -576,7 +609,7 @@ export default function PoliciesPage() {
                       padding: '0 8px',
                       marginBottom: 4,
                     }}>
-                      {group.group}
+                      {pUi.groups?.[group.groupKey] || group.group}
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                       {group.items.map(item => {
@@ -584,6 +617,7 @@ export default function PoliciesPage() {
                         return (
                           <button
                             key={`${group.group}-${item.id}`}
+                            type="button"
                             onClick={() => switchPolicy(item.id, item.userType)}
                             style={{
                               display: 'block', width: '100%', textAlign: 'left',
@@ -600,7 +634,7 @@ export default function PoliciesPage() {
                               transition: 'all 0.12s ease',
                             }}
                           >
-                            {item.title}
+                            {pUi.items?.[item.id] || item.title}
                           </button>
                         );
                       })}
@@ -611,7 +645,7 @@ export default function PoliciesPage() {
 
               {/* Countries Accordion (Secondary) */}
               <div style={{ marginTop: 20 }}>
-                <SidebarAccordion open={countriesOpen} toggle={() => setCountriesOpen(!countriesOpen)} icon={Globe} label="Countries">
+                <SidebarAccordion open={countriesOpen} toggle={() => setCountriesOpen(!countriesOpen)} icon={Globe} label={pUi.countriesLabel}>
                   {COUNTRIES.map(c => (
                     <button
                       key={c.id}
@@ -686,11 +720,11 @@ export default function PoliciesPage() {
               fontSize: '0.82rem'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#757575', flexWrap: 'wrap' }}>
-                <Link to="/" style={{ color: '#616161', textDecoration: 'none', fontWeight: 500 }}>Home</Link>
+                <Link to="/" style={{ color: '#616161', textDecoration: 'none', fontWeight: 500 }}>{pUi.home}</Link>
                 <ChevronRight size={12} />
-                <span style={{ color: '#616161' }}>Legal Policies</span>
+                <span style={{ color: '#616161' }}>{pUi.legalPolicies}</span>
                 <ChevronRight size={12} />
-                <span style={{ color: 'var(--primary)', fontWeight: 700 }}>{activeTitle}</span>
+                <span style={{ color: 'var(--primary)', fontWeight: 700 }}>{displayTitle}</span>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -700,7 +734,7 @@ export default function PoliciesPage() {
                   background: 'rgba(14, 29, 199, 0.08)', color: 'var(--primary)',
                   fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.03em'
                 }}>
-                  <ShieldCheck size={12} /> VERIFIED LEGAL
+                  <ShieldCheck size={12} /> {pUi.verifiedLegal}
                 </span>
                 <span style={{
                   padding: '3px 8px', borderRadius: 6,
@@ -710,6 +744,41 @@ export default function PoliciesPage() {
                   IND · Jaipur, RJ
                 </span>
               </div>
+            </div>
+
+            {/* Mobile Language Selector (visible only on <=768px where left sidebar is collapsed) */}
+            <div className="pol-mobile-lang-wrap" style={{
+              display: 'none',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 10,
+              background: '#F8FAFC',
+              border: '1px solid #E2E8F0',
+              borderRadius: 8,
+              padding: '6px 10px',
+            }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.78rem', fontWeight: 600, color: '#475569' }}>
+                <Languages size={14} color="var(--primary)" /> {pUi.languageLabel}
+              </span>
+              <select
+                aria-label={pUi.languageLabel}
+                value={language}
+                onChange={e => updateParam('language', e.target.value)}
+                style={{
+                  border: '1px solid #CBD5E1',
+                  borderRadius: 6,
+                  background: '#FFFFFF',
+                  color: '#0F172A',
+                  fontSize: '0.8rem',
+                  fontWeight: 600,
+                  padding: '4px 8px',
+                  cursor: 'pointer',
+                }}
+              >
+                {LANGUAGES.map(l => (
+                  <option key={l.id} value={l.id}>{l.name}</option>
+                ))}
+              </select>
             </div>
 
             {/* Mobile horizontal pill navigation */}
@@ -734,6 +803,7 @@ export default function PoliciesPage() {
                 return (
                   <button
                     key={tab.id}
+                    type="button"
                     onClick={() => switchPolicy(tab.id, tab.ut)}
                     style={{
                       whiteSpace: 'nowrap',
@@ -748,7 +818,7 @@ export default function PoliciesPage() {
                       flexShrink: 0
                     }}
                   >
-                    {tab.title}
+                    {pUi.mobileTabs?.[tab.id] || tab.title}
                   </button>
                 );
               })}
@@ -773,7 +843,7 @@ export default function PoliciesPage() {
                 }} />
                 <input
                   type="text"
-                  placeholder="Search clauses (e.g. refund, payments, termination)..."
+                  placeholder={pUi.searchPlaceholder}
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   style={{
@@ -831,7 +901,7 @@ export default function PoliciesPage() {
                     cursor: 'pointer'
                   }}
                 >
-                  <List size={14} /> Sections ({filteredTocItems.length})
+                  <List size={14} /> {pUi.sections} ({filteredTocItems.length})
                 </button>
 
                 {/* Copy Link */}
@@ -851,10 +921,10 @@ export default function PoliciesPage() {
                     cursor: 'pointer',
                     transition: 'all 0.15s ease'
                   }}
-                  title="Copy shareable link"
+                  title={pUi.copyLink}
                 >
                   {copyFeedback ? <Check size={14} /> : <Copy size={14} />}
-                  <span>{copyFeedback ? 'Copied!' : 'Copy Link'}</span>
+                  <span>{copyFeedback ? pUi.copied : pUi.copyLink}</span>
                 </button>
 
                 {/* Print */}
@@ -873,10 +943,10 @@ export default function PoliciesPage() {
                     fontWeight: 600,
                     cursor: 'pointer'
                   }}
-                  title="Print document or save PDF"
+                  title={pUi.print}
                 >
                   <Printer size={14} />
-                  <span>Print</span>
+                  <span>{pUi.print}</span>
                 </button>
               </div>
             </div>
@@ -895,29 +965,58 @@ export default function PoliciesPage() {
                 justifyContent: 'space-between'
               }}>
                 <span>
-                  Filtering Table of Contents by <strong>&ldquo;{searchQuery}&rdquo;</strong> — {filteredTocItems.length} matching {filteredTocItems.length === 1 ? 'section' : 'sections'} found.
+                  {pUi.filteringBy} <strong>&ldquo;{searchQuery}&rdquo;</strong> — {filteredTocItems.length} {pUi.matchingFound}
                 </span>
                 <button
                   onClick={() => setSearchQuery('')}
                   style={{ background: 'none', border: 'none', color: '#1E40AF', fontWeight: 600, cursor: 'pointer', fontSize: '0.78rem' }}
                 >
-                  Clear filter
+                  {pUi.clearFilter}
                 </button>
               </div>
             )}
 
-            {/* Language translation disclaimer if non-English */}
+            {/* Language translation notice + regional executive summary if non-English */}
             {language !== 'en' && (
               <div style={{
                 background: '#FEF3C7',
                 border: '1px solid #FDE68A',
-                borderRadius: 8,
-                padding: '10px 14px',
-                fontSize: '0.8rem',
-                color: '#92400E',
-                lineHeight: 1.45
+                borderRadius: 10,
+                padding: '14px 16px',
+                fontSize: '0.82rem',
+                color: '#78350F',
+                lineHeight: 1.55
               }}>
-                <strong>Translation Notice:</strong> This document is maintained in English as the official legal standard under Indian law. Regional language navigation is provided for convenience.
+                <div style={{ marginBottom: localizedSummary ? 12 : 0 }}>
+                  <strong>{pUi.translationTitle}:</strong> {pUi.translationDesc}
+                </div>
+                {localizedSummary && (
+                  <div style={{
+                    background: '#FFFBEB',
+                    border: '1px solid #FCD34D',
+                    borderRadius: 8,
+                    padding: '12px 14px',
+                  }}>
+                    <div style={{
+                      fontSize: '0.74rem',
+                      fontWeight: 700,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em',
+                      color: '#B45309',
+                      marginBottom: 4,
+                    }}>
+                      {pUi.summaryHeading}
+                    </div>
+                    <div style={{ fontWeight: 700, color: '#111827', fontSize: '0.92rem', marginBottom: 8 }}>
+                      {localizedSummary.title}
+                    </div>
+                    <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 5, color: '#374151', fontSize: '0.84rem' }}>
+                      {localizedSummary.bullets.map((bullet, idx) => (
+                        <li key={idx}>{bullet}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -1973,6 +2072,17 @@ export default function PoliciesPage() {
           }}
           className="pol-right"
         >
+          <div style={{
+            fontSize: '0.68rem',
+            fontWeight: 700,
+            color: '#94A3B8',
+            letterSpacing: '0.08em',
+            textTransform: 'uppercase',
+            padding: '0 12px',
+            marginBottom: 8,
+          }}>
+            {pUi.onThisPage}
+          </div>
 
           {/* Active document top button */}
           <button
@@ -2044,9 +2154,9 @@ export default function PoliciesPage() {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
               <div>
                 <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#111827' }}>
-                  Document Sections
+                  {pUi.sections}
                 </h3>
-                <span style={{ fontSize: '0.75rem', color: '#64748B' }}>{activeTitle}</span>
+                <span style={{ fontSize: '0.75rem', color: '#64748B' }}>{displayTitle}</span>
               </div>
               <button
                 onClick={() => setMobileTocOpen(false)}
@@ -2127,6 +2237,9 @@ export default function PoliciesPage() {
           }
           .pol-left {
             display: none !important;
+          }
+          .pol-mobile-lang-wrap {
+            display: flex !important;
           }
           .pol-mobile-tabs {
             display: flex !important;

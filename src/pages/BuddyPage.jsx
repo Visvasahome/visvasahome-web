@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import SEO from '../components/SEO.jsx';
-import { Link } from 'react-router-dom';
-import { ChevronDown } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ChevronDown, X } from 'lucide-react';
 import logoUrl from '../assets/logo.svg';
 
 const languages = [
@@ -28,11 +28,113 @@ const sectionTagsByLang = {
   gu: { tagHero: 'Visvasa રેફરલ પાર્ટનર પ્રોગ્રામ', tagSteps: 'સરળ 3-સ્ટેપ પ્રક્રિયા', tagFaq: 'પ્રશ્નો છે?' },
 };
 
+const VALID_BUDDY_LANGS = ['en', 'hi', 'bn', 'te', 'kn', 'ta', 'mr', 'gu'];
+const POLICY_SUPPORTED_LANGS = ['en', 'hi', 'kn', 'ta', 'te', 'bn', 'ml'];
+
+const footerLabelsByLang = {
+  en: {
+    reachUs: 'Feel free to reach us at:',
+    legal: 'Legal',
+    privacy: 'Privacy Policy',
+    terms: 'Partner Terms & Conditions',
+    cancellation: 'Cancellation Policy',
+    copyright: 'VisvasaHome © 2026 • Made with care in India.',
+  },
+  hi: {
+    reachUs: 'हमसे संपर्क करने में संकोच न करें:',
+    legal: 'कानूनी जानकारी',
+    privacy: 'गोपनीयता नीति',
+    terms: 'पार्टनर नियम और शर्तें',
+    cancellation: 'रद्दीकरण नीति',
+    copyright: 'VisvasaHome © 2026 • भारत में स्नेह के साथ निर्मित।',
+  },
+  bn: {
+    reachUs: 'আমাদের সাথে যোগাযোগ করতে পারেন:',
+    legal: 'আইনি তথ্য',
+    privacy: 'গোপনীয়তা নীতি',
+    terms: 'পার্টনারের শর্তাবলী',
+    cancellation: 'বাতিলকরণ নীতি',
+    copyright: 'VisvasaHome © 2026 • ভারতে যত্নের সাথে তৈরি।',
+  },
+  te: {
+    reachUs: 'మమ్మల్ని సంప్రదించడానికి సంకోచించకండి:',
+    legal: 'చట్టపరమైన సమాచారం',
+    privacy: 'గోప్యతా విధానం',
+    terms: 'భాగస్వామి నిబంధనలు & షరతులు',
+    cancellation: 'రద్దు విధానం',
+    copyright: 'VisvasaHome © 2026 • భారతదేశంలో జాగ్రత్తగా తయారు చేయబడింది.',
+  },
+  kn: {
+    reachUs: 'ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಲು ಹಿಂಜರಿಯಬೇಡಿ:',
+    legal: 'ಕಾನೂನು ಮಾಹಿತಿ',
+    privacy: 'ಗೌಪ್ಯತಾ ನೀತಿ',
+    terms: 'ಪಾಲುದಾರ ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು',
+    cancellation: 'ರದ್ದತಿ ನೀತಿ',
+    copyright: 'VisvasaHome © 2026 • ಭಾರತದಲ್ಲಿ ಕಾಳಜಿಯಿಂದ ತಯಾರಿಸಲಾಗಿದೆ.',
+  },
+  ta: {
+    reachUs: 'எங்களைத் தொடர்பு கொள்ள தயங்காதீர்கள்:',
+    legal: 'சட்ட விவரங்கள்',
+    privacy: 'தனியுரிமைக் கொள்கை',
+    terms: 'கூட்டாளர் விதிமுறைகள் & நிபந்தனைகள்',
+    cancellation: 'ரத்துசெய்தல் கொள்கை',
+    copyright: 'VisvasaHome © 2026 • இந்தியாவில் அன்புடன் உருவாக்கப்பட்டது.',
+  },
+  mr: {
+    reachUs: 'आमच्याशी संपर्क साधण्यास अजिबात संकोच करू नका:',
+    legal: 'कायदेशीर माहिती',
+    privacy: 'गोपनीयता धोरण',
+    terms: 'पार्टनर अटी व शर्ती',
+    cancellation: 'रद्द करण्याचे धोरण',
+    copyright: 'VisvasaHome © 2026 • भारतात काळजीपूर्वक निर्मित.',
+  },
+  gu: {
+    reachUs: 'અમારો સંપર્ક કરવા માટે અચકાશો નહીં:',
+    legal: 'કાનૂની માહિતી',
+    privacy: 'ગોપનીયતા નીતિ',
+    terms: 'પાર્ટનર નિયમો અને શરતો',
+    cancellation: 'રદ કરવાની નીતિ',
+    copyright: 'VisvasaHome © 2026 • ભારતમાં કાળજીપૂર્વક નિર્મિત.',
+  },
+};
+
 export default function BuddyPage() {
-  const [activeLang, setActiveLang] = useState('en');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [storedLang, setStoredLang] = useState(() => {
+    try {
+      const saved = localStorage.getItem('visvasa_lang');
+      if (saved && VALID_BUDDY_LANGS.includes(saved)) return saved;
+    } catch {
+      // Ignore storage access failures in private browsing
+    }
+    return 'en';
+  });
+  const paramLang = searchParams.get('language');
+  const activeLang = (paramLang && VALID_BUDDY_LANGS.includes(paramLang)) ? paramLang : storedLang;
   const [openFaq, setOpenFaq] = useState(null);
 
+  useEffect(() => {
+    document.documentElement.lang = activeLang;
+    return () => {
+      document.documentElement.lang = 'en';
+    };
+  }, [activeLang]);
+
+  const handleLanguageChange = (langId) => {
+    setStoredLang(langId);
+    try {
+      localStorage.setItem('visvasa_lang', langId);
+    } catch {
+      // Ignore storage failures
+    }
+    const next = new URLSearchParams(searchParams);
+    next.set('language', langId);
+    setSearchParams(next, { replace: true });
+  };
+
   const langData = buddyContentByLang[activeLang] || buddyContentByLang.en;
+  const fLabels = footerLabelsByLang[activeLang] || footerLabelsByLang.en;
+  const policyLang = POLICY_SUPPORTED_LANGS.includes(activeLang) ? activeLang : 'en';
   const tags = sectionTagsByLang[activeLang] || sectionTagsByLang.en;
 
   const toggleFaq = (index) => {
@@ -73,7 +175,7 @@ export default function BuddyPage() {
           {/* Toggle: Professional / Buddy */}
           <nav aria-label="Role Switcher" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
             <Link
-              to="/partner"
+              to={`/partner?language=${activeLang}`}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -125,7 +227,9 @@ export default function BuddyPage() {
               return (
                 <button
                   key={lang.id}
-                  onClick={() => setActiveLang(lang.id)}
+                  type="button"
+                  onClick={() => handleLanguageChange(lang.id)}
+                  aria-pressed={activeLang === lang.id}
                   style={{
                     display: 'inline-flex',
                     flexDirection: 'column',
@@ -563,7 +667,7 @@ export default function BuddyPage() {
                 <img src={logoUrl} alt="VisvasaHome" style={{ height: 32, width: 'auto', display: 'block' }} />
               </Link>
               <p style={{ color: '#666666', fontSize: '0.90rem', lineHeight: 1.6, maxWidth: 300, marginBottom: 8 }}>
-                Feel free to reach us at:
+                {fLabels.reachUs}
               </p>
               <a href="mailto:help@visvasahome.com" style={{ color: '#0E1DC7', fontWeight: 700, fontSize: '0.95rem', textDecoration: 'none' }}>
                 help@visvasahome.com
@@ -573,22 +677,22 @@ export default function BuddyPage() {
             {/* Legal Col */}
             <div>
               <h4 style={{ fontSize: '0.86rem', fontWeight: 700, color: '#262626', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 16 }}>
-                Legal
+                {fLabels.legal}
               </h4>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <li>
-                  <Link to="/policies?countryId=IND&language=en&policyType=privacy_policy&userType=partner" style={{ color: '#545454', textDecoration: 'none', fontSize: '0.90rem', transition: 'color 0.15s ease' }}>
-                    Privacy Policy
+                  <Link to={`/policies?countryId=IND&language=${policyLang}&policyType=privacy_policy&userType=partner`} style={{ color: '#545454', textDecoration: 'none', fontSize: '0.90rem', transition: 'color 0.15s ease' }}>
+                    {fLabels.privacy}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/policies?countryId=IND&language=en&policyType=partner_terms&userType=partner" style={{ color: '#545454', textDecoration: 'none', fontSize: '0.90rem', transition: 'color 0.15s ease' }}>
-                    Partner Terms &amp; Conditions
+                  <Link to={`/policies?countryId=IND&language=${policyLang}&policyType=partner_terms&userType=partner`} style={{ color: '#545454', textDecoration: 'none', fontSize: '0.90rem', transition: 'color 0.15s ease' }}>
+                    {fLabels.terms}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/policies?countryId=IND&language=en&policyType=cancellation_policy&userType=partner" style={{ color: '#545454', textDecoration: 'none', fontSize: '0.90rem', transition: 'color 0.15s ease' }}>
-                    Cancellation Policy
+                  <Link to={`/policies?countryId=IND&language=${policyLang}&policyType=cancellation_policy&userType=partner`} style={{ color: '#545454', textDecoration: 'none', fontSize: '0.90rem', transition: 'color 0.15s ease' }}>
+                    {fLabels.cancellation}
                   </Link>
                 </li>
               </ul>
@@ -619,7 +723,7 @@ export default function BuddyPage() {
             </div>
 
             <div style={{ color: '#737373', fontSize: '0.84rem' }}>
-              VisvasaHome © 2026 • Made with care in India.
+              {fLabels.copyright}
             </div>
           </div>
 

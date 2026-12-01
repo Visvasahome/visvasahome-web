@@ -150,7 +150,7 @@ export const partnerContentByLang = {
     "anjali": {
       "eyebrow": "A word from our founder",
       "quote": "A year ago I set out to rebuild how India's home economy works. Today, 10,000+ Pros have joined. Their work, their training, their dignity - that's what we've built. If you want to be part of it, I hope you'll apply.",
-      "attribution": "Anjali Sardana, Founder, VisvasaHome",
+      "attribution": "Kunal Mittal, Founder, VisvasaHome",
       "read_more_cta": "Read her full story"
     },
     "faq": {

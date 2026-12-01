@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import SEO from '../components/SEO.jsx';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   Heart, GraduationCap, BookOpen, Sun, Landmark,
   Droplets, ShieldCheck, TrendingUp, Play, CheckCircle2,
@@ -192,10 +192,27 @@ const S = {
   },
 };
 
+const partnerFooterLabels = {
+  en: { help: 'Have questions? Reach out to our partner support team.', terms: 'Partner Terms', privacy: 'Privacy Policy', badge: "Jaipur's Most Trusted Service Network", freeTag: 'Free • No experience needed', applyHeading: 'Apply in 2 minutes', benefitsTag: 'Partner Benefits', anotherBtn: 'Submit Another Application', selectLocality: 'Select your Jaipur locality', localityLabel: 'Your Jaipur Locality', orText: 'or' },
+  hi: { help: 'कोई सवाल है? हमारी पार्टनर सपोर्ट टीम से संपर्क करें।', terms: 'पार्टनर शर्तें', privacy: 'गोपनीयता नीति', badge: 'जयपुर का सबसे भरोसेमंद सर्विस नेटवर्क', freeTag: 'निःशुल्क • अनुभव आवश्यक नहीं', applyHeading: '2 मिनट में आवेदन करें', benefitsTag: 'पार्टनर लाभ', anotherBtn: 'एक और आवेदन भेजें', selectLocality: 'अपना जयपुर क्षेत्र चुनें', localityLabel: 'आपका जयपुर क्षेत्र', orText: 'या' },
+  kn: { help: 'ಪ್ರಶ್ನೆಗಳಿವೆಯೇ? ನಮ್ಮ ಪಾಲುದಾರ ಬೆಂಬಲ ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ.', terms: 'ಪಾಲುದಾರ ನಿಯಮಗಳು', privacy: 'ಗೌಪ್ಯತಾ ನೀತಿ', badge: 'ಜೈಪುರದ ಅತ್ಯಂತ ವಿಶ್ವಾಸಾರ್ಹ ಸೇವಾ ಜಾಲ', freeTag: 'ಉಚಿತ • ಅನುಭವ ಬೇಕಿಲ್ಲ', applyHeading: '2 ನಿಮಿಷಗಳಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ', benefitsTag: 'ಪಾಲುದಾರ ಪ್ರಯೋಜನಗಳು', anotherBtn: 'ಮತ್ತೊಂದು ಅರ್ಜಿ ಸಲ್ಲಿಸಿ', selectLocality: 'ನಿಮ್ಮ ಜೈಪುರ ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ', localityLabel: 'ನಿಮ್ಮ ಜೈಪುರ ಪ್ರದೇಶ', orText: 'ಅಥವಾ' },
+  mr: { help: 'काही प्रश्न आहेत? आमच्या पार्टनर सपोर्ट टीमशी संपर्क साधा.', terms: 'पार्टनर अटी', privacy: 'गोपनीयता धोरण', badge: 'जयपूरचे सर्वात विश्वासार्ह सर्व्हिस नेटवर्क', freeTag: 'मोफत • अनुभवाची गरज नाही', applyHeading: '2 मिनिटांत अर्ज करा', benefitsTag: 'पार्टनर फायदे', anotherBtn: 'दुसरा अर्ज सबमिट करा', selectLocality: 'तुमचा जयपूर परिसर निवडा', localityLabel: 'तुमचा जयपूर परिसर', orText: 'किंवा' },
+  bn: { help: 'কোনো প্রশ্ন আছে? আমাদের পার্টনার সাপোর্ট টিমের সাথে যোগাযোগ করুন।', terms: 'পার্টনার শর্তাবলী', privacy: 'গোপনীয়তা নীতি', badge: 'জয়পুরের সবচেয়ে বিশ্বস্ত সার্ভিস নেটওয়ার্ক', freeTag: 'ফ্রি • অভিজ্ঞতার প্রয়োজন নেই', applyHeading: '২ মিনিটে আবেদন করুন', benefitsTag: 'পার্টনার সুবিধা', anotherBtn: 'আরেকটি আবেদন জমা দিন', selectLocality: 'আপনার জয়পুর এলাকা বেছে নিন', localityLabel: 'আপনার জয়পুর এলাকা', orText: 'অথবা' },
+  te: { help: 'సందేహాలు ఉన్నాయా? మా పార్టనర్ సపోర్ట్ టీమ్‌ను సంప్రదించండి.', terms: 'భాగస్వామి నిబంధనలు', privacy: 'గోప్యతా విధానం', badge: 'జైపూర్‌లో అత్యంత నమ్మకమైన సేవా నెట్‌వర్క్', freeTag: 'ఉచితం • అనుభవం అవసరం లేదు', applyHeading: '2 నిమిಷాల్లో దరఖాస్తు చేయండి', benefitsTag: 'పార్టనర్ ప్రయోజనాలు', anotherBtn: 'మరో దరఖాస్తు పంపండి', selectLocality: 'మీ జైపూర్ ప్రాంతాన్ని ఎంచుకోండి', localityLabel: 'మీ జೈపూర్ ప్రాంతం', orText: 'లేదా' },
+  ta: { help: 'கேள்விகள் உள்ளனவா? எங்கள் பார்ட்னர் ஆதரவு குழுவைத் தொடர்பு கொள்ளவும்.', terms: 'பார்ட்னர் விதிமுறைகள்', privacy: 'தனியுரிமைக் கொள்கை', badge: 'ஜெய்ப்பூரின் நம்பகமான சேவை நெட்வொர்க்', freeTag: 'இலவசம் • அனுபவம் தேவையில்லை', applyHeading: '2 நிமிடங்களில் விண்ணப்பிக்கவும்', benefitsTag: 'பார்ட்னர் நன்மைகள்', anotherBtn: 'மற்றொரு விண்ணப்பம் அனுப்புக', selectLocality: 'உங்கள் ஜெய்ப்பூர் பகுதியைத் தேர்ந்தெடுக்கவும்', localityLabel: 'உங்கள் ஜெய்ப்பூர் பகுதி', orText: 'அல்லது' },
+  gu: { help: 'કોઈ પ્રશ્ન છે? અમારી પાર્ટનર સપોર્ટ ટીમનો સંપર્ક કરો.', terms: 'પાર્ટનર શરતો', privacy: 'ગોપનીયતા નીતિ', badge: 'જયપુરનું સૌથી વિશ્વસનીય સર્વિસ નેટવર્ક', freeTag: 'મફત • અનુભવની જરૂર નથી', applyHeading: '2 મિનિટમાં અરજી કરો', benefitsTag: 'પાર્ટનર લાભો', anotherBtn: 'બીજી અરજી સબમિટ કરો', selectLocality: 'તમારો જયપુર વિસ્તાર પસંદ કરો', localityLabel: 'તમારો જયપુર વિસ્તાર', orText: 'અથવા' },
+};
+
 /* ─── Component ──────────────────────────────────────────────────────────── */
 
 export default function PartnerPage() {
-  const [activeLang, setActiveLang] = useState('en');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [activeLang, setActiveLang] = useState(() => {
+    const paramLang = searchParams.get('language');
+    const saved = typeof window !== 'undefined' ? window.localStorage.getItem('visvasa_lang') : null;
+    const candidate = paramLang || saved || 'en';
+    return partnerContentByLang[candidate] ? candidate : 'en';
+  });
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [gender, setGender] = useState('Female');
@@ -206,6 +223,23 @@ export default function PartnerPage() {
   const [focusedField, setFocusedField] = useState(null);
 
   const pData = partnerContentByLang[activeLang] || partnerContentByLang.en;
+  const formText = pData.hero?.form || partnerContentByLang.en.hero.form;
+  const uiText = partnerFooterLabels[activeLang] || partnerFooterLabels.en;
+  const policyLang = ['en', 'hi', 'kn', 'ta', 'te', 'bn'].includes(activeLang) ? activeLang : 'en';
+
+  useEffect(() => {
+    document.documentElement.lang = activeLang;
+  }, [activeLang]);
+
+  const handleLanguageChange = (langId) => {
+    setActiveLang(langId);
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('visvasa_lang', langId);
+    }
+    const next = new URLSearchParams(searchParams);
+    next.set('language', langId);
+    setSearchParams(next, { replace: true });
+  };
 
   const focusStyle = (field) =>
     focusedField === field
@@ -215,8 +249,16 @@ export default function PartnerPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const cleanPhone = phone.replace(/\D/g, '');
-    if (!name.trim() || cleanPhone.length !== 10 || !locality) {
-      setError('Please enter your full name, a valid 10-digit mobile number, and select a locality');
+    if (!name.trim()) {
+      setError(formText.error_name_required || 'Please enter your full name.');
+      return;
+    }
+    if (cleanPhone.length !== 10) {
+      setError(formText.error_mobile_invalid || 'Enter a valid 10-digit mobile number.');
+      return;
+    }
+    if (!locality) {
+      setError(formText.error_city_required || 'Please select a Jaipur locality.');
       return;
     }
     setIsSubmitting(true);
@@ -226,10 +268,10 @@ export default function PartnerPage() {
       if (res && (res.success || res.status === 200)) {
         setIsSubmitted(true);
       } else {
-        setError(res?.error || 'Could not submit application. Please try again.');
+        setError(res?.error || formText.error_submit_failed || 'Could not submit application. Please try again.');
       }
     } catch (err) {
-      setError(err.message || 'Network error');
+      setError(err.message || formText.error_submit_failed || 'Network error');
     } finally {
       setIsSubmitting(false);
     }
@@ -252,7 +294,7 @@ export default function PartnerPage() {
           </Link>
           <div style={{ display: 'flex', gap: 6 }}>
             <span style={S.badge(true)}>{pData.nav_pill_pro || 'Professional'}</span>
-            <Link to="/buddy" style={{ textDecoration: 'none' }}>
+            <Link to={`/buddy?language=${activeLang}`} style={{ textDecoration: 'none' }}>
               <span style={S.badge(false)}>{pData.nav_pill_buddy || 'Buddy'}</span>
             </Link>
           </div>
@@ -266,7 +308,7 @@ export default function PartnerPage() {
             <button
               key={lang.id}
               id={`lang-${lang.id}`}
-              onClick={() => setActiveLang(lang.id)}
+              onClick={() => handleLanguageChange(lang.id)}
               style={S.langBtn(activeLang === lang.id)}
               aria-pressed={activeLang === lang.id}
             >
@@ -301,7 +343,7 @@ export default function PartnerPage() {
             <div style={{ flex: '1 1 min(100%, 480px)' }}>
               {/* Trust tag */}
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: 'var(--primary-light)', color: 'var(--primary)', borderRadius: 9999, padding: '4px 12px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em', marginBottom: 14, textTransform: 'uppercase' }}>
-                <Star size={11} fill="currentColor" /> Jaipur's Most Trusted Service Network
+                <Star size={11} fill="currentColor" /> {uiText.badge}
               </div>
 
               <h1 style={{ fontSize: 'clamp(1.5rem, 3.5vw, 2.25rem)', fontWeight: 900, lineHeight: 1.15, marginBottom: 14, letterSpacing: '-0.025em', color: 'var(--ink-0)' }}>
@@ -337,26 +379,28 @@ export default function PartnerPage() {
                       <CheckCircle2 size={32} />
                     </div>
                     <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--ink-0)', marginBottom: 8, letterSpacing: '-0.02em' }}>
-                      Application Submitted!
+                      {(formText.success_title || 'Got it, {name}.').replace('{name}', name)}
                     </h3>
                     <p style={{ color: 'var(--ink-4)', fontSize: '0.88rem', lineHeight: 1.55, marginBottom: 20 }}>
-                      Thank you, <strong style={{ color: 'var(--ink-0)' }}>{name}</strong>. Our Jaipur partner onboarding team will verify your details and call you at <strong style={{ color: 'var(--ink-0)' }}>+91 {phone}</strong> within 24 hours.
+                      {(formText.success_body || 'A VisvasaHome representative from {city} will call you at +91 {phone} within 24 hours.')
+                        .replace('{city}', `${locality}, Jaipur`)
+                        .replace('{phone}', phone)}
                     </p>
                     <button
                       onClick={() => { setIsSubmitted(false); setName(''); setPhone(''); setLocality(''); }}
                       style={{ ...S.btnPrimary(false), width: 'auto', padding: '10px 24px' }}
                     >
-                      Submit Another Application
+                      {uiText.anotherBtn}
                     </button>
                   </div>
                 ) : (
                   <>
                     <div style={{ marginBottom: 16 }}>
                       <p style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--primary)', marginBottom: 3 }}>
-                        Free • No experience needed
+                        {uiText.freeTag}
                       </p>
                       <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--ink-0)', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
-                        Apply in 2 minutes
+                        {formText.submit || uiText.applyHeading}
                       </h2>
                     </div>
 
@@ -370,12 +414,12 @@ export default function PartnerPage() {
                       {/* Name */}
                       <div style={{ marginBottom: 12 }}>
                         <label htmlFor="partner-name" style={S.label}>
-                          Full Name <span style={{ color: '#EF4444' }}>*</span>
+                          {formText.name_label || 'Full Name'} <span style={{ color: '#EF4444' }}>*</span>
                         </label>
                         <input
                           id="partner-name"
                           type="text"
-                          placeholder="Enter your full name"
+                          placeholder={formText.name_placeholder || 'Enter your full name'}
                           value={name}
                           onChange={e => setName(e.target.value)}
                           onFocus={() => setFocusedField('name')}
@@ -388,14 +432,14 @@ export default function PartnerPage() {
                       {/* Phone */}
                       <div style={{ marginBottom: 12 }}>
                         <label htmlFor="partner-phone" style={S.label}>
-                          Mobile Number <span style={{ color: '#EF4444' }}>*</span>
+                          {formText.mobile_label || 'Mobile Number'} <span style={{ color: '#EF4444' }}>*</span>
                         </label>
                         <div style={{ display: 'flex', borderRadius: 8, overflow: 'hidden', border: `1.5px solid ${focusedField === 'phone' ? 'var(--primary)' : 'var(--border)'}`, boxShadow: focusedField === 'phone' ? '0 0 0 3px rgba(14, 29, 199,.15)' : 'none', transition: 'border-color .2s, box-shadow .2s', background: 'var(--bg-page)' }}>
                           <span style={{ padding: '10px 12px', fontWeight: 700, color: 'var(--ink-2)', fontSize: '0.88rem', background: 'transparent', borderRight: '1.5px solid var(--border)', display: 'flex', alignItems: 'center', userSelect: 'none' }}>+91</span>
                           <input
                             id="partner-phone"
                             type="tel"
-                            placeholder="10-digit number"
+                            placeholder={formText.mobile_placeholder || '10-digit number'}
                             value={phone}
                             maxLength={10}
                             onChange={e => setPhone(e.target.value.replace(/\D/g, ''))}
@@ -409,23 +453,27 @@ export default function PartnerPage() {
 
                       {/* Gender */}
                       <div style={{ marginBottom: 12 }}>
-                        <label style={S.label}>Your Gender <span style={{ color: '#EF4444' }}>*</span></label>
+                        <label style={S.label}>{formText.gender_label || 'Your Gender'} <span style={{ color: '#EF4444' }}>*</span></label>
                         <div style={{ display: 'flex', gap: 8 }}>
-                          {['Female', 'Male', 'Other'].map(g => (
+                          {[
+                            { value: 'Female', label: formText.gender_female || 'Female' },
+                            { value: 'Male', label: formText.gender_male || 'Male' },
+                            { value: 'Other', label: formText.gender_other || 'Other' },
+                          ].map(g => (
                             <label
-                              key={g}
-                              onClick={() => setGender(g)}
+                              key={g.value}
+                              onClick={() => setGender(g.value)}
                               style={{
                                 flex: '1 1 70px', padding: '8px 6px', borderRadius: 8,
-                                border: `1.5px solid ${gender === g ? 'var(--primary)' : 'var(--border)'}`,
-                                background: gender === g ? 'var(--primary-light)' : 'var(--bg-page)',
-                                color: gender === g ? 'var(--primary)' : 'var(--ink-2)',
+                                border: `1.5px solid ${gender === g.value ? 'var(--primary)' : 'var(--border)'}`,
+                                background: gender === g.value ? 'var(--primary-light)' : 'var(--bg-page)',
+                                color: gender === g.value ? 'var(--primary)' : 'var(--ink-2)',
                                 textAlign: 'center', fontSize: '0.83rem', fontWeight: 700,
                                 cursor: 'pointer', transition: 'all .2s', userSelect: 'none',
                               }}
                             >
-                              <input type="radio" name="gender" value={g} checked={gender === g} onChange={() => setGender(g)} style={{ display: 'none' }} />
-                              {g}
+                              <input type="radio" name="gender" value={g.value} checked={gender === g.value} onChange={() => setGender(g.value)} style={{ display: 'none' }} />
+                              {g.label}
                             </label>
                           ))}
                         </div>
@@ -434,7 +482,7 @@ export default function PartnerPage() {
                       {/* Locality */}
                       <div style={{ marginBottom: 20 }}>
                         <label htmlFor="partner-locality" style={S.label}>
-                          Your Jaipur Locality <span style={{ color: '#EF4444' }}>*</span>
+                          {uiText.localityLabel} <span style={{ color: '#EF4444' }}>*</span>
                         </label>
                         <select
                           id="partner-locality"
@@ -445,7 +493,7 @@ export default function PartnerPage() {
                           required
                           style={{ ...S.input, ...focusStyle('locality'), appearance: 'auto' }}
                         >
-                          <option value="">Select your Jaipur locality</option>
+                          <option value="">{uiText.selectLocality}</option>
                           <option value="vaishali">Vaishali Nagar / Chitrakoot</option>
                           <option value="mansarovar">Mansarovar / Gopalpura</option>
                           <option value="malviya">Malviya Nagar / Jagatpura</option>
@@ -462,16 +510,16 @@ export default function PartnerPage() {
                         disabled={isSubmitting}
                         style={S.btnPrimary(isSubmitting)}
                       >
-                        {isSubmitting ? 'Submitting…' : (
+                        {isSubmitting ? (formText.submitting || 'Submitting…') : (
                           <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-                            Apply Now <ArrowRight size={18} />
+                            {formText.submit || 'Apply Now'} <ArrowRight size={18} />
                           </span>
                         )}
                       </button>
 
                       <div style={{ display: 'flex', alignItems: 'center', margin: '14px 0' }}>
                         <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
-                        <span style={{ padding: '0 12px', fontSize: '0.75rem', color: 'var(--ink-6)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>or</span>
+                        <span style={{ padding: '0 12px', fontSize: '0.75rem', color: 'var(--ink-6)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{uiText.orText}</span>
                         <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
                       </div>
 
@@ -481,7 +529,7 @@ export default function PartnerPage() {
                         onClick={() => window.open('https://play.google.com', '_blank', 'noopener,noreferrer')}
                         style={S.btnDark}
                       >
-                        <Play size={18} /> Download Professional App
+                        <Play size={18} /> {formText.playstore_cta || 'Download Professional App'}
                       </button>
                     </form>
                   </>
@@ -516,7 +564,11 @@ export default function PartnerPage() {
                   {step.title}
                 </h4>
                 <p style={{ color: 'var(--ink-4)', lineHeight: 1.6, fontSize: '0.85rem' }}>
-                  {step.body || step.desc}
+                  {typeof (step.body || step.desc) === 'string' && (step.body || step.desc).includes('<') ? (
+                    <span dangerouslySetInnerHTML={{ __html: (step.body || step.desc).replace(/https:\/\visvasahome-partner\.onelink\.me[^\s"']*/g, 'https://play.google.com') }} />
+                  ) : (
+                    step.body || step.desc
+                  )}
                 </p>
               </div>
             ))}
@@ -529,7 +581,7 @@ export default function PartnerPage() {
         <div style={S.sectionInner}>
           <div style={{ textAlign: 'center', marginBottom: 'clamp(20px,3vw,36px)' }}>
             <p style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--primary)', marginBottom: 8 }}>
-              Partner Benefits
+              {uiText.benefitsTag}
             </p>
             <h2 style={{ ...S.sectionTitle, marginBottom: 0 }}>
               {pData.non_wage_benefits?.h2 || '8 ways VisvasaHome supports you beyond just money'}
@@ -574,7 +626,7 @@ export default function PartnerPage() {
           </Link>
 
           <p style={{ color: '#666666', marginBottom: 6, fontSize: '0.90rem' }}>
-            Have questions? Reach out to our partner support team.
+            {uiText.help}
           </p>
           <a
             href="mailto:partners@visvasahome.com"
@@ -585,8 +637,8 @@ export default function PartnerPage() {
 
           <div style={{ width: '100%', borderTop: '1px solid #E5E7EB', paddingTop: 20, color: '#737373', fontSize: '0.84rem', display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '8px 24px' }}>
             <span>© 2026 VisvasaHome Pvt. Ltd.</span>
-            <Link to="/policies?countryId=IND&language=en&policyType=partner_terms&userType=partner" style={{ color: '#545454', fontWeight: 500, textDecoration: 'none' }}>Partner Terms</Link>
-            <Link to="/policies?countryId=IND&language=en&policyType=privacy_policy&userType=partner" style={{ color: '#545454', fontWeight: 500, textDecoration: 'none' }}>Privacy Policy</Link>
+            <Link to={`/policies?countryId=IND&language=${policyLang}&policyType=partner_terms&userType=partner`} style={{ color: '#545454', fontWeight: 500, textDecoration: 'none' }}>{uiText.terms}</Link>
+            <Link to={`/policies?countryId=IND&language=${policyLang}&policyType=privacy_policy&userType=partner`} style={{ color: '#545454', fontWeight: 500, textDecoration: 'none' }}>{uiText.privacy}</Link>
           </div>
         </div>
       </footer>
