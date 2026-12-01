@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import SEO from '../components/SEO.jsx';
 import { Link } from 'react-router-dom';
-import { ChevronDown, Play, X } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import logoUrl from '../assets/logo.svg';
 
 const languages = [
@@ -31,7 +31,6 @@ const sectionTagsByLang = {
 export default function BuddyPage() {
   const [activeLang, setActiveLang] = useState('en');
   const [openFaq, setOpenFaq] = useState(null);
-  const [activeVideo, setActiveVideo] = useState(null);
 
   const langData = buddyContentByLang[activeLang] || buddyContentByLang.en;
   const tags = sectionTagsByLang[activeLang] || sectionTagsByLang.en;
@@ -233,7 +232,7 @@ export default function BuddyPage() {
                 </div>
               </div>
 
-              {/* Right Column: Hero Video Card */}
+              {/* Right Column: Hero Showcase Card */}
               <div style={{ display: 'flex', justifyContent: 'center' }}>
                 <div
                   style={{
@@ -246,9 +245,7 @@ export default function BuddyPage() {
                     boxShadow: '0 20px 40px -10px rgba(27, 33, 44, 0.25)',
                     border: '1px solid #D6D8E0',
                     background: '#000000',
-                    cursor: 'pointer',
                   }}
-                  onClick={() => setActiveVideo('nuJUcaMZQfE')}
                 >
                   <img
                     src="/media/buddy/hero-video-thumb.jpg"
@@ -262,26 +259,10 @@ export default function BuddyPage() {
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
-                    justifyContent: 'center',
+                    justifyContent: 'flex-end',
                     padding: 24,
                     textAlign: 'center',
                   }}>
-                    {/* Play Button */}
-                    <div style={{
-                      width: 68,
-                      height: 68,
-                      borderRadius: '50%',
-                      background: 'rgba(255, 255, 255, 0.95)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#0E1DC7',
-                      boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
-                      marginBottom: 16,
-                      transition: 'transform 0.2s ease',
-                    }}>
-                      <Play size={28} fill="#0E1DC7" style={{ marginLeft: 3 }} />
-                    </div>
                     <span style={{ color: '#FFFFFF', fontWeight: 700, fontSize: '1rem', textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>
                       {langData.heroVideoLabel}
                     </span>
@@ -324,7 +305,7 @@ export default function BuddyPage() {
               </p>
             </div>
 
-            {/* Centered Walkthrough Video Card */}
+            {/* Centered Walkthrough Showcase Card */}
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 56 }}>
               <div
                 style={{
@@ -337,9 +318,7 @@ export default function BuddyPage() {
                   boxShadow: '0 16px 36px -8px rgba(27, 33, 44, 0.2)',
                   border: '1px solid #D6D8E0',
                   background: '#000000',
-                  cursor: 'pointer',
                 }}
-                onClick={() => setActiveVideo('smPEH2Mlal8')}
               >
                 <img
                   src="/media/buddy/walkthrough-thumb.jpg"
@@ -353,24 +332,10 @@ export default function BuddyPage() {
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
-                  justifyContent: 'center',
+                  justifyContent: 'flex-end',
                   padding: 24,
                   textAlign: 'center',
                 }}>
-                  <div style={{
-                    width: 64,
-                    height: 64,
-                    borderRadius: '50%',
-                    background: 'rgba(255, 255, 255, 0.95)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#0E1DC7',
-                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
-                    marginBottom: 14,
-                  }}>
-                    <Play size={26} fill="#0E1DC7" style={{ marginLeft: 3 }} />
-                  </div>
                   <span style={{ color: '#FFFFFF', fontWeight: 700, fontSize: '0.98rem', textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>
                     {langData.walkthroughLabel}
                   </span>
@@ -660,69 +625,6 @@ export default function BuddyPage() {
 
         </div>
       </footer>
-
-      {/* ── Video Modal ─────────────────────────────────────────────────── */}
-      {activeVideo && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 1000,
-            background: 'rgba(0, 0, 0, 0.85)',
-            backdropFilter: 'blur(8px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: 20,
-          }}
-          onClick={() => setActiveVideo(null)}
-        >
-          <div
-            style={{
-              position: 'relative',
-              width: '100%',
-              maxWidth: 420,
-              aspectRatio: '9 / 16',
-              background: '#000000',
-              borderRadius: 20,
-              overflow: 'hidden',
-              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.7)',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setActiveVideo(null)}
-              aria-label="Close video"
-              style={{
-                position: 'absolute',
-                top: 14,
-                right: 14,
-                zIndex: 10,
-                width: 36,
-                height: 36,
-                borderRadius: '50%',
-                background: 'rgba(0,0,0,0.6)',
-                color: '#FFFFFF',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                border: 'none',
-                cursor: 'pointer',
-              }}
-            >
-              <X size={20} />
-            </button>
-
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${activeVideo}?autoplay=1`}
-              title="Video player"
-              style={{ width: '100%', height: '100%', border: 'none' }}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        </div>
-      )}
 
     </div>
   );

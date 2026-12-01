@@ -516,11 +516,7 @@ export default function PartnerPage() {
                   {step.title}
                 </h4>
                 <p style={{ color: 'var(--ink-4)', lineHeight: 1.6, fontSize: '0.85rem' }}>
-                  {typeof (step.body || step.desc) === 'string' && (step.body || step.desc).includes('<') ? (
-                    <span dangerouslySetInnerHTML={{ __html: (step.body || step.desc).replace(/https:\/\/pronto-partner\.onelink\.me[^\s"']*/g, 'https://play.google.com') }} />
-                  ) : (
-                    step.body || step.desc
-                  )}
+                  {step.body || step.desc}
                 </p>
               </div>
             ))}
