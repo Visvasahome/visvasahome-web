@@ -1,24 +1,4 @@
-# ==============================================================================
-# Robots.txt for Visvasa Home (VisvasaHome Technologies Private Limited)
-# Production Website: https://www.visvasahome.com
-# ==============================================================================
-
-User-agent: Googlebot
-Allow: /
-Disallow: /delete-account
-
-User-agent: Googlebot-Image
-Allow: /
-Allow: /assets/
-Allow: /media/
-
-User-agent: Bingbot
-Allow: /
-Disallow: /delete-account
-
 User-agent: *
 Allow: /
-Disallow: /delete-account
 
-# Sitemap location for Search Engines
 Sitemap: https://www.visvasahome.com/sitemap.xml
