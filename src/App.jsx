@@ -10,21 +10,59 @@ import ScrollToTop from './components/ScrollToTop.jsx';
 // Eager primary entry
 import Home from './pages/Home.jsx';
 
-// Lazy-loaded secondary routes for fast initial page load
-const AllServices = lazy(() => import('./pages/AllServices.jsx'));
-const ServiceDetail = lazy(() => import('./pages/ServiceDetail.jsx'));
-const CitiesPage = lazy(() => import('./pages/CitiesPage.jsx'));
-const FAQPage = lazy(() => import('./pages/FAQPage.jsx'));
-const SupportPage = lazy(() => import('./pages/SupportPage.jsx'));
-const BlogPage = lazy(() => import('./pages/BlogPage.jsx'));
-const DeleteAccountPage = lazy(() => import('./pages/DeleteAccountPage.jsx'));
-const PartnerPage = lazy(() => import('./pages/PartnerPage.jsx'));
-const BuddyPage = lazy(() => import('./pages/BuddyPage.jsx'));
-const FounderPage = lazy(() => import('./pages/FounderPage.jsx'));
-const OfficialPage = lazy(() => import('./pages/OfficialPage.jsx'));
-const CareersPage = lazy(() => import('./pages/CareersPage.jsx'));
-const PoliciesPage = lazy(() => import('./pages/PoliciesPage.jsx'));
-const NotFound = lazy(() => import('./pages/NotFound.jsx'));
+const CHUNK_RELOAD_KEY = 'vh_chunk_reload_at';
+
+function lazyWithRetry(importFn) {
+  return lazy(async () => {
+    try {
+      const mod = await importFn();
+      try {
+        window.sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+      } catch {
+        // Ignore storage failures
+      }
+      return mod;
+    } catch (error) {
+      const msg = String(error?.message || error || '');
+      const isChunkErr =
+        msg.includes('Failed to fetch dynamically imported module') ||
+        msg.includes('Importing a module script failed') ||
+        msg.includes('error loading dynamically imported module') ||
+        error?.name === 'ChunkLoadError';
+
+      if (isChunkErr && typeof window !== 'undefined') {
+        try {
+          const lastReload = Number(window.sessionStorage.getItem(CHUNK_RELOAD_KEY) || 0);
+          if (Date.now() - lastReload > 15000) {
+            window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
+            window.location.reload();
+            return new Promise(() => {});
+          }
+        } catch {
+          window.location.reload();
+          return new Promise(() => {});
+        }
+      }
+      throw error;
+    }
+  });
+}
+
+// Lazy-loaded secondary routes with automatic reload recovery on stale deploy chunks
+const AllServices = lazyWithRetry(() => import('./pages/AllServices.jsx'));
+const ServiceDetail = lazyWithRetry(() => import('./pages/ServiceDetail.jsx'));
+const CitiesPage = lazyWithRetry(() => import('./pages/CitiesPage.jsx'));
+const FAQPage = lazyWithRetry(() => import('./pages/FAQPage.jsx'));
+const SupportPage = lazyWithRetry(() => import('./pages/SupportPage.jsx'));
+const BlogPage = lazyWithRetry(() => import('./pages/BlogPage.jsx'));
+const DeleteAccountPage = lazyWithRetry(() => import('./pages/DeleteAccountPage.jsx'));
+const PartnerPage = lazyWithRetry(() => import('./pages/PartnerPage.jsx'));
+const BuddyPage = lazyWithRetry(() => import('./pages/BuddyPage.jsx'));
+const FounderPage = lazyWithRetry(() => import('./pages/FounderPage.jsx'));
+const OfficialPage = lazyWithRetry(() => import('./pages/OfficialPage.jsx'));
+const CareersPage = lazyWithRetry(() => import('./pages/CareersPage.jsx'));
+const PoliciesPage = lazyWithRetry(() => import('./pages/PoliciesPage.jsx'));
+const NotFound = lazyWithRetry(() => import('./pages/NotFound.jsx'));
 
 function Layout() {
   const location = useLocation();
