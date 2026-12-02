@@ -85,13 +85,14 @@ export function PartnerHeaderBar({
     padding: '0 16px',
     borderRadius: 9999,
     fontSize: '0.82rem',
-    fontWeight: 700,
+    fontWeight: isActive ? 700 : 600,
     letterSpacing: '0.01em',
     textDecoration: 'none',
-    transition: 'all 0.18s ease',
-    background: isActive ? '#0E1DC7' : 'transparent',
-    color: isActive ? '#FFFFFF' : '#475569',
-    boxShadow: isActive ? '0 2px 8px rgba(14, 29, 199, 0.25)' : 'none',
+    transition: 'all 0.16s ease',
+    background: isActive ? '#0E1DC7' : '#FFFFFF',
+    color: isActive ? '#FFFFFF' : '#1E293B',
+    border: isActive ? '1px solid #0E1DC7' : '1px solid #E2E8F0',
+    boxShadow: isActive ? '0 2px 8px rgba(14, 29, 199, 0.22)' : '0 1px 2px rgba(15, 23, 42, 0.04)',
   });
 
   return (
@@ -101,23 +102,23 @@ export function PartnerHeaderBar({
         position: 'sticky',
         top: 0,
         zIndex: 100,
-        background: 'rgba(255, 255, 255, 0.94)',
+        background: 'rgba(255, 255, 255, 0.96)',
         backdropFilter: 'blur(14px)',
         WebkitBackdropFilter: 'blur(14px)',
-        borderBottom: '1px solid #E5E7EB',
+        borderBottom: '1px solid #F1F5F9',
       }}>
         <div style={{
-          maxWidth: 1200,
+          maxWidth: 1120,
           margin: '0 auto',
           padding: '0 20px',
-          height: 60,
+          height: 58,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 12,
         }}>
           <Link to="/" aria-label="VisvasaHome" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>
-            <img src={logoUrl} alt="VisvasaHome" style={{ height: 40, width: 'auto', display: 'block' }} />
+            <img src={logoUrl} alt="VisvasaHome" style={{ height: 38, width: 'auto', display: 'block' }} />
           </Link>
 
           <nav
@@ -125,11 +126,7 @@ export function PartnerHeaderBar({
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 4,
-              background: '#F1F5F9',
-              padding: 4,
-              borderRadius: 9999,
-              border: '1px solid #E2E8F0',
+              gap: 8,
             }}
           >
             {activeRole === 'pro' ? (
@@ -163,15 +160,15 @@ export function PartnerHeaderBar({
         aria-label="Language selector"
         style={{
           background: '#FFFFFF',
-          borderBottom: '1px solid #E5E7EB',
+          borderBottom: '1px solid #F1F5F9',
         }}
       >
         <div
           className="pb-lang-scroll"
           style={{
-            maxWidth: 1200,
+            maxWidth: 1120,
             margin: '0 auto',
-            padding: '10px 20px',
+            padding: '10px 20px 14px',
             display: 'flex',
             alignItems: 'center',
             gap: 8,
@@ -194,24 +191,25 @@ export function PartnerHeaderBar({
                   flexDirection: 'column',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  minWidth: 78,
+                  minWidth: 66,
                   padding: '6px 14px',
-                  borderRadius: 14,
-                  border: isActive ? '1.5px solid #0E1DC7' : '1px solid #E2E8F0',
-                  background: isActive ? '#0E1DC7' : '#F8FAFC',
-                  color: isActive ? '#FFFFFF' : '#1E293B',
+                  borderRadius: 9999,
+                  border: isActive ? '1px solid #0E1DC7' : '1px solid #E5E7EB',
+                  background: isActive ? '#0E1DC7' : '#FFFFFF',
+                  color: isActive ? '#FFFFFF' : '#111827',
                   cursor: 'pointer',
                   flexShrink: 0,
-                  boxShadow: isActive ? '0 3px 10px rgba(14, 29, 199, 0.22)' : 'none',
+                  boxShadow: isActive ? '0 2px 8px rgba(14, 29, 199, 0.22)' : 'none',
                   transition: 'all 0.16s ease',
                 }}
               >
-                <span style={{ fontSize: '0.92rem', fontWeight: 700, lineHeight: 1.2 }}>{lang.native}</span>
+                <span style={{ fontSize: '0.84rem', fontWeight: 700, lineHeight: 1.15 }}>{lang.native}</span>
                 <span style={{
-                  fontSize: '0.62rem',
+                  fontSize: '0.58rem',
                   textTransform: 'uppercase',
-                  letterSpacing: '0.06em',
-                  opacity: isActive ? 0.9 : 0.6,
+                  letterSpacing: '0.05em',
+                  opacity: isActive ? 0.9 : 0.55,
+                  marginTop: 1,
                 }}>
                   {lang.name}
                 </span>
