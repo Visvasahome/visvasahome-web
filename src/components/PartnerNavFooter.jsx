@@ -81,10 +81,11 @@ export function PartnerHeaderBar({
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
+    whiteSpace: 'nowrap',
     height: 34,
-    padding: '0 16px',
+    padding: '0 15px',
     borderRadius: 9999,
-    fontSize: '0.82rem',
+    fontSize: '0.8rem',
     fontWeight: isActive ? 700 : 600,
     letterSpacing: '0.01em',
     textDecoration: 'none',
@@ -97,6 +98,119 @@ export function PartnerHeaderBar({
 
   return (
     <>
+      <style>{`
+        .pb-lang-scroll { justify-content: flex-start; }
+        .pb-lang-scroll::-webkit-scrollbar { display: none; }
+        .pb-split-hero-partner {
+          display: grid;
+          grid-template-columns: 1.12fr 0.88fr;
+          gap: 44px;
+          align-items: start;
+        }
+        .pb-split-hero-buddy {
+          display: grid;
+          grid-template-columns: 1.15fr 0.85fr;
+          gap: 48px;
+          align-items: center;
+        }
+        .pb-steps-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 20px;
+        }
+        .pb-benefits-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 12px;
+        }
+        .pb-stories-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+        .pb-founder-grid {
+          display: grid;
+          grid-template-columns: 1fr 1.15fr;
+          gap: 32px;
+          align-items: center;
+        }
+        .pb-trust-stats-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 14px;
+        }
+        .pb-hero-mosaic {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 0;
+        }
+        @media (min-width: 920px) {
+          .pb-lang-scroll { justify-content: center; }
+        }
+        @media (max-width: 1024px) {
+          .pb-hero-mosaic {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .pb-benefits-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+        @media (max-width: 768px) {
+          .pb-header-inner {
+            height: 54px !important;
+            padding: 0 16px !important;
+          }
+          .pb-header-logo {
+            height: 30px !important;
+          }
+          .pb-role-pill {
+            height: 30px !important;
+            padding: 0 12px !important;
+            font-size: 0.75rem !important;
+          }
+          .pb-hero-mosaic {
+            grid-template-columns: 1fr;
+          }
+          .pb-split-hero-partner,
+          .pb-split-hero-buddy {
+            grid-template-columns: 1fr;
+            gap: 28px;
+          }
+          .pb-hero-copy-mobile-center {
+            text-align: center !important;
+          }
+          .pb-hero-copy-mobile-center p {
+            margin-left: auto !important;
+            margin-right: auto !important;
+          }
+          .pb-hero-stats-mobile-center {
+            justify-content: center !important;
+          }
+          .pb-steps-grid {
+            grid-template-columns: 1fr;
+            gap: 28px;
+            max-width: 340px;
+            margin: 0 auto;
+          }
+          .pb-stories-grid {
+            grid-template-columns: 1fr;
+          }
+          .pb-founder-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+          }
+          .pb-trust-stats-grid {
+            grid-template-columns: 1fr;
+            gap: 10px;
+          }
+        }
+        @media (max-width: 480px) {
+          .pb-benefits-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
+
       {/* Sticky Top Header */}
       <header style={{
         position: 'sticky',
@@ -107,18 +221,21 @@ export function PartnerHeaderBar({
         WebkitBackdropFilter: 'blur(14px)',
         borderBottom: '1px solid #F1F5F9',
       }}>
-        <div style={{
-          maxWidth: 1120,
-          margin: '0 auto',
-          padding: '0 20px',
-          height: 58,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 12,
-        }}>
-          <Link to="/" aria-label="VisvasaHome" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>
-            <img src={logoUrl} alt="VisvasaHome" style={{ height: 38, width: 'auto', display: 'block' }} />
+        <div
+          className="pb-header-inner"
+          style={{
+            maxWidth: 960,
+            margin: '0 auto',
+            padding: '0 20px',
+            height: 58,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+          }}
+        >
+          <Link to="/" aria-label="VisvasaHome" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}>
+            <img src={logoUrl} alt="VisvasaHome" className="pb-header-logo" style={{ height: 36, width: 'auto', display: 'block' }} />
           </Link>
 
           <nav
@@ -126,21 +243,22 @@ export function PartnerHeaderBar({
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 8,
+              gap: 6,
+              flexShrink: 0,
             }}
           >
             {activeRole === 'pro' ? (
-              <span style={pillStyle(true)} aria-current="page">{proLabel}</span>
+              <span className="pb-role-pill" style={pillStyle(true)} aria-current="page">{proLabel}</span>
             ) : (
-              <Link to={`/partner?language=${activeLang}`} style={pillStyle(false)}>
+              <Link className="pb-role-pill" to={`/partner?language=${activeLang}`} style={pillStyle(false)}>
                 {proLabel}
               </Link>
             )}
 
             {activeRole === 'buddy' ? (
-              <span style={pillStyle(true)} aria-current="page">{buddyLabel}</span>
+              <span className="pb-role-pill" style={pillStyle(true)} aria-current="page">{buddyLabel}</span>
             ) : (
-              <Link to={`/buddy?language=${activeLang}`} style={pillStyle(false)}>
+              <Link className="pb-role-pill" to={`/buddy?language=${activeLang}`} style={pillStyle(false)}>
                 {buddyLabel}
               </Link>
             )}
@@ -149,13 +267,6 @@ export function PartnerHeaderBar({
       </header>
 
       {/* Shared 8-Language Selector Bar */}
-      <style>{`
-        .pb-lang-scroll { justify-content: flex-start; }
-        .pb-lang-scroll::-webkit-scrollbar { display: none; }
-        @media (min-width: 820px) {
-          .pb-lang-scroll { justify-content: center; }
-        }
-      `}</style>
       <nav
         aria-label="Language selector"
         style={{
@@ -166,7 +277,7 @@ export function PartnerHeaderBar({
         <div
           className="pb-lang-scroll"
           style={{
-            maxWidth: 1120,
+            maxWidth: 960,
             margin: '0 auto',
             padding: '10px 20px 14px',
             display: 'flex',
@@ -230,25 +341,25 @@ export function PartnerFooter({ activeLang, email = 'help@visvasahome.com' }) {
     <footer style={{
       background: '#F5F5F7',
       color: '#1E293B',
-      padding: '56px 0 32px',
+      padding: '52px 20px 32px',
       borderTop: '1px solid #E5E7EB',
     }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
+      <div style={{ maxWidth: 960, margin: '0 auto' }}>
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-          gap: 40,
-          marginBottom: 40,
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+          gap: 36,
+          marginBottom: 36,
         }}>
           {/* Brand */}
           <div>
             <Link to="/" aria-label="VisvasaHome" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', marginBottom: 14 }}>
-              <img src={logoUrl} alt="VisvasaHome" style={{ height: 34, width: 'auto', display: 'block' }} />
+              <img src={logoUrl} alt="VisvasaHome" style={{ height: 32, width: 'auto', display: 'block' }} />
             </Link>
-            <p style={{ color: '#64748B', fontSize: '0.9rem', lineHeight: 1.6, maxWidth: 320, marginBottom: 8 }}>
+            <p style={{ color: '#64748B', fontSize: '0.88rem', lineHeight: 1.6, maxWidth: 320, marginBottom: 8 }}>
               {f.reachUs}
             </p>
-            <a href={`mailto:${email}`} style={{ color: '#0E1DC7', fontWeight: 700, fontSize: '0.95rem', textDecoration: 'none' }}>
+            <a href={`mailto:${email}`} style={{ color: '#0E1DC7', fontWeight: 700, fontSize: '0.92rem', textDecoration: 'none' }}>
               {email}
             </a>
           </div>
@@ -256,28 +367,28 @@ export function PartnerFooter({ activeLang, email = 'help@visvasahome.com' }) {
           {/* Legal Links */}
           <div>
             <h4 style={{
-              fontSize: '0.78rem',
+              fontSize: '0.76rem',
               fontWeight: 700,
               color: '#0F172A',
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              marginBottom: 14,
+              marginBottom: 12,
             }}>
               {f.legal}
             </h4>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 9 }}>
               <li>
-                <Link to={`/policies?countryId=IND&language=${policyLang}&policyType=partner_terms&userType=partner`} style={{ color: '#475569', textDecoration: 'none', fontSize: '0.9rem' }}>
+                <Link to={`/policies?countryId=IND&language=${policyLang}&policyType=partner_terms&userType=partner`} style={{ color: '#475569', textDecoration: 'none', fontSize: '0.88rem' }}>
                   {f.partnerTerms}
                 </Link>
               </li>
               <li>
-                <Link to={`/policies?countryId=IND&language=${policyLang}&policyType=privacy_policy&userType=partner`} style={{ color: '#475569', textDecoration: 'none', fontSize: '0.9rem' }}>
+                <Link to={`/policies?countryId=IND&language=${policyLang}&policyType=privacy_policy&userType=partner`} style={{ color: '#475569', textDecoration: 'none', fontSize: '0.88rem' }}>
                   {f.privacy}
                 </Link>
               </li>
               <li>
-                <Link to={`/policies?countryId=IND&language=${policyLang}&policyType=cancellation_policy&userType=partner`} style={{ color: '#475569', textDecoration: 'none', fontSize: '0.9rem' }}>
+                <Link to={`/policies?countryId=IND&language=${policyLang}&policyType=cancellation_policy&userType=partner`} style={{ color: '#475569', textDecoration: 'none', fontSize: '0.88rem' }}>
                   {f.cancellation}
                 </Link>
               </li>
@@ -287,7 +398,7 @@ export function PartnerFooter({ activeLang, email = 'help@visvasahome.com' }) {
 
         <div style={{
           borderTop: '1px solid #E2E8F0',
-          paddingTop: 24,
+          paddingTop: 22,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -295,18 +406,18 @@ export function PartnerFooter({ activeLang, email = 'help@visvasahome.com' }) {
           gap: 16,
         }}>
           <div style={{ display: 'flex', gap: 10 }}>
-            <a href="https://www.instagram.com/visvasahome.in/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style={{ width: 36, height: 36, borderRadius: '50%', background: '#FFFFFF', border: '1px solid #E2E8F0', color: '#334155', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
+            <a href="https://www.instagram.com/visvasahome.in/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style={{ width: 34, height: 34, borderRadius: '50%', background: '#FFFFFF', border: '1px solid #E2E8F0', color: '#334155', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
             </a>
-            <a href="https://in.linkedin.com/company/visvasahome" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ width: 36, height: 36, borderRadius: '50%', background: '#FFFFFF', border: '1px solid #E2E8F0', color: '#334155', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+            <a href="https://in.linkedin.com/company/visvasahome" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style={{ width: 34, height: 34, borderRadius: '50%', background: '#FFFFFF', border: '1px solid #E2E8F0', color: '#334155', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
             </a>
-            <a href="https://www.youtube.com/@visvasahome" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style={{ width: 36, height: 36, borderRadius: '50%', background: '#FFFFFF', border: '1px solid #E2E8F0', color: '#334155', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" /><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" /></svg>
+            <a href="https://www.youtube.com/@visvasahome" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style={{ width: 34, height: 34, borderRadius: '50%', background: '#FFFFFF', border: '1px solid #E2E8F0', color: '#334155', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" /><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" /></svg>
             </a>
           </div>
 
-          <div style={{ color: '#64748B', fontSize: '0.84rem' }}>
+          <div style={{ color: '#64748B', fontSize: '0.82rem' }}>
             {f.copyright}
           </div>
         </div>

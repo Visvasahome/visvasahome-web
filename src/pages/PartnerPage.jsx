@@ -267,34 +267,33 @@ export default function PartnerPage() {
           padding: '20px 20px clamp(44px, 6vw, 68px)',
         }}>
           {/* Top 3-Photo Banner */}
-          <div style={{ maxWidth: 820, margin: '0 auto 32px' }}>
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
-              gap: 0,
-              borderRadius: 12,
-              overflow: 'hidden',
-              boxShadow: '0 8px 24px rgba(15, 23, 42, 0.08)',
-            }}>
-              <img src={HERO_PHOTOS[0].src} alt={HERO_PHOTOS[0].alt} style={{ width: '100%', height: 185, objectFit: 'cover', display: 'block' }} />
-              <img className="partner-hero-img-tablet" src={HERO_PHOTOS[1].src} alt={HERO_PHOTOS[1].alt} style={{ width: '100%', height: 185, objectFit: 'cover', display: 'block' }} />
-              <img className="partner-hero-img-desktop" src={HERO_PHOTOS[2].src} alt={HERO_PHOTOS[2].alt} style={{ width: '100%', height: 185, objectFit: 'cover', display: 'block' }} />
+          <div style={{ maxWidth: 960, margin: '0 auto 32px' }}>
+            <div
+              className="pb-hero-mosaic"
+              style={{
+                borderRadius: 14,
+                overflow: 'hidden',
+                boxShadow: '0 8px 24px rgba(15, 23, 42, 0.08)',
+              }}
+            >
+              <img src={HERO_PHOTOS[0].src} alt={HERO_PHOTOS[0].alt} style={{ width: '100%', height: 200, objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }} />
+              <img className="partner-hero-img-tablet" src={HERO_PHOTOS[1].src} alt={HERO_PHOTOS[1].alt} style={{ width: '100%', height: 200, objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }} />
+              <img className="partner-hero-img-desktop" src={HERO_PHOTOS[2].src} alt={HERO_PHOTOS[2].alt} style={{ width: '100%', height: 200, objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }} />
             </div>
           </div>
 
           {/* 2-Column Split Hero */}
-          <div style={{
-            maxWidth: 820,
-            margin: '0 auto',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-            gap: 'clamp(28px, 4vw, 48px)',
-            alignItems: 'start',
-          }}>
+          <div
+            className="pb-split-hero-partner"
+            style={{
+              maxWidth: 960,
+              margin: '0 auto',
+            }}
+          >
             {/* Left Copy + Trust Markers */}
-            <div style={{ paddingTop: 6 }}>
+            <div className="pb-hero-copy-mobile-center" style={{ paddingTop: 6 }}>
               <h1 style={{
-                fontSize: 'clamp(1.95rem, 3.8vw, 2.7rem)',
+                fontSize: 'clamp(1.95rem, 3.8vw, 2.75rem)',
                 fontWeight: 900,
                 lineHeight: 1.08,
                 letterSpacing: '-0.028em',
@@ -305,17 +304,17 @@ export default function PartnerPage() {
               </h1>
 
               <p style={{
-                fontSize: '0.9rem',
+                fontSize: '0.92rem',
                 color: '#4B5563',
                 lineHeight: 1.58,
                 marginBottom: 22,
-                maxWidth: 400,
+                maxWidth: 420,
               }}>
                 {pData.hero?.subhead}
               </p>
 
               {/* Lightweight Horizontal Trust Stat Pills */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
+              <div className="pb-hero-stats-mobile-center" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
                 {(pData.hero?.trust_markers?.items || [
                   { value: '10,000+', label: 'Partners across India' },
                   { value: '15', label: 'Cities live today' },
@@ -612,7 +611,7 @@ export default function PartnerPage() {
           padding: 'clamp(44px, 6vw, 68px) 20px',
           borderTop: '1px solid #EAECEF',
         }}>
-          <div style={{ maxWidth: 680, margin: '0 auto' }}>
+          <div style={{ maxWidth: 720, margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 24 }}>
               <h2 style={{
                 fontSize: 'clamp(1.65rem, 3.2vw, 2.2rem)',
@@ -684,11 +683,7 @@ export default function PartnerPage() {
             </button>
 
             {/* 2x2 Compact Testimonial Cards */}
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-              gap: 10,
-            }}>
+            <div className="pb-stories-grid">
               {stories.map((st, idx) => (
                 <div
                   key={idx}
@@ -737,7 +732,7 @@ export default function PartnerPage() {
           background: '#FFFFFF',
           padding: 'clamp(44px, 6vw, 68px) 20px',
         }}>
-          <div style={{ maxWidth: 820, margin: '0 auto' }}>
+          <div style={{ maxWidth: 960, margin: '0 auto' }}>
             <h2 style={{
               fontSize: 'clamp(1.65rem, 3.2vw, 2.2rem)',
               fontWeight: 900,
@@ -751,11 +746,7 @@ export default function PartnerPage() {
               {pData.how_it_works?.h2 || 'Become a Visvasa Pro in 3 easy steps'}
             </h2>
 
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
-              gap: 14,
-            }}>
+            <div className="pb-steps-grid">
               {(pData.how_it_works?.steps || defaultSteps).map((step, idx) => (
                 <div
                   key={idx}
@@ -791,11 +782,7 @@ export default function PartnerPage() {
                     {step.title}
                   </h3>
                   <p style={{ fontSize: '0.78rem', color: '#4B5563', lineHeight: 1.55 }}>
-                    {typeof (step.body || step.desc) === 'string' && (step.body || step.desc).includes('<') ? (
-                      <span dangerouslySetInnerHTML={{ __html: (step.body || step.desc).replace(/https:\/\visvasahome-partner\.onelink\.me[^\s"']*/g, 'https://play.google.com') }} />
-                    ) : (
-                      step.body || step.desc
-                    )}
+                    {step.body || step.desc}
                   </p>
                 </div>
               ))}
@@ -808,7 +795,7 @@ export default function PartnerPage() {
           background: '#FFFFFF',
           padding: 'clamp(28px, 4vw, 48px) 20px clamp(44px, 6vw, 68px)',
         }}>
-          <div style={{ maxWidth: 820, margin: '0 auto' }}>
+          <div style={{ maxWidth: 960, margin: '0 auto' }}>
             <h2 style={{
               fontSize: 'clamp(1.65rem, 3.2vw, 2.2rem)',
               fontWeight: 900,
@@ -822,11 +809,7 @@ export default function PartnerPage() {
               {pData.non_wage_benefits?.h2 || '8 ways VisvasaHome supports you beyond the money'}
             </h2>
 
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 185px), 1fr))',
-              gap: 12,
-            }}>
+            <div className="pb-benefits-grid">
               {(pData.non_wage_benefits?.items || defaultBenefits).map((b, i) => {
                 const Icon = benefitIcons[i % benefitIcons.length];
                 return (
@@ -877,7 +860,7 @@ export default function PartnerPage() {
           padding: 'clamp(44px, 6vw, 68px) 20px',
           borderTop: '1px solid #EAECEF',
         }}>
-          <div style={{ maxWidth: 660, margin: '0 auto' }}>
+          <div style={{ maxWidth: 720, margin: '0 auto' }}>
             <h2 style={{
               fontSize: 'clamp(1.65rem, 3.2vw, 2.2rem)',
               fontWeight: 900,
@@ -959,19 +942,18 @@ export default function PartnerPage() {
             background: '#FFFFFF',
             padding: 'clamp(44px, 6vw, 68px) 20px',
           }}>
-            <div style={{
-              maxWidth: 780,
-              margin: '0 auto',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-              gap: 28,
-              alignItems: 'center',
-            }}>
+            <div
+              className="pb-founder-grid"
+              style={{
+                maxWidth: 960,
+                margin: '0 auto',
+              }}
+            >
               <div style={{ borderRadius: 14, overflow: 'hidden', boxShadow: '0 10px 26px rgba(15, 23, 42, 0.1)' }}>
                 <img
                   src={founderKunalImg}
                   alt={founderBlock.attribution || 'Kunal Mittal, Founder, VisvasaHome'}
-                  style={{ width: '100%', aspectRatio: '16 / 11', objectFit: 'cover', objectPosition: 'center 20%', display: 'block' }}
+                  style={{ width: '100%', aspectRatio: '5 / 4', objectFit: 'cover', objectPosition: 'center 15%', display: 'block' }}
                 />
               </div>
 
@@ -1181,7 +1163,7 @@ export default function PartnerPage() {
           background: '#FFFFFF',
           padding: 'clamp(28px, 4vw, 44px) 20px clamp(44px, 6vw, 64px)',
         }}>
-          <div style={{ maxWidth: 720, margin: '0 auto' }}>
+          <div style={{ maxWidth: 960, margin: '0 auto' }}>
             <div style={{
               display: 'flex',
               alignItems: 'center',
@@ -1219,11 +1201,7 @@ export default function PartnerPage() {
               </div>
             </div>
 
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))',
-              gap: 12,
-            }}>
+            <div className="pb-trust-stats-grid">
               {trustItems.map((st, idx) => (
                 <div
                   key={idx}
@@ -1261,7 +1239,7 @@ export default function PartnerPage() {
         padding: 'clamp(36px, 4vw, 56px) 20px 36px',
         borderTop: '1px solid #E5E7EB',
       }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+        <div style={{ maxWidth: 960, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
           <Link to="/" aria-label="Visvasahome" style={{ display: 'inline-block', marginBottom: 16 }}>
             <img src={logoUrl} alt="VisvasaHome" style={{ height: 32, width: 'auto', display: 'block' }} />
           </Link>

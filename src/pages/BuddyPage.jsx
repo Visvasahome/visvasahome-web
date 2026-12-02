@@ -106,18 +106,17 @@ export default function BuddyPage() {
         {/* ── 3. Split Hero Section (Exact Screenshot Layout) ────────────── */}
         <section style={{
           background: '#F7F8FA',
-          padding: 'clamp(44px, 6vw, 72px) 24px',
+          padding: 'clamp(40px, 6vw, 68px) 20px',
         }}>
-          <div style={{
-            maxWidth: 920,
-            margin: '0 auto',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-            gap: 'clamp(32px, 5vw, 56px)',
-            alignItems: 'center',
-          }}>
+          <div
+            className="pb-split-hero-buddy"
+            style={{
+              maxWidth: 960,
+              margin: '0 auto',
+            }}
+          >
             {/* Left Copy + Black Pill CTA */}
-            <div style={{ textAlign: 'left' }}>
+            <div className="pb-hero-copy-mobile-center" style={{ textAlign: 'left' }}>
               <h1 style={{
                 fontSize: 'clamp(1.9rem, 3.8vw, 2.75rem)',
                 fontWeight: 900,
@@ -205,9 +204,9 @@ export default function BuddyPage() {
         {/* ── 4. How to become a Buddy (Pure White Section) ──────────────── */}
         <section style={{
           background: '#FFFFFF',
-          padding: 'clamp(56px, 7vw, 84px) 24px',
+          padding: 'clamp(52px, 7vw, 80px) 20px',
         }}>
-          <div style={{ maxWidth: 880, margin: '0 auto' }}>
+          <div style={{ maxWidth: 960, margin: '0 auto' }}>
             {/* Centered Header */}
             <div style={{ textAlign: 'center', maxWidth: 480, margin: '0 auto 36px' }}>
               <h2 style={{
@@ -279,23 +278,19 @@ export default function BuddyPage() {
               </button>
             </div>
 
-            {/* 3 Clean Smartphone Mockups + Left-Aligned Numbered Descriptions */}
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
-              gap: 'clamp(24px, 3vw, 32px)',
-            }}>
+            {/* 3 Clean Smartphone Mockups + Flush Left-Aligned Numbered Descriptions */}
+            <div className="pb-steps-grid">
               {steps.map((st) => (
                 <div key={st.num} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                   <div style={{
                     width: '100%',
-                    maxWidth: 215,
+                    maxWidth: 224,
                     aspectRatio: '820 / 1680',
-                    borderRadius: 28,
+                    borderRadius: 34,
                     overflow: 'hidden',
                     marginBottom: 18,
                     boxShadow: '0 12px 28px rgba(15, 23, 42, 0.1)',
-                    background: '#FFFFFF',
+                    background: '#111827',
                   }}>
                     <img
                       src={st.img}
@@ -306,7 +301,7 @@ export default function BuddyPage() {
 
                   <div style={{
                     width: '100%',
-                    maxWidth: 245,
+                    maxWidth: 224,
                     display: 'flex',
                     alignItems: 'flex-start',
                     gap: 10,
@@ -330,7 +325,7 @@ export default function BuddyPage() {
                     </span>
                     <div>
                       <h3 style={{
-                        fontSize: '0.94rem',
+                        fontSize: '0.92rem',
                         fontWeight: 800,
                         color: '#111827',
                         lineHeight: 1.3,
