@@ -4,40 +4,41 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   Heart, GraduationCap, BookOpen, Sun, Landmark,
   Droplets, ShieldCheck, TrendingUp, Play, CheckCircle2,
-  ArrowRight, Star
+  ChevronDown, X, ArrowRight
 } from 'lucide-react';
 import Api from '../api/apiClient.js';
 import logoUrl from '../assets/logo.svg';
+import founderKunalImg from '../assets/founder_kunal.jpg';
 import { PartnerHeaderBar } from '../components/PartnerNavFooter.jsx';
-
+import { POLICY_SUPPORTED_LANGS, VALID_PB_LANGS } from '../data/partnerLanguages.js';
 import { partnerContentByLang } from '../data/partnerTranslations.js';
 
-/* ─── Data ──────────────────────────────────────────────────────────────── */
+/* ─── Icons & Constants ─────────────────────────────────────────────────── */
 
 const benefitIcons = [
   Heart, GraduationCap, BookOpen, Sun, Landmark,
-  Droplets, ShieldCheck, TrendingUp
+  Droplets, ShieldCheck, TrendingUp,
 ];
 
 const defaultBenefits = [
-  { title: 'Health Insurance', desc: 'Up to ₹2 lakh in health coverage for you and your family.' },
-  { title: 'Partner Scholarship', desc: 'Support to advance your career and learn new skills.' },
-  { title: 'Kids Scholarship', desc: 'Educational support for your children so they never fall behind.' },
-  { title: 'Wellness Workshops', desc: 'Monthly sessions on health, finances, and life skills at your hub.' },
-  { title: 'Government Benefits', desc: 'We help you enroll in government schemes you are entitled to.' },
-  { title: 'Intimate Hygiene', desc: 'Feminine hygiene products available at every hub, no questions asked.' },
-  { title: '24/7 Safety', desc: 'SOS button in the app and an emergency response team always on standby.' },
-  { title: 'Financial Assistance', desc: 'Access to micro-loans and advances during emergencies.' },
+  { title: 'Health Insurance', body: 'Health coverage up to ₹2 lakh.' },
+  { title: 'Partner Scholarships', body: 'Structured support to upskill and grow in your career.' },
+  { title: "Children's Scholarships", body: 'Education support for your kids, so school never takes a back seat.' },
+  { title: 'Wellness & Life Skills Workshops', body: 'Monthly sessions at your hub on health, money, and everyday life.' },
+  { title: 'Government Benefits', body: "We help you enroll in the government schemes you're already entitled to." },
+  { title: 'Intimate Hygiene', body: 'Feminine hygiene products stocked at every hub, no questions asked.' },
+  { title: 'Safety Support', body: 'SOS button in the app. Your hub manager responds in under 5 minutes.' },
+  { title: 'Dedicated Hub Facilities', body: 'Charging spots, clean washrooms, coolers in summer, and an EV to travel to customers.' },
 ];
 
 const defaultSteps = [
   {
-    title: 'Fill the form — or download the Pro app',
-    body: 'Submit your name, number, and city — we will call you within 24 hours. Or download the Visvasa Partner app to start straight away.',
+    title: 'Fill the form above — or download the Pro app',
+    body: 'Submit your name, number, and city — we call within 24 hours. Or download the Visvasa Partner app to start straight away.',
   },
   {
     title: 'Take the free 3-day training',
-    body: 'A short, practical training at your nearest centre. Free of cost. Take home a Visvasa uniform when you finish.',
+    body: 'A short, practical training at your nearest centre. Free of cost. Take home a VisvasaHome uniform when you finish.',
   },
   {
     title: 'Start earning — up to ₹55,000 a month',
@@ -45,125 +46,99 @@ const defaultSteps = [
   },
 ];
 
-/* ─── Inline style helpers ───────────────────────────────────────────────── */
+const HERO_PHOTOS = [
+  { src: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1400&q=90', alt: 'Home cleaning professional at work' },
+  { src: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1400&q=90', alt: 'Home cooking professional in kitchen' },
+  { src: 'https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=1400&q=90', alt: 'Wardrobe and home organising professional' },
+];
 
-const S = {
-  page: {
-    backgroundColor: 'var(--bg-page)',
-    minHeight: '100vh',
-    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
-    color: 'var(--ink-0)',
-  },
+const PRO_STORY_MEDIA = 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1400&q=90';
 
-  /* Stat pill */
-  statPill: {
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    borderRadius: 20, padding: '6px 14px',
-    display: 'flex', alignItems: 'center', gap: 6,
-    boxShadow: 'var(--shadow-sm)',
+const WORKSHOP_MEDIA = [
+  {
+    src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=90',
+    alt: 'Health and wellness hub workshop',
   },
+  {
+    src: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=90',
+    alt: 'Skill and financial literacy session at hub',
+  },
+];
 
-  /* Form card */
-  formCard: {
-    background: 'var(--surface)', borderRadius: 16,
-    padding: 'clamp(18px,3vw,28px)',
-    border: '1px solid var(--border)',
-    boxShadow: '0 8px 24px -4px rgba(27,33,44,.08), 0 4px 8px -2px rgba(14, 29, 199,.05)',
+const workshopCopyByLang = {
+  en: {
+    h2: 'Workshops every month, from our hubs',
+    captions: ['Health & wellness hub workshop', 'Skill & financial literacy training session'],
   },
-
-  /* Input */
-  input: {
-    width: '100%', padding: '10px 14px',
-    borderRadius: 8, border: '1.5px solid var(--border)',
-    background: 'var(--bg-page)', color: 'var(--ink-0)',
-    fontSize: '0.9rem', fontFamily: 'inherit', outline: 'none',
-    transition: 'border-color .2s, box-shadow .2s',
+  hi: {
+    h2: 'हमारे हब से हर महीने वर्कशॉप',
+    captions: ['स्वास्थ्य एवं वेलनेस हब वर्कशॉप', 'कौशल एवं वित्तीय साक्षरता प्रशिक्षण सत्र'],
   },
-  label: {
-    display: 'block', fontSize: '0.8rem', fontWeight: 700,
-    marginBottom: 6, color: 'var(--ink-2)', letterSpacing: '0.01em',
+  kn: {
+    h2: 'ನಮ್ಮ ಹಬ್‌ಗಳಿಂದ ಪ್ರತಿ ತಿಂಗಳು ವರ್ಕ್‌ಶಾಪ್‌ಗಳು',
+    captions: ['ಆರೋಗ್ಯ ಮತ್ತು ಕ್ಷೇಮ ಹಬ್ ಕಾರ್ಯಾಗಾರ', 'ಕೌಶಲ್ಯ ಮತ್ತು ಹಣಕಾಸು ತರಬೇತಿ ಅವಧಿ'],
   },
-
-  /* Buttons */
-  btnPrimary: (disabled) => ({
-    width: '100%', padding: '12px',
-    background: disabled ? 'var(--ink-4)' : 'var(--primary)',
-    color: '#fff', border: 'none', borderRadius: 8,
-    fontSize: '0.92rem', fontWeight: 700, cursor: disabled ? 'not-allowed' : 'pointer',
-    fontFamily: 'inherit', letterSpacing: '0.01em',
-    transition: 'background .2s, transform .1s, box-shadow .2s',
-    boxShadow: disabled ? 'none' : '0 4px 12px rgba(14, 29, 199,.3)',
-  }),
-  btnDark: {
-    width: '100%', padding: '11px',
-    background: 'var(--ink-0)', color: '#fff',
-    border: 'none', borderRadius: 8,
-    fontSize: '0.88rem', fontWeight: 700, cursor: 'pointer',
-    fontFamily: 'inherit', display: 'flex', alignItems: 'center',
-    justifyContent: 'center', gap: 8, transition: 'background .2s',
+  mr: {
+    h2: 'आमच्या हबमधून दरमहा कार्यशाळा',
+    captions: ['आरोग्य आणि वेलनेस हब कार्यशाळा', 'कौशल्य आणि आर्थिक साक्षरता सत्र'],
   },
-
-  /* Section */
-  section: (bg) => ({
-    padding: 'clamp(32px,4vw,56px) 20px',
-    background: bg || 'var(--bg-page)',
-  }),
-  sectionInner: { maxWidth: 1200, margin: '0 auto' },
-  sectionTitle: {
-    fontSize: 'clamp(1.25rem,2.5vw,1.75rem)', fontWeight: 800,
-    textAlign: 'center', marginBottom: 'clamp(20px,3vw,36px)',
-    color: 'var(--ink-0)', letterSpacing: '-0.02em', lineHeight: 1.2,
+  bn: {
+    h2: 'আমাদের হাব থেকে প্রতি মাসে ওয়ার্কশপ',
+    captions: ['স্বাস্থ্য ও ওয়েলনেস হাব ওয়ার্কশপ', 'দক্ষতা ও আর্থিক সাক্ষরতা প্রশিক্ষণ সেশন'],
   },
-
-  /* Cards */
-  card: {
-    background: 'var(--surface)', border: '1px solid var(--border)',
-    padding: 'clamp(16px,2vw,22px)', borderRadius: 14,
-    boxShadow: 'var(--shadow-sm)', transition: 'box-shadow .25s, transform .25s',
+  te: {
+    h2: 'మా హబ్‌ల నుండి ప్రతి నెలా వర్క్‌షాప్‌లు',
+    captions: ['ఆరోగ్యం మరియు సంక్షేమ హబ్ వర్క్‌షాప్', 'నైపుణ్య మరియు ఆర్థిక అక్షరాస్యత సెషన్'],
   },
-  stepNum: {
-    width: 36, height: 36, borderRadius: '50%',
-    background: 'var(--primary)', color: '#fff',
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    fontSize: '0.95rem', fontWeight: 800, marginBottom: 14, flexShrink: 0,
-    boxShadow: '0 2px 8px rgba(14, 29, 199,.25)',
+  ta: {
+    h2: 'எங்கள் ஹப்களிலிருந்து மாதந்தோறும் பயிலரங்குகள்',
+    captions: ['சுகாதாரம் மற்றும் நல்வாழ்வு பயிலரங்கு', 'திறன் மற்றும் நிதி மேலாண்மை பயிற்சி'],
   },
-  benefitIcon: {
-    width: 44, height: 44, borderRadius: '50%',
-    background: 'var(--primary-light)', color: 'var(--primary)',
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    marginBottom: 14,
-  },
-
-  /* Footer */
-  footer: {
-    background: '#F5F5F5', color: '#262626',
-    padding: 'clamp(36px,4vw,56px) 20px 36px',
-    borderTop: '1px solid #E5E7EB',
+  gu: {
+    h2: 'અમારા હબમાંથી દર મહિને વર્કશોપ',
+    captions: ['આરોગ્ય અને વેલનેસ હબ વર્કશોપ', 'કૌશલ્ય અને નાણાકીય સાક્ષરતા સત્ર'],
   },
 };
 
 const partnerFooterLabels = {
-  en: { help: 'Have questions? Reach out to our partner support team.', terms: 'Partner Terms', privacy: 'Privacy Policy', badge: "Jaipur's Most Trusted Service Network", freeTag: 'Free • No experience needed', applyHeading: 'Apply in 2 minutes', benefitsTag: 'Partner Benefits', anotherBtn: 'Submit Another Application', selectLocality: 'Select your Jaipur locality', localityLabel: 'Your Jaipur Locality', orText: 'or' },
-  hi: { help: 'कोई सवाल है? हमारी पार्टनर सपोर्ट टीम से संपर्क करें।', terms: 'पार्टनर शर्तें', privacy: 'गोपनीयता नीति', badge: 'जयपुर का सबसे भरोसेमंद सर्विस नेटवर्क', freeTag: 'निःशुल्क • अनुभव आवश्यक नहीं', applyHeading: '2 मिनट में आवेदन करें', benefitsTag: 'पार्टनर लाभ', anotherBtn: 'एक और आवेदन भेजें', selectLocality: 'अपना जयपुर क्षेत्र चुनें', localityLabel: 'आपका जयपुर क्षेत्र', orText: 'या' },
-  kn: { help: 'ಪ್ರಶ್ನೆಗಳಿವೆಯೇ? ನಮ್ಮ ಪಾಲುದಾರ ಬೆಂಬಲ ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ.', terms: 'ಪಾಲುದಾರ ನಿಯಮಗಳು', privacy: 'ಗೌಪ್ಯತಾ ನೀತಿ', badge: 'ಜೈಪುರದ ಅತ್ಯಂತ ವಿಶ್ವಾಸಾರ್ಹ ಸೇವಾ ಜಾಲ', freeTag: 'ಉಚಿತ • ಅನುಭವ ಬೇಕಿಲ್ಲ', applyHeading: '2 ನಿಮಿಷಗಳಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ', benefitsTag: 'ಪಾಲುದಾರ ಪ್ರಯೋಜನಗಳು', anotherBtn: 'ಮತ್ತೊಂದು ಅರ್ಜಿ ಸಲ್ಲಿಸಿ', selectLocality: 'ನಿಮ್ಮ ಜೈಪುರ ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ', localityLabel: 'ನಿಮ್ಮ ಜೈಪುರ ಪ್ರದೇಶ', orText: 'ಅಥವಾ' },
-  mr: { help: 'काही प्रश्न आहेत? आमच्या पार्टनर सपोर्ट टीमशी संपर्क साधा.', terms: 'पार्टनर अटी', privacy: 'गोपनीयता धोरण', badge: 'जयपूरचे सर्वात विश्वासार्ह सर्व्हिस नेटवर्क', freeTag: 'मोफत • अनुभवाची गरज नाही', applyHeading: '2 मिनिटांत अर्ज करा', benefitsTag: 'पार्टनर फायदे', anotherBtn: 'दुसरा अर्ज सबमिट करा', selectLocality: 'तुमचा जयपूर परिसर निवडा', localityLabel: 'तुमचा जयपूर परिसर', orText: 'किंवा' },
-  bn: { help: 'কোনো প্রশ্ন আছে? আমাদের পার্টনার সাপোর্ট টিমের সাথে যোগাযোগ করুন।', terms: 'পার্টনার শর্তাবলী', privacy: 'গোপনীয়তা নীতি', badge: 'জয়পুরের সবচেয়ে বিশ্বস্ত সার্ভিস নেটওয়ার্ক', freeTag: 'ফ্রি • অভিজ্ঞতার প্রয়োজন নেই', applyHeading: '২ মিনিটে আবেদন করুন', benefitsTag: 'পার্টনার সুবিধা', anotherBtn: 'আরেকটি আবেদন জমা দিন', selectLocality: 'আপনার জয়পুর এলাকা বেছে নিন', localityLabel: 'আপনার জয়পুর এলাকা', orText: 'অথবা' },
-  te: { help: 'సందేహాలు ఉన్నాయా? మా పార్టనర్ సపోర్ట్ టీమ్‌ను సంప్రదించండి.', terms: 'భాగస్వామి నిబంధనలు', privacy: 'గోప్యతా విధానం', badge: 'జైపూర్‌లో అత్యంత నమ్మకమైన సేవా నెట్‌వర్క్', freeTag: 'ఉచితం • అనుభవం అవసరం లేదు', applyHeading: '2 నిమిಷాల్లో దరఖాస్తు చేయండి', benefitsTag: 'పార్టనర్ ప్రయోజనాలు', anotherBtn: 'మరో దరఖాస్తు పంపండి', selectLocality: 'మీ జైపూర్ ప్రాంతాన్ని ఎంచుకోండి', localityLabel: 'మీ జೈపూర్ ప్రాంతం', orText: 'లేదా' },
-  ta: { help: 'கேள்விகள் உள்ளனவா? எங்கள் பார்ட்னர் ஆதரவு குழுவைத் தொடர்பு கொள்ளவும்.', terms: 'பார்ட்னர் விதிமுறைகள்', privacy: 'தனியுரிமைக் கொள்கை', badge: 'ஜெய்ப்பூரின் நம்பகமான சேவை நெட்வொர்க்', freeTag: 'இலவசம் • அனுபவம் தேவையில்லை', applyHeading: '2 நிமிடங்களில் விண்ணப்பிக்கவும்', benefitsTag: 'பார்ட்னர் நன்மைகள்', anotherBtn: 'மற்றொரு விண்ணப்பம் அனுப்புக', selectLocality: 'உங்கள் ஜெய்ப்பூர் பகுதியைத் தேர்ந்தெடுக்கவும்', localityLabel: 'உங்கள் ஜெய்ப்பூர் பகுதி', orText: 'அல்லது' },
-  gu: { help: 'કોઈ પ્રશ્ન છે? અમારી પાર્ટનર સપોર્ટ ટીમનો સંપર્ક કરો.', terms: 'પાર્ટનર શરતો', privacy: 'ગોપનીયતા નીતિ', badge: 'જયપુરનું સૌથી વિશ્વસનીય સર્વિસ નેટવર્ક', freeTag: 'મફત • અનુભવની જરૂર નથી', applyHeading: '2 મિનિટમાં અરજી કરો', benefitsTag: 'પાર્ટનર લાભો', anotherBtn: 'બીજી અરજી સબમિટ કરો', selectLocality: 'તમારો જયપુર વિસ્તાર પસંદ કરો', localityLabel: 'તમારો જયપુર વિસ્તાર', orText: 'અથવા' },
+  en: { help: 'Have questions? Reach out to our partner support team.', terms: 'Partner Terms', privacy: 'Privacy Policy', anotherBtn: 'Submit Another Application', selectLocality: 'Select your Jaipur locality', localityLabel: 'Your city', orText: 'or' },
+  hi: { help: 'कोई सवाल है? हमारी पार्टनर सपोर्ट टीम से संपर्क करें।', terms: 'पार्टनर शर्तें', privacy: 'गोपनीयता नीति', anotherBtn: 'एक और आवेदन भेजें', selectLocality: 'अपना जयपुर क्षेत्र चुनें', localityLabel: 'आपका शहर', orText: 'या' },
+  kn: { help: 'ಪ್ರಶ್ನೆಗಳಿವೆಯೇ? ನಮ್ಮ ಪಾಲುದಾರ ಬೆಂಬಲ ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ.', terms: 'ಪಾಲುದಾರ ನಿಯಮಗಳು', privacy: 'ಗೌಪ್ಯತಾ ನೀತಿ', anotherBtn: 'ಮತ್ತೊಂದು ಅರ್ಜಿ ಸಲ್ಲಿಸಿ', selectLocality: 'ನಿಮ್ಮ ಜೈಪುರ ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ', localityLabel: 'ನಿಮ್ಮ ನಗರ', orText: 'ಅಥವಾ' },
+  mr: { help: 'काही प्रश्न आहेत? आमच्या पार्टनर सपोर्ट टीमशी संपर्क साधा.', terms: 'पार्टनर अटी', privacy: 'गोपनीयता धोरण', anotherBtn: 'दुसरा अर्ज सबमिट करा', selectLocality: 'तुमचा जयपूर परिसर निवडा', localityLabel: 'तुमचे शहर', orText: 'किंवा' },
+  bn: { help: 'কোনো প্রশ্ন আছে? আমাদের পার্টনার সাপোর্ট টিমের সাথে যোগাযোগ করুন।', terms: 'পার্টনার শর্তাবলী', privacy: 'গোপনীয়তা নীতি', anotherBtn: 'আরেকটি আবেদন জমা দিন', selectLocality: 'আপনার জয়পুর এলাকা বেছে নিন', localityLabel: 'আপনার শহর', orText: 'অথবা' },
+  te: { help: 'సందేహాలు ఉన్నాయా? మా పార్టనర్ సపోర్ట్ టీమ్‌ను సంప్రదించండి.', terms: 'భాగస్వామి నిబంధనలు', privacy: 'గోప్యతా విధానం', anotherBtn: 'మరో దరఖాస్తు పంపండి', selectLocality: 'మీ జైಪూర్ ప్రాంతాన్ని ఎంచుకోండి', localityLabel: 'మీ నగరం', orText: 'లేదా' },
+  ta: { help: 'கேள்விகள் உள்ளனவா? எங்கள் பார்ட்னர் ஆதரவு குழுவைத் தொடர்பு கொள்ளவும்.', terms: 'பார்ட்னர் விதிமுறைகள்', privacy: 'தனியுரிமைக் கொள்கை', anotherBtn: 'மற்றொரு விண்ணப்பம் அனுப்புக', selectLocality: 'உங்கள் ஜெய்ப்பூர் பகுதியைத் தேர்ந்தெடுக்கவும்', localityLabel: 'உங்கள் நகரம்', orText: 'அல்லது' },
+  gu: { help: 'કોઈ પ્રશ્ન છે? અમારી પાર્ટનર સપોર્ટ ટીમનો સંપર્ક કરો.', terms: 'પાર્ટનર શરતો', privacy: 'ગોપનીયતા નીતિ', anotherBtn: 'બીજી અરજી સબમિટ કરો', selectLocality: 'તમારો જયપુર વિસ્તાર પસંદ કરો', localityLabel: 'તમારું શહેર', orText: 'અથವಾ' },
 };
 
-/* ─── Component ──────────────────────────────────────────────────────────── */
+function PlayStoreTriangle() {
+  return (
+    <svg width="15" height="17" viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path d="M37.8 6.6C25.9 13.3 18.5 26.6 18.5 41.3V470.7c0 14.7 7.4 28 19.3 34.7L290 256 37.8 6.6z" fill="#2196F3" />
+      <path d="M379.1 166.4 290 256l89.1 89.6 109.3-60.8c17.7-9.8 17.7-35.1 0-45L379.1 166.4z" fill="#0E1DC7" />
+      <path d="M379.1 166.4 290 256 37.8 6.6c3.6-2.1 7.7-3.3 12-3.5 7.7-0.4 15.6 1.7 22.3 5.7l307.0 157.6z" fill="#E53935" />
+      <path d="M290 256 37.8 505.4c3.6 2.1 7.7 3.3 12 3.5 7.7 0.4 15.6-1.7 22.3-5.7l307.0-157.6L290 256z" fill="#FFC107" />
+    </svg>
+  );
+}
 
 export default function PartnerPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [activeLang, setActiveLang] = useState(() => {
-    const paramLang = searchParams.get('language');
-    const saved = typeof window !== 'undefined' ? window.localStorage.getItem('visvasa_lang') : null;
-    const candidate = paramLang || saved || 'en';
-    return partnerContentByLang[candidate] ? candidate : 'en';
+  const [storedLang, setStoredLang] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem('visvasa_lang');
+      if (saved && VALID_PB_LANGS.includes(saved) && partnerContentByLang[saved]) return saved;
+    } catch {
+      // Ignore storage access failures
+    }
+    return 'en';
   });
+
+  const paramLang = searchParams.get('language');
+  const activeLang = (paramLang && VALID_PB_LANGS.includes(paramLang) && partnerContentByLang[paramLang])
+    ? paramLang
+    : storedLang;
+
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [gender, setGender] = useState('Female');
@@ -172,20 +147,33 @@ export default function PartnerPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState('');
   const [focusedField, setFocusedField] = useState(null);
+  const [openFaqKey, setOpenFaqKey] = useState(null);
+  const [mediaModal, setMediaModal] = useState(null); // { title, body, items } | null
 
   const pData = partnerContentByLang[activeLang] || partnerContentByLang.en;
   const formText = pData.hero?.form || partnerContentByLang.en.hero.form;
   const uiText = partnerFooterLabels[activeLang] || partnerFooterLabels.en;
-  const policyLang = ['en', 'hi', 'kn', 'ta', 'te', 'bn'].includes(activeLang) ? activeLang : 'en';
+  const workshopUi = workshopCopyByLang[activeLang] || workshopCopyByLang.en;
+  const stories = pData.partner_stories?.items || partnerContentByLang.en.partner_stories.items;
+  const faqGroups = pData.faq?.groups || partnerContentByLang.en.faq.groups;
+  const founderBlock = pData.anjali || partnerContentByLang.en.anjali;
+  const trustItems = pData.trust_stats?.items || partnerContentByLang.en.trust_stats.items;
+  const footerCta = pData.footer_cta || partnerContentByLang.en.footer_cta;
+  const policyLang = POLICY_SUPPORTED_LANGS.includes(activeLang) ? activeLang : 'en';
 
   useEffect(() => {
     document.documentElement.lang = activeLang;
+    return () => {
+      document.documentElement.lang = 'en';
+    };
   }, [activeLang]);
 
   const handleLanguageChange = (langId) => {
-    setActiveLang(langId);
-    if (typeof window !== 'undefined') {
+    setStoredLang(langId);
+    try {
       window.localStorage.setItem('visvasa_lang', langId);
+    } catch {
+      // Ignore storage access failures
     }
     const next = new URLSearchParams(searchParams);
     next.set('language', langId);
@@ -194,7 +182,7 @@ export default function PartnerPage() {
 
   const focusStyle = (field) =>
     focusedField === field
-      ? { borderColor: 'var(--primary)', boxShadow: '0 0 0 3px rgba(14, 29, 199,.15)' }
+      ? { borderColor: '#0E1DC7', boxShadow: '0 0 0 3px rgba(14, 29, 199, 0.14)', background: '#FFFFFF' }
       : {};
 
   const handleSubmit = async (e) => {
@@ -228,16 +216,42 @@ export default function PartnerPage() {
     }
   };
 
+  const inputStyle = {
+    width: '100%',
+    padding: '9px 12px',
+    borderRadius: 8,
+    border: '1px solid #E2E8F0',
+    background: '#FFFFFF',
+    color: '#111827',
+    fontSize: '0.84rem',
+    fontFamily: 'inherit',
+    outline: 'none',
+    transition: 'border-color .18s, box-shadow .18s',
+  };
+
+  const labelStyle = {
+    display: 'block',
+    fontSize: '0.72rem',
+    fontWeight: 700,
+    marginBottom: 5,
+    color: '#374151',
+  };
+
   return (
-    <div style={S.page}>
+    <div style={{
+      backgroundColor: '#FFFFFF',
+      minHeight: '100vh',
+      fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
+      color: '#111827',
+    }}>
       <SEO
-        title="Join as Service Partner | Visvasa Home"
-        description="Earn up to ₹45,000/month as a verified Visvasa Home partner in Jaipur. Weekly payouts, flexible hours, accident cover, and guaranteed bookings."
+        title="Join as Service Partner | VisvasaHome"
+        description="Earn up to ₹55,000/month as a verified VisvasaHome partner in Jaipur. Timely payouts, free 3-day training, health insurance, and flexible shifts."
         canonical="/partner"
         keywords="visvasa partner, home service jobs Jaipur, maid jobs Jaipur, electrician jobs Jaipur, AC technician Jaipur"
       />
 
-      {/* ── 1 & 2. Shared Sticky Header + Language Nav ────────────────── */}
+      {/* ── 1 & 2. Shared Sticky Header + 8-Language Selector ──────────── */}
       <PartnerHeaderBar
         activeRole="pro"
         activeLang={activeLang}
@@ -246,305 +260,1007 @@ export default function PartnerPage() {
         buddyLabel={pData.nav_pill_buddy || 'Buddy'}
       />
 
-      {/* ── 3. Hero Images ────────────────────────────────────────────── */}
-      <div style={{ maxWidth: 1200, margin: '20px auto 0', padding: '0 20px' }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-          gap: 6, borderRadius: 14, overflow: 'hidden',
+      <main>
+        {/* ── 3. Top Photo Strip + Split Hero + Compact Form Card ───────── */}
+        <section style={{
+          background: 'linear-gradient(180deg, #FFFFFF 0%, #F7F9FC 65%, #F4F6FB 100%)',
+          padding: '20px 20px clamp(44px, 6vw, 68px)',
         }}>
-          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1920&q=90" alt="Professional cleaner at work" style={{ width: '100%', height: 200, objectFit: 'cover' }} />
-          <img className="partner-hero-img-tablet" src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1920&q=90" alt="Home cooking professional" style={{ width: '100%', height: 200, objectFit: 'cover' }} />
-          <img className="partner-hero-img-desktop" src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=1920&q=90" alt="Organising professional" style={{ width: '100%', height: 200, objectFit: 'cover' }} />
-        </div>
-      </div>
+          {/* Top 3-Photo Banner */}
+          <div style={{ maxWidth: 820, margin: '0 auto 32px' }}>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
+              gap: 0,
+              borderRadius: 12,
+              overflow: 'hidden',
+              boxShadow: '0 8px 24px rgba(15, 23, 42, 0.08)',
+            }}>
+              <img src={HERO_PHOTOS[0].src} alt={HERO_PHOTOS[0].alt} style={{ width: '100%', height: 185, objectFit: 'cover', display: 'block' }} />
+              <img className="partner-hero-img-tablet" src={HERO_PHOTOS[1].src} alt={HERO_PHOTOS[1].alt} style={{ width: '100%', height: 185, objectFit: 'cover', display: 'block' }} />
+              <img className="partner-hero-img-desktop" src={HERO_PHOTOS[2].src} alt={HERO_PHOTOS[2].alt} style={{ width: '100%', height: 185, objectFit: 'cover', display: 'block' }} />
+            </div>
+          </div>
 
-      {/* ── 4. Main Hero + Form ───────────────────────────────────────── */}
-      <section style={S.section()}>
-        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(32px,5vw,56px)', alignItems: 'flex-start' }}>
-
-            {/* Left — copy */}
-            <div style={{ flex: '1 1 min(100%, 480px)' }}>
-              {/* Trust tag */}
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: 'var(--primary-light)', color: 'var(--primary)', borderRadius: 9999, padding: '4px 12px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em', marginBottom: 14, textTransform: 'uppercase' }}>
-                <Star size={11} fill="currentColor" /> {uiText.badge}
-              </div>
-
-              <h1 style={{ fontSize: 'clamp(1.5rem, 3.5vw, 2.25rem)', fontWeight: 900, lineHeight: 1.15, marginBottom: 14, letterSpacing: '-0.025em', color: 'var(--ink-0)' }}>
+          {/* 2-Column Split Hero */}
+          <div style={{
+            maxWidth: 820,
+            margin: '0 auto',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
+            gap: 'clamp(28px, 4vw, 48px)',
+            alignItems: 'start',
+          }}>
+            {/* Left Copy + Trust Markers */}
+            <div style={{ paddingTop: 6 }}>
+              <h1 style={{
+                fontSize: 'clamp(1.95rem, 3.8vw, 2.7rem)',
+                fontWeight: 900,
+                lineHeight: 1.08,
+                letterSpacing: '-0.028em',
+                color: '#111827',
+                marginBottom: 14,
+              }}>
                 {pData.hero?.h1 || 'Join VisvasaHome. Earn up to ₹55,000 a month.'}
               </h1>
 
-              <p style={{ fontSize: 'clamp(0.88rem,1.5vw,1rem)', color: 'var(--ink-4)', marginBottom: 22, lineHeight: 1.6, maxWidth: 460 }}>
-                {pData.hero?.subhead || 'Professional training. Timely payouts. Insurance coverage. Join 10,000+ VisvasaHome Pros across India.'}
+              <p style={{
+                fontSize: '0.9rem',
+                color: '#4B5563',
+                lineHeight: 1.58,
+                marginBottom: 22,
+                maxWidth: 400,
+              }}>
+                {pData.hero?.subhead}
               </p>
 
-              {/* Stats */}
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {/* Lightweight Horizontal Trust Stat Pills */}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
                 {(pData.hero?.trust_markers?.items || [
                   { value: '10,000+', label: 'Partners across India' },
                   { value: '15', label: 'Cities live today' },
                   { value: '4.9 ★', label: 'Play Store rating' },
-                ]).map(stat => (
-                  <div key={stat.label} style={S.statPill}>
-                    <span style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--ink-0)' }}>{stat.value}</span>
-                    <span style={{ fontSize: '0.72rem', color: 'var(--ink-4)', fontWeight: 500 }}>{stat.label}</span>
+                ]).map((stat) => (
+                  <div
+                    key={stat.label}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      background: '#FFFFFF',
+                      border: '1px solid #E5E7EB',
+                      borderRadius: 10,
+                      padding: '6px 10px',
+                    }}
+                  >
+                    <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#0E1DC7' }}>{stat.value}</span>
+                    <span style={{ fontSize: '0.72rem', color: '#4B5563', fontWeight: 500 }}>{stat.label}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Right — form */}
-            <div style={{ flex: '1 1 min(100%, 380px)' }}>
-              <div style={S.formCard}>
-
-                {isSubmitted ? (
-                  <div style={{ textAlign: 'center', padding: '20px 0' }}>
-                    <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#C7CDFC', color: '#0E1DC7', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
-                      <CheckCircle2 size={32} />
-                    </div>
-                    <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--ink-0)', marginBottom: 8, letterSpacing: '-0.02em' }}>
-                      {(formText.success_title || 'Got it, {name}.').replace('{name}', name)}
-                    </h3>
-                    <p style={{ color: 'var(--ink-4)', fontSize: '0.88rem', lineHeight: 1.55, marginBottom: 20 }}>
-                      {(formText.success_body || 'A VisvasaHome representative from {city} will call you at +91 {phone} within 24 hours.')
-                        .replace('{city}', `${locality}, Jaipur`)
-                        .replace('{phone}', phone)}
-                    </p>
-                    <button
-                      onClick={() => { setIsSubmitted(false); setName(''); setPhone(''); setLocality(''); }}
-                      style={{ ...S.btnPrimary(false), width: 'auto', padding: '10px 24px' }}
-                    >
-                      {uiText.anotherBtn}
-                    </button>
+            {/* Right — Clean Compact Application Form Card */}
+            <div
+              id="partner-form"
+              style={{
+                background: '#FFFFFF',
+                borderRadius: 14,
+                padding: '20px 22px',
+                border: '1px solid #EAECEF',
+                boxShadow: '0 10px 28px -8px rgba(15, 23, 42, 0.08)',
+              }}
+            >
+              {isSubmitted ? (
+                <div style={{ textAlign: 'center', padding: '12px 0' }}>
+                  <div style={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: '50%',
+                    background: '#EEF0FF',
+                    color: '#0E1DC7',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    margin: '0 auto 12px',
+                  }}>
+                    <CheckCircle2 size={26} />
                   </div>
-                ) : (
-                  <>
-                    <div style={{ marginBottom: 16 }}>
-                      <p style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--primary)', marginBottom: 3 }}>
-                        {uiText.freeTag}
-                      </p>
-                      <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--ink-0)', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
-                        {formText.submit || uiText.applyHeading}
-                      </h2>
+                  <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#111827', marginBottom: 6 }}>
+                    {(formText.success_title || 'Got it, {name}.').replace('{name}', name)}
+                  </h3>
+                  <p style={{ color: '#4B5563', fontSize: '0.84rem', lineHeight: 1.5, marginBottom: 14 }}>
+                    {(formText.success_body || 'A VisvasaHome representative from {city} will call you within 24 hours.')
+                      .replace('{city}', `${locality}, Jaipur`)
+                      .replace('{phone}', phone)}
+                  </p>
+
+                  {Array.isArray(formText.success_timeline) && formText.success_timeline.length > 0 && (
+                    <div style={{ textAlign: 'left', background: '#F8FAFC', borderRadius: 10, padding: 12, marginBottom: 14 }}>
+                      <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#0E1DC7', textTransform: 'uppercase', marginBottom: 8 }}>
+                        {formText.success_timeline_heading || 'What happens next'}
+                      </div>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                        {formText.success_timeline.map((t, i) => (
+                          <div key={i} style={{ fontSize: '0.78rem', color: '#374151', display: 'flex', alignItems: 'center', gap: 8 }}>
+                            <span style={{ fontWeight: 800, color: '#0E1DC7' }}>{i + 1}.</span>
+                            <span>{t}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
+                  )}
 
-                    <form onSubmit={handleSubmit} noValidate>
-                      {error && (
-                        <div style={{ padding: '10px 14px', background: '#FEF2F2', border: '1px solid #FECACA', color: '#DC2626', borderRadius: 8, fontSize: '0.83rem', marginBottom: 14, fontWeight: 500 }}>
-                          {error}
-                        </div>
-                      )}
+                  <button
+                    type="button"
+                    onClick={() => { setIsSubmitted(false); setName(''); setPhone(''); setLocality(''); }}
+                    style={{
+                      width: '100%',
+                      padding: '10px 14px',
+                      borderRadius: 8,
+                      background: '#0E1DC7',
+                      color: '#FFFFFF',
+                      fontSize: '0.84rem',
+                      fontWeight: 700,
+                      border: 'none',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {uiText.anotherBtn}
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} noValidate>
+                  {error && (
+                    <div style={{
+                      padding: '8px 12px',
+                      background: '#FEF2F2',
+                      border: '1px solid #FECACA',
+                      color: '#DC2626',
+                      borderRadius: 8,
+                      fontSize: '0.78rem',
+                      marginBottom: 12,
+                      fontWeight: 500,
+                    }}>
+                      {error}
+                    </div>
+                  )}
 
-                      {/* Name */}
-                      <div style={{ marginBottom: 12 }}>
-                        <label htmlFor="partner-name" style={S.label}>
-                          {formText.name_label || 'Full Name'} <span style={{ color: '#EF4444' }}>*</span>
+                  {/* Name */}
+                  <div style={{ marginBottom: 10 }}>
+                    <label htmlFor="partner-name" style={labelStyle}>
+                      {formText.name_label || 'Your name'} <span style={{ color: '#EF4444' }}>*</span>
+                    </label>
+                    <input
+                      id="partner-name"
+                      type="text"
+                      placeholder={formText.name_placeholder || 'Enter your full name'}
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      onFocus={() => setFocusedField('name')}
+                      onBlur={() => setFocusedField(null)}
+                      required
+                      style={{ ...inputStyle, ...focusStyle('name') }}
+                    />
+                  </div>
+
+                  {/* Mobile */}
+                  <div style={{ marginBottom: 10 }}>
+                    <label htmlFor="partner-phone" style={labelStyle}>
+                      {formText.mobile_label || 'Mobile number'} <span style={{ color: '#EF4444' }}>*</span>
+                    </label>
+                    <div style={{
+                      display: 'flex',
+                      borderRadius: 8,
+                      overflow: 'hidden',
+                      border: `1px solid ${focusedField === 'phone' ? '#0E1DC7' : '#E2E8F0'}`,
+                      boxShadow: focusedField === 'phone' ? '0 0 0 3px rgba(14, 29, 199, 0.14)' : 'none',
+                      background: '#FFFFFF',
+                    }}>
+                      <span style={{
+                        padding: '9px 10px',
+                        fontWeight: 700,
+                        color: '#4B5563',
+                        fontSize: '0.82rem',
+                        borderRight: '1px solid #E2E8F0',
+                        display: 'flex',
+                        alignItems: 'center',
+                      }}>+91</span>
+                      <input
+                        id="partner-phone"
+                        type="tel"
+                        placeholder={formText.mobile_placeholder || '10-digit number'}
+                        value={phone}
+                        maxLength={10}
+                        onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
+                        onFocus={() => setFocusedField('phone')}
+                        onBlur={() => setFocusedField(null)}
+                        required
+                        style={{
+                          flex: 1,
+                          padding: '9px 10px',
+                          border: 'none',
+                          background: 'transparent',
+                          color: '#111827',
+                          fontSize: '0.84rem',
+                          fontFamily: 'inherit',
+                          outline: 'none',
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Gender */}
+                  <div style={{ marginBottom: 10 }}>
+                    <label style={labelStyle}>
+                      {formText.gender_label || 'Your gender'} <span style={{ color: '#EF4444' }}>*</span>
+                    </label>
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      {[
+                        { value: 'Female', label: formText.gender_female || 'Female' },
+                        { value: 'Male', label: formText.gender_male || 'Male' },
+                        { value: 'Other', label: formText.gender_other || 'Other' },
+                      ].map((g) => (
+                        <label
+                          key={g.value}
+                          onClick={() => setGender(g.value)}
+                          style={{
+                            flex: 1,
+                            padding: '7px 6px',
+                            borderRadius: 8,
+                            border: `1px solid ${gender === g.value ? '#0E1DC7' : '#E2E8F0'}`,
+                            background: gender === g.value ? '#EEF0FF' : '#FFFFFF',
+                            color: gender === g.value ? '#0E1DC7' : '#4B5563',
+                            textAlign: 'center',
+                            fontSize: '0.78rem',
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                            userSelect: 'none',
+                          }}
+                        >
+                          <input type="radio" name="gender" value={g.value} checked={gender === g.value} onChange={() => setGender(g.value)} style={{ display: 'none' }} />
+                          {g.label}
                         </label>
-                        <input
-                          id="partner-name"
-                          type="text"
-                          placeholder={formText.name_placeholder || 'Enter your full name'}
-                          value={name}
-                          onChange={e => setName(e.target.value)}
-                          onFocus={() => setFocusedField('name')}
-                          onBlur={() => setFocusedField(null)}
-                          required
-                          style={{ ...S.input, ...focusStyle('name') }}
-                        />
-                      </div>
+                      ))}
+                    </div>
+                  </div>
 
-                      {/* Phone */}
-                      <div style={{ marginBottom: 12 }}>
-                        <label htmlFor="partner-phone" style={S.label}>
-                          {formText.mobile_label || 'Mobile Number'} <span style={{ color: '#EF4444' }}>*</span>
-                        </label>
-                        <div style={{ display: 'flex', borderRadius: 8, overflow: 'hidden', border: `1.5px solid ${focusedField === 'phone' ? 'var(--primary)' : 'var(--border)'}`, boxShadow: focusedField === 'phone' ? '0 0 0 3px rgba(14, 29, 199,.15)' : 'none', transition: 'border-color .2s, box-shadow .2s', background: 'var(--bg-page)' }}>
-                          <span style={{ padding: '10px 12px', fontWeight: 700, color: 'var(--ink-2)', fontSize: '0.88rem', background: 'transparent', borderRight: '1.5px solid var(--border)', display: 'flex', alignItems: 'center', userSelect: 'none' }}>+91</span>
-                          <input
-                            id="partner-phone"
-                            type="tel"
-                            placeholder={formText.mobile_placeholder || '10-digit number'}
-                            value={phone}
-                            maxLength={10}
-                            onChange={e => setPhone(e.target.value.replace(/\D/g, ''))}
-                            onFocus={() => setFocusedField('phone')}
-                            onBlur={() => setFocusedField(null)}
-                            required
-                            style={{ flex: 1, padding: '10px 12px', border: 'none', background: 'transparent', color: 'var(--ink-0)', fontSize: '0.9rem', fontFamily: 'inherit', outline: 'none' }}
-                          />
-                        </div>
-                      </div>
+                  {/* City / Locality */}
+                  <div style={{ marginBottom: 14 }}>
+                    <label htmlFor="partner-locality" style={labelStyle}>
+                      {formText.city_label || uiText.localityLabel} <span style={{ color: '#EF4444' }}>*</span>
+                    </label>
+                    <select
+                      id="partner-locality"
+                      value={locality}
+                      onChange={(e) => setLocality(e.target.value)}
+                      onFocus={() => setFocusedField('locality')}
+                      onBlur={() => setFocusedField(null)}
+                      required
+                      style={{ ...inputStyle, ...focusStyle('locality'), appearance: 'auto' }}
+                    >
+                      <option value="">{uiText.selectLocality}</option>
+                      <option value="vaishali">Vaishali Nagar / Chitrakoot</option>
+                      <option value="mansarovar">Mansarovar / Gopalpura</option>
+                      <option value="malviya">Malviya Nagar / Jagatpura</option>
+                      <option value="cscheme">C-Scheme / Civil Lines / Bani Park</option>
+                      <option value="vidhyadhar">Vidhyadhar Nagar / Ambabari</option>
+                      <option value="rajapark">Raja Park / Tilak Nagar</option>
+                      <option value="other-jaipur">Other Jaipur Area</option>
+                    </select>
+                  </div>
 
-                      {/* Gender */}
-                      <div style={{ marginBottom: 12 }}>
-                        <label style={S.label}>{formText.gender_label || 'Your Gender'} <span style={{ color: '#EF4444' }}>*</span></label>
-                        <div style={{ display: 'flex', gap: 8 }}>
-                          {[
-                            { value: 'Female', label: formText.gender_female || 'Female' },
-                            { value: 'Male', label: formText.gender_male || 'Male' },
-                            { value: 'Other', label: formText.gender_other || 'Other' },
-                          ].map(g => (
-                            <label
-                              key={g.value}
-                              onClick={() => setGender(g.value)}
+                  <button
+                    id="partner-submit-btn"
+                    type="submit"
+                    disabled={isSubmitting}
+                    style={{
+                      width: '100%',
+                      padding: '10px 14px',
+                      background: isSubmitting ? '#94A3B8' : '#0E1DC7',
+                      color: '#FFFFFF',
+                      border: 'none',
+                      borderRadius: 9999,
+                      fontSize: '0.84rem',
+                      fontWeight: 700,
+                      cursor: isSubmitting ? 'not-allowed' : 'pointer',
+                      fontFamily: 'inherit',
+                    }}
+                  >
+                    {isSubmitting ? (formText.submitting || 'Sending...') : (formText.submit || 'Apply in 2 minutes')}
+                  </button>
+
+                  <div style={{ display: 'flex', alignItems: 'center', margin: '10px 0' }}>
+                    <div style={{ flex: 1, height: 1, background: '#E5E7EB' }} />
+                    <span style={{ padding: '0 10px', fontSize: '0.7rem', color: '#9CA3AF' }}>{uiText.orText}</span>
+                    <div style={{ flex: 1, height: 1, background: '#E5E7EB' }} />
+                  </div>
+
+                  <button
+                    id="partner-app-download-btn"
+                    type="button"
+                    onClick={() => window.open('https://play.google.com', '_blank', 'noopener,noreferrer')}
+                    style={{
+                      width: '100%',
+                      padding: '10px 14px',
+                      background: '#111827',
+                      color: '#FFFFFF',
+                      border: 'none',
+                      borderRadius: 9999,
+                      fontSize: '0.82rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      fontFamily: 'inherit',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 8,
+                    }}
+                  >
+                    <PlayStoreTriangle />
+                    <span>{formText.playstore_cta || 'Download the Professional app'}</span>
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 4. Hear from our Visvasa Pros (Video Showcase + 2x2 Quotes) ── */}
+        <section style={{
+          background: '#F4F6F9',
+          padding: 'clamp(44px, 6vw, 68px) 20px',
+          borderTop: '1px solid #EAECEF',
+        }}>
+          <div style={{ maxWidth: 680, margin: '0 auto' }}>
+            <div style={{ textAlign: 'center', marginBottom: 24 }}>
+              <h2 style={{
+                fontSize: 'clamp(1.65rem, 3.2vw, 2.2rem)',
+                fontWeight: 900,
+                color: '#111827',
+                letterSpacing: '-0.025em',
+                lineHeight: 1.15,
+                maxWidth: 360,
+                margin: '0 auto 8px',
+              }}>
+                {pData.partner_stories?.h2 || 'Hear from our Visvasa Pros'}
+              </h2>
+              <p style={{ fontSize: '0.86rem', color: '#6B7280' }}>
+                {pData.partner_stories?.subhead}
+              </p>
+            </div>
+
+            {/* Featured 16:9 Showcase Video Card */}
+            <button
+              type="button"
+              onClick={() => setMediaModal({
+                title: pData.partner_stories?.h2 || 'Hear from our Visvasa Pros',
+                body: pData.partner_stories?.subhead,
+                img: PRO_STORY_MEDIA,
+                quotes: stories,
+              })}
+              style={{
+                width: '100%',
+                aspectRatio: '16 / 9',
+                borderRadius: 14,
+                overflow: 'hidden',
+                position: 'relative',
+                padding: 0,
+                border: 'none',
+                cursor: 'pointer',
+                display: 'block',
+                marginBottom: 16,
+                background: '#111827',
+                boxShadow: '0 14px 32px -10px rgba(15, 23, 42, 0.2)',
+              }}
+            >
+              <img
+                src={PRO_STORY_MEDIA}
+                alt={pData.partner_stories?.h2 || 'Visvasa Pro story showcase'}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }}
+              />
+              <span style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(to top, rgba(17,24,39,0.55) 0%, rgba(17,24,39,0.12) 60%, rgba(17,24,39,0.08) 100%)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}>
+                <span style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: '50%',
+                  background: 'rgba(255, 255, 255, 0.96)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: '#0E1DC7',
+                  boxShadow: '0 8px 20px rgba(0, 0, 0, 0.28)',
+                }}>
+                  <Play size={20} fill="#0E1DC7" style={{ marginLeft: 3 }} />
+                </span>
+              </span>
+            </button>
+
+            {/* 2x2 Compact Testimonial Cards */}
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+              gap: 10,
+            }}>
+              {stories.map((st, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    background: '#FFFFFF',
+                    borderRadius: 10,
+                    border: '1px solid #EAECEF',
+                    padding: '13px 14px',
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: 10,
+                  }}
+                >
+                  <div style={{
+                    width: 30,
+                    height: 30,
+                    borderRadius: '50%',
+                    background: '#0E1DC7',
+                    color: '#FFFFFF',
+                    fontSize: '0.78rem',
+                    fontWeight: 800,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                    marginTop: 2,
+                  }}>
+                    {(st.name || 'P')[0]}
+                  </div>
+                  <div>
+                    <p style={{ fontSize: '0.77rem', color: '#374151', lineHeight: 1.45, marginBottom: 4 }}>
+                      &ldquo;{st.quote}&rdquo;
+                    </p>
+                    <div style={{ fontSize: '0.7rem', color: '#6B7280', fontWeight: 600 }}>
+                      {st.name} • {st.hub}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 5. Become a Visvasa Pro in 3 easy steps ────────────────────── */}
+        <section style={{
+          background: '#FFFFFF',
+          padding: 'clamp(44px, 6vw, 68px) 20px',
+        }}>
+          <div style={{ maxWidth: 820, margin: '0 auto' }}>
+            <h2 style={{
+              fontSize: 'clamp(1.65rem, 3.2vw, 2.2rem)',
+              fontWeight: 900,
+              color: '#111827',
+              letterSpacing: '-0.025em',
+              lineHeight: 1.15,
+              textAlign: 'center',
+              maxWidth: 480,
+              margin: '0 auto 28px',
+            }}>
+              {pData.how_it_works?.h2 || 'Become a Visvasa Pro in 3 easy steps'}
+            </h2>
+
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+              gap: 14,
+            }}>
+              {(pData.how_it_works?.steps || defaultSteps).map((step, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    background: '#F9FAFB',
+                    border: '1px solid #EAECEF',
+                    borderRadius: 12,
+                    padding: '18px 18px 20px',
+                  }}
+                >
+                  <div style={{
+                    width: 26,
+                    height: 26,
+                    borderRadius: '50%',
+                    background: '#0E1DC7',
+                    color: '#FFFFFF',
+                    fontSize: '0.78rem',
+                    fontWeight: 800,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginBottom: 12,
+                  }}>
+                    {idx + 1}
+                  </div>
+                  <h3 style={{
+                    fontSize: '0.88rem',
+                    fontWeight: 800,
+                    color: '#111827',
+                    lineHeight: 1.35,
+                    marginBottom: 6,
+                  }}>
+                    {step.title}
+                  </h3>
+                  <p style={{ fontSize: '0.78rem', color: '#4B5563', lineHeight: 1.55 }}>
+                    {typeof (step.body || step.desc) === 'string' && (step.body || step.desc).includes('<') ? (
+                      <span dangerouslySetInnerHTML={{ __html: (step.body || step.desc).replace(/https:\/\visvasahome-partner\.onelink\.me[^\s"']*/g, 'https://play.google.com') }} />
+                    ) : (
+                      step.body || step.desc
+                    )}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 6. 8 ways VisvasaHome supports you (4x2 Bento) ───────────── */}
+        <section style={{
+          background: '#FFFFFF',
+          padding: 'clamp(28px, 4vw, 48px) 20px clamp(44px, 6vw, 68px)',
+        }}>
+          <div style={{ maxWidth: 820, margin: '0 auto' }}>
+            <h2 style={{
+              fontSize: 'clamp(1.65rem, 3.2vw, 2.2rem)',
+              fontWeight: 900,
+              color: '#111827',
+              letterSpacing: '-0.025em',
+              lineHeight: 1.15,
+              textAlign: 'center',
+              maxWidth: 500,
+              margin: '0 auto 28px',
+            }}>
+              {pData.non_wage_benefits?.h2 || '8 ways VisvasaHome supports you beyond the money'}
+            </h2>
+
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 185px), 1fr))',
+              gap: 12,
+            }}>
+              {(pData.non_wage_benefits?.items || defaultBenefits).map((b, i) => {
+                const Icon = benefitIcons[i % benefitIcons.length];
+                return (
+                  <div
+                    key={i}
+                    style={{
+                      background: '#FFFFFF',
+                      border: '1px solid #EAECEF',
+                      borderRadius: 12,
+                      padding: '18px 16px',
+                    }}
+                  >
+                    <div style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: 10,
+                      background: '#EEF0FF',
+                      color: '#0E1DC7',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      marginBottom: 12,
+                    }}>
+                      <Icon size={17} strokeWidth={2} />
+                    </div>
+                    <h3 style={{
+                      fontSize: '0.86rem',
+                      fontWeight: 800,
+                      color: '#111827',
+                      lineHeight: 1.3,
+                      marginBottom: 6,
+                    }}>
+                      {b.title}
+                    </h3>
+                    <p style={{ fontSize: '0.76rem', color: '#6B7280', lineHeight: 1.5 }}>
+                      {b.body || b.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 7. Workshops every month, from our hubs (2 Stacked Cards) ─── */}
+        <section style={{
+          background: '#F4F6F9',
+          padding: 'clamp(44px, 6vw, 68px) 20px',
+          borderTop: '1px solid #EAECEF',
+        }}>
+          <div style={{ maxWidth: 660, margin: '0 auto' }}>
+            <h2 style={{
+              fontSize: 'clamp(1.65rem, 3.2vw, 2.2rem)',
+              fontWeight: 900,
+              color: '#111827',
+              letterSpacing: '-0.025em',
+              lineHeight: 1.15,
+              textAlign: 'center',
+              maxWidth: 440,
+              margin: '0 auto 28px',
+            }}>
+              {workshopUi.h2}
+            </h2>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+              {WORKSHOP_MEDIA.map((item, idx) => (
+                <div key={idx} style={{ textAlign: 'center' }}>
+                  <button
+                    type="button"
+                    onClick={() => setMediaModal({
+                      title: workshopUi.captions[idx],
+                      body: pData.non_wage_benefits?.items?.[3]?.body || 'Monthly hub sessions on health, financial literacy, and practical service excellence.',
+                      img: item.src,
+                    })}
+                    style={{
+                      width: '100%',
+                      aspectRatio: '16 / 9',
+                      borderRadius: 14,
+                      overflow: 'hidden',
+                      position: 'relative',
+                      padding: 0,
+                      border: 'none',
+                      cursor: 'pointer',
+                      display: 'block',
+                      marginBottom: 8,
+                      background: '#111827',
+                      boxShadow: '0 12px 28px -10px rgba(15, 23, 42, 0.18)',
+                    }}
+                  >
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                    <span style={{
+                      position: 'absolute',
+                      inset: 0,
+                      background: 'rgba(15, 23, 42, 0.16)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}>
+                      <span style={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: '50%',
+                        background: 'rgba(255, 255, 255, 0.96)',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: '#0E1DC7',
+                        boxShadow: '0 8px 20px rgba(0, 0, 0, 0.25)',
+                      }}>
+                        <Play size={18} fill="#0E1DC7" style={{ marginLeft: 3 }} />
+                      </span>
+                    </span>
+                  </button>
+                  <p style={{ fontSize: '0.76rem', color: '#6B7280', fontWeight: 500 }}>
+                    {workshopUi.captions[idx]}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 8. Founder Note Split Block (Clean White) ──────────────────── */}
+        {founderBlock?.quote && (
+          <section style={{
+            background: '#FFFFFF',
+            padding: 'clamp(44px, 6vw, 68px) 20px',
+          }}>
+            <div style={{
+              maxWidth: 780,
+              margin: '0 auto',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+              gap: 28,
+              alignItems: 'center',
+            }}>
+              <div style={{ borderRadius: 14, overflow: 'hidden', boxShadow: '0 10px 26px rgba(15, 23, 42, 0.1)' }}>
+                <img
+                  src={founderKunalImg}
+                  alt={founderBlock.attribution || 'Kunal Mittal, Founder, VisvasaHome'}
+                  style={{ width: '100%', aspectRatio: '16 / 11', objectFit: 'cover', objectPosition: 'center 20%', display: 'block' }}
+                />
+              </div>
+
+              <div>
+                <p style={{
+                  fontSize: '0.68rem',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.08em',
+                  color: '#6B7280',
+                  marginBottom: 8,
+                }}>
+                  {founderBlock.eyebrow}
+                </p>
+                <blockquote style={{
+                  fontSize: '0.9rem',
+                  fontWeight: 600,
+                  lineHeight: 1.6,
+                  color: '#111827',
+                  marginBottom: 12,
+                }}>
+                  &ldquo;{founderBlock.quote}&rdquo;
+                </blockquote>
+                <div style={{ fontSize: '0.76rem', color: '#6B7280', marginBottom: 8 }}>
+                  {founderBlock.attribution}
+                </div>
+                <Link
+                  to="/founder"
+                  style={{
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    color: '#0E1DC7',
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                  }}
+                >
+                  {founderBlock.read_more_cta || 'Read his full story'} <ArrowRight size={13} />
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* ── 9. Stacked Grouped FAQs (Exact Screenshot Structure) ──────── */}
+        {faqGroups.length > 0 && (
+          <section style={{
+            background: '#FFFFFF',
+            padding: 'clamp(36px, 5vw, 60px) 20px',
+          }}>
+            <div style={{ maxWidth: 560, margin: '0 auto' }}>
+              <h2 style={{
+                fontSize: 'clamp(1.65rem, 3.2vw, 2.2rem)',
+                fontWeight: 900,
+                color: '#111827',
+                letterSpacing: '-0.025em',
+                lineHeight: 1.15,
+                textAlign: 'center',
+                maxWidth: 340,
+                margin: '0 auto 32px',
+              }}>
+                {pData.faq?.h2 || 'Frequently asked questions'}
+              </h2>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+                {faqGroups.map((group, gIdx) => (
+                  <div key={group.title || gIdx}>
+                    <h3 style={{
+                      fontSize: '0.72rem',
+                      fontWeight: 800,
+                      color: '#6B7280',
+                      marginBottom: 8,
+                    }}>
+                      {group.title}
+                    </h3>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                      {(group.items || []).map((item, idx) => {
+                        const key = `${gIdx}-${idx}`;
+                        const isOpen = openFaqKey === key;
+                        return (
+                          <div
+                            key={key}
+                            style={{
+                              background: '#FFFFFF',
+                              borderRadius: 8,
+                              border: '1px solid #EAECEF',
+                              overflow: 'hidden',
+                            }}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => setOpenFaqKey(isOpen ? null : key)}
                               style={{
-                                flex: '1 1 70px', padding: '8px 6px', borderRadius: 8,
-                                border: `1.5px solid ${gender === g.value ? 'var(--primary)' : 'var(--border)'}`,
-                                background: gender === g.value ? 'var(--primary-light)' : 'var(--bg-page)',
-                                color: gender === g.value ? 'var(--primary)' : 'var(--ink-2)',
-                                textAlign: 'center', fontSize: '0.83rem', fontWeight: 700,
-                                cursor: 'pointer', transition: 'all .2s', userSelect: 'none',
+                                width: '100%',
+                                padding: '12px 14px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                gap: 12,
+                                textAlign: 'left',
+                                background: 'transparent',
+                                border: 'none',
+                                cursor: 'pointer',
                               }}
                             >
-                              <input type="radio" name="gender" value={g.value} checked={gender === g.value} onChange={() => setGender(g.value)} style={{ display: 'none' }} />
-                              {g.label}
-                            </label>
-                          ))}
-                        </div>
-                      </div>
+                              <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#111827' }}>
+                                {item.q}
+                              </span>
+                              <ChevronDown
+                                size={15}
+                                color="#6B7280"
+                                style={{
+                                  transform: isOpen ? 'rotate(180deg)' : 'none',
+                                  transition: 'transform 0.2s ease',
+                                  flexShrink: 0,
+                                }}
+                              />
+                            </button>
+                            {isOpen && (
+                              <div style={{
+                                padding: '10px 14px 14px',
+                                fontSize: '0.8rem',
+                                color: '#4B5563',
+                                lineHeight: 1.6,
+                                borderTop: '1px solid #F3F4F6',
+                              }}>
+                                {item.a}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
-                      {/* Locality */}
-                      <div style={{ marginBottom: 20 }}>
-                        <label htmlFor="partner-locality" style={S.label}>
-                          {uiText.localityLabel} <span style={{ color: '#EF4444' }}>*</span>
-                        </label>
-                        <select
-                          id="partner-locality"
-                          value={locality}
-                          onChange={e => setLocality(e.target.value)}
-                          onFocus={() => setFocusedField('locality')}
-                          onBlur={() => setFocusedField(null)}
-                          required
-                          style={{ ...S.input, ...focusStyle('locality'), appearance: 'auto' }}
-                        >
-                          <option value="">{uiText.selectLocality}</option>
-                          <option value="vaishali">Vaishali Nagar / Chitrakoot</option>
-                          <option value="mansarovar">Mansarovar / Gopalpura</option>
-                          <option value="malviya">Malviya Nagar / Jagatpura</option>
-                          <option value="cscheme">C-Scheme / Civil Lines / Bani Park</option>
-                          <option value="vidhyadhar">Vidhyadhar Nagar / Ambabari</option>
-                          <option value="rajapark">Raja Park / Tilak Nagar</option>
-                          <option value="other-jaipur">Other Jaipur Area</option>
-                        </select>
-                      </div>
+        {/* ── 10. Ready to join? Soft Tinted Band ───────────────────────── */}
+        <section style={{
+          background: '#EEF2FF',
+          padding: 'clamp(40px, 5vw, 60px) 20px',
+          textAlign: 'center',
+        }}>
+          <div style={{ maxWidth: 480, margin: '0 auto' }}>
+            <h2 style={{
+              fontSize: 'clamp(1.65rem, 3.2vw, 2.15rem)',
+              fontWeight: 900,
+              color: '#111827',
+              letterSpacing: '-0.025em',
+              marginBottom: 8,
+            }}>
+              {footerCta.h2 || 'Ready to join?'}
+            </h2>
+            <p style={{ fontSize: '0.88rem', color: '#4B5563', marginBottom: 20 }}>
+              {footerCta.subhead || 'Apply here. We will call you within 24 hours.'}
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <a
+                href="#partner-form"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '10px 20px',
+                  borderRadius: 9999,
+                  background: '#0E1DC7',
+                  color: '#FFFFFF',
+                  fontSize: '0.82rem',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                }}
+              >
+                {footerCta.apply_cta || 'Apply here'}
+              </a>
+              <a
+                href="https://play.google.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8,
+                  padding: '10px 20px',
+                  borderRadius: 9999,
+                  background: '#111827',
+                  color: '#FFFFFF',
+                  fontSize: '0.82rem',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                }}
+              >
+                <PlayStoreTriangle />
+                <span>{footerCta.playstore_cta || 'Download the Professional app'}</span>
+              </a>
+            </div>
+          </div>
+        </section>
 
-                      <button
-                        id="partner-submit-btn"
-                        type="submit"
-                        disabled={isSubmitting}
-                        style={S.btnPrimary(isSubmitting)}
-                      >
-                        {isSubmitting ? (formText.submitting || 'Submitting…') : (
-                          <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-                            {formText.submit || 'Apply Now'} <ArrowRight size={18} />
-                          </span>
-                        )}
-                      </button>
-
-                      <div style={{ display: 'flex', alignItems: 'center', margin: '14px 0' }}>
-                        <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
-                        <span style={{ padding: '0 12px', fontSize: '0.75rem', color: 'var(--ink-6)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{uiText.orText}</span>
-                        <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
-                      </div>
-
-                      <button
-                        id="partner-app-download-btn"
-                        type="button"
-                        onClick={() => window.open('https://play.google.com', '_blank', 'noopener,noreferrer')}
-                        style={S.btnDark}
-                      >
-                        <Play size={18} /> {formText.playstore_cta || 'Download Professional App'}
-                      </button>
-                    </form>
-                  </>
-                )}
+        {/* ── 11. Bottom Logo Row + 3 Big Trust Stats Cards ─────────────── */}
+        <section style={{
+          background: '#FFFFFF',
+          padding: 'clamp(28px, 4vw, 44px) 20px clamp(44px, 6vw, 64px)',
+        }}>
+          <div style={{ maxWidth: 720, margin: '0 auto' }}>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              marginBottom: 20,
+            }}>
+              <img src={logoUrl} alt="VisvasaHome" style={{ height: 26, width: 'auto', display: 'block' }} />
+              <div style={{ display: 'inline-flex', gap: 6 }}>
+                <span style={{
+                  padding: '4px 12px',
+                  borderRadius: 9999,
+                  background: '#0E1DC7',
+                  color: '#FFFFFF',
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                }}>
+                  {pData.nav_pill_pro || 'Professional'}
+                </span>
+                <Link
+                  to={`/buddy?language=${activeLang}`}
+                  style={{
+                    padding: '4px 12px',
+                    borderRadius: 9999,
+                    background: '#FFFFFF',
+                    border: '1px solid #E2E8F0',
+                    color: '#374151',
+                    fontSize: '0.72rem',
+                    fontWeight: 600,
+                    textDecoration: 'none',
+                  }}
+                >
+                  {pData.nav_pill_buddy || 'Buddy'}
+                </Link>
               </div>
             </div>
 
-          </div>
-        </div>
-      </section>
-
-      {/* ── 5. 3 Steps ────────────────────────────────────────────────── */}
-      <section style={{ ...S.section('var(--surface)'), borderTop: '1px solid var(--border)' }}>
-        <div style={S.sectionInner}>
-          <h2 style={S.sectionTitle}>{pData.how_it_works?.h2 || 'Become a VisvasaHome Pro in 3 easy steps'}</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16 }}>
-            {(pData.how_it_works?.steps || defaultSteps).map((step, idx) => (
-              <div
-                key={idx}
-                style={S.card}
-                onMouseEnter={e => {
-                  e.currentTarget.style.boxShadow = 'var(--shadow-lg)';
-                  e.currentTarget.style.transform = 'translateY(-4px)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.boxShadow = 'var(--shadow-sm)';
-                  e.currentTarget.style.transform = 'none';
-                }}
-              >
-                <div style={S.stepNum}>{idx + 1}</div>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 800, marginBottom: 8, color: 'var(--ink-0)', lineHeight: 1.3, letterSpacing: '-0.01em' }}>
-                  {step.title}
-                </h4>
-                <p style={{ color: 'var(--ink-4)', lineHeight: 1.6, fontSize: '0.85rem' }}>
-                  {typeof (step.body || step.desc) === 'string' && (step.body || step.desc).includes('<') ? (
-                    <span dangerouslySetInnerHTML={{ __html: (step.body || step.desc).replace(/https:\/\visvasahome-partner\.onelink\.me[^\s"']*/g, 'https://play.google.com') }} />
-                  ) : (
-                    step.body || step.desc
-                  )}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 6. Benefits Grid ──────────────────────────────────────────── */}
-      <section style={{ ...S.section(), borderTop: '1px solid var(--border)' }}>
-        <div style={S.sectionInner}>
-          <div style={{ textAlign: 'center', marginBottom: 'clamp(20px,3vw,36px)' }}>
-            <p style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--primary)', marginBottom: 8 }}>
-              {uiText.benefitsTag}
-            </p>
-            <h2 style={{ ...S.sectionTitle, marginBottom: 0 }}>
-              {pData.non_wage_benefits?.h2 || '8 ways VisvasaHome supports you beyond just money'}
-            </h2>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 14 }}>
-            {(pData.non_wage_benefits?.items || defaultBenefits).map((b, i) => {
-              const Icon = benefitIcons[i % benefitIcons.length];
-              return (
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))',
+              gap: 12,
+            }}>
+              {trustItems.map((st, idx) => (
                 <div
-                  key={i}
-                  style={S.card}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.boxShadow = 'var(--shadow-md)';
-                    e.currentTarget.style.transform = 'translateY(-2px)';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.boxShadow = 'var(--shadow-sm)';
-                    e.currentTarget.style.transform = 'none';
+                  key={idx}
+                  style={{
+                    background: '#F9FAFB',
+                    border: '1px solid #EAECEF',
+                    borderRadius: 12,
+                    padding: '22px 16px',
+                    textAlign: 'center',
                   }}
                 >
-                  <div style={S.benefitIcon}>
-                    <Icon size={22} strokeWidth={1.8} />
+                  <div style={{
+                    fontSize: 'clamp(1.6rem, 3vw, 2.05rem)',
+                    fontWeight: 900,
+                    color: '#111827',
+                    letterSpacing: '-0.025em',
+                    lineHeight: 1.15,
+                  }}>
+                    {st.value}
                   </div>
-                  <h4 style={{ fontSize: '0.9rem', fontWeight: 800, marginBottom: 6, color: 'var(--ink-0)', letterSpacing: '-0.01em' }}>
-                    {b.title}
-                  </h4>
-                  <p style={{ color: 'var(--ink-4)', lineHeight: 1.55, fontSize: '0.82rem' }}>{b.body || b.desc}</p>
+                  <div style={{ fontSize: '0.76rem', color: '#6B7280', fontWeight: 500, marginTop: 4 }}>
+                    {st.label}
+                  </div>
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* ── 7. Footer ─────────────────────────────────────────────────── */}
-      <footer style={S.footer}>
+      {/* ── 12. Preserved VisvasaHome Footer ─────────────────────────────── */}
+      <footer style={{
+        background: '#F5F5F5',
+        color: '#262626',
+        padding: 'clamp(36px, 4vw, 56px) 20px 36px',
+        borderTop: '1px solid #E5E7EB',
+      }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
           <Link to="/" aria-label="Visvasahome" style={{ display: 'inline-block', marginBottom: 16 }}>
             <img src={logoUrl} alt="VisvasaHome" style={{ height: 32, width: 'auto', display: 'block' }} />
@@ -568,6 +1284,104 @@ export default function PartnerPage() {
         </div>
       </footer>
 
+      {/* ── Interactive Media / Workshop Showcase Modal ──────────────────── */}
+      {mediaModal && (
+        <div
+          onClick={() => setMediaModal(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1000,
+            background: 'rgba(15, 23, 42, 0.82)',
+            backdropFilter: 'blur(8px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 20,
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: 'relative',
+              width: '100%',
+              maxWidth: 480,
+              background: '#FFFFFF',
+              borderRadius: 20,
+              overflow: 'hidden',
+              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45)',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setMediaModal(null)}
+              aria-label="Close modal"
+              style={{
+                position: 'absolute',
+                top: 12,
+                right: 12,
+                zIndex: 10,
+                width: 34,
+                height: 34,
+                borderRadius: '50%',
+                background: 'rgba(15, 23, 42, 0.72)',
+                color: '#FFFFFF',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                border: 'none',
+                cursor: 'pointer',
+              }}
+            >
+              <X size={18} />
+            </button>
+
+            <img
+              src={mediaModal.img}
+              alt={mediaModal.title}
+              style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', display: 'block' }}
+            />
+            <div style={{ padding: 20 }}>
+              <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#111827', marginBottom: 6 }}>
+                {mediaModal.title}
+              </h3>
+              {mediaModal.body && (
+                <p style={{ fontSize: '0.86rem', color: '#4B5563', lineHeight: 1.55, marginBottom: 14 }}>
+                  {mediaModal.body}
+                </p>
+              )}
+              {Array.isArray(mediaModal.quotes) && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 14 }}>
+                  {mediaModal.quotes.map((q, i) => (
+                    <div key={i} style={{ background: '#F8FAFC', borderRadius: 10, padding: '10px 12px', fontSize: '0.8rem', color: '#1F2937' }}>
+                      &ldquo;{q.quote}&rdquo; — <strong>{q.name}</strong> ({q.hub})
+                    </div>
+                  ))}
+                </div>
+              )}
+              <a
+                href="#partner-form"
+                onClick={() => setMediaModal(null)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '100%',
+                  padding: '10px 16px',
+                  borderRadius: 9999,
+                  background: '#0E1DC7',
+                  color: '#FFFFFF',
+                  fontSize: '0.86rem',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                }}
+              >
+                {footerCta.apply_cta || 'Apply here'}
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
