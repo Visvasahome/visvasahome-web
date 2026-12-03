@@ -333,7 +333,7 @@ export function PartnerHeaderBar({
   );
 }
 
-export function PartnerFooter({ activeLang, email = 'help@visvasahome.com' }) {
+export function PartnerFooter({ activeLang, email = 'info@visvasahome.com' }) {
   const f = footerCopyByLang[activeLang] || footerCopyByLang.en;
   const policyLang = POLICY_SUPPORTED_LANGS.includes(activeLang) ? activeLang : 'en';
 
@@ -359,9 +359,15 @@ export function PartnerFooter({ activeLang, email = 'help@visvasahome.com' }) {
             <p style={{ color: '#64748B', fontSize: '0.9rem', lineHeight: 1.6, maxWidth: 320, marginBottom: 8 }}>
               {f.reachUs}
             </p>
-            <a href={`mailto:${email}`} style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.94rem', textDecoration: 'none' }}>
+            <a href={`mailto:${email}`} style={{ color: 'var(--primary)', fontWeight: 700, fontSize: '0.94rem', textDecoration: 'none', display: 'block' }}>
               {email}
             </a>
+            <a href="tel:+919057567160" style={{ color: '#4B5563', fontWeight: 600, fontSize: '0.86rem', textDecoration: 'none', display: 'block', marginTop: 4 }}>
+              +91 9057567160 · @visvasahome.in
+            </a>
+            <p style={{ color: '#64748B', fontSize: '0.78rem', lineHeight: 1.5, marginTop: 8, maxWidth: 300 }}>
+              117 Shiv Vihar E, Gandhi Path Road, Lalarpura, Jaipur · CIN: U49219RJ2026PTC118954
+            </p>
           </div>
 
           {/* Legal Links */}

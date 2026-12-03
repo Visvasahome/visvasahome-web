@@ -125,13 +125,13 @@ const coreRoutes = [
     path: '/about',
     canonical: '/about',
     title: 'About VisvasaHome Technologies Private Limited | Corporate Hub Jaipur',
-    description: 'Official corporate identity, leadership, registration, safety ethics, and company details of VisvasaHome Technologies Private Limited.'
+    description: 'Official corporate identity, CIN U49219RJ2026PTC118954, incorporated 15 October 2026, registered headquarters in Lalarpura Jaipur, and leadership details of VisvasaHome Technologies Private Limited.'
   },
   {
     path: '/official',
     canonical: '/about',
     title: 'About VisvasaHome Technologies Private Limited | Corporate Hub Jaipur',
-    description: 'Official corporate identity, leadership, registration, safety ethics, and company details of VisvasaHome Technologies Private Limited.'
+    description: 'Official corporate identity, CIN U49219RJ2026PTC118954, incorporated 15 October 2026, registered headquarters in Lalarpura Jaipur, and leadership details of VisvasaHome Technologies Private Limited.'
   },
   {
     path: '/founder',

@@ -41,7 +41,13 @@ export default function Footer() {
               <img src={logoUrl} alt="VisvasaHome" className="footer-logo-img" style={{ height: '36px', width: 'auto' }} />
             </Link>
             <p className="footer-label">Feel free to reach us at:</p>
-            <a href="mailto:help@visvasahome.com" className="footer-email-link">help@visvasahome.com</a>
+            <a href="mailto:info@visvasahome.com" className="footer-email-link">info@visvasahome.com</a>
+            <a href="tel:+919057567160" className="footer-email-link" style={{ fontSize: '0.86rem', color: '#4B5563', display: 'block', marginTop: 4 }}>
+              +91 9057567160 · @visvasahome.in
+            </a>
+            <p style={{ fontSize: '0.78rem', color: '#64748B', lineHeight: 1.5, marginTop: 8, maxWidth: 260 }}>
+              117 Shiv Vihar E, Gandhi Path Road, Lalarpura, Jaipur
+            </p>
 
             <p className="footer-label" style={{ marginTop: '20px' }}>Careers &amp; Internships:</p>
             <Link to="/careers" className="footer-email-link" style={{ fontWeight: 700, color: 'var(--primary)', display: 'inline-block', marginBottom: 2 }}>
@@ -129,7 +135,7 @@ export default function Footer() {
             </a>
           </div>
           <div className="footer-copyright">
-            VisvasaHome &copy; 2026
+            VisvasaHome Technologies Pvt. Ltd. &copy; 2026 • CIN: U49219RJ2026PTC118954
           </div>
         </div>
       </div>

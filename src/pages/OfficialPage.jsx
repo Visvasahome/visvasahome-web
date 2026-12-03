@@ -71,13 +71,39 @@ export default function OfficialPage() {
     }
   ];
 
+  const corporateSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': 'https://www.visvasahome.com/#organization',
+    name: 'Visvasa Home',
+    legalName: 'VisvasaHome Technologies Private Limited',
+    url: 'https://www.visvasahome.com',
+    foundingDate: '2026-10-15',
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: 'CIN',
+      value: 'U49219RJ2026PTC118954',
+    },
+    email: 'info@visvasahome.com',
+    telephone: '+91-9057567160',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '117 Shiv Vihar E, Gandhi Path Road, Lalarpura',
+      addressLocality: 'Jaipur',
+      addressRegion: 'Rajasthan',
+      postalCode: '302021',
+      addressCountry: 'IN',
+    },
+  };
+
   return (
     <div className="page-container" style={{ background: 'var(--bg-page)', minHeight: '100vh', paddingBottom: '96px' }}>
       <SEO
         title="About VisvasaHome Technologies Private Limited | Corporate Hub Jaipur"
-        description="Official corporate identity, leadership, CIN, registered address, safety ethics, and company details of VisvasaHome Technologies Private Limited."
+        description="Official corporate identity, CIN U49219RJ2026PTC118954, incorporated 15 October 2026, registered headquarters in Lalarpura Jaipur, and leadership details of VisvasaHome Technologies Private Limited."
         canonical="/about"
-        keywords="VisvasaHome Technologies Private Limited, Visvasa Home corporate, Kunal founder, Jaipur startup"
+        keywords="VisvasaHome Technologies Private Limited, U49219RJ2026PTC118954, Visvasa Home corporate, Lalarpura Jaipur, Kunal Mittal founder"
+        schema={corporateSchema}
       />
       
       {/* ── TOP HERO HEADER ──────────────────────────────────────────────── */}
@@ -407,10 +433,11 @@ export default function OfficialPage() {
               <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--ink-0)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Building2 size={18} color="var(--primary)" /> Corporate Entity
               </h4>
-              <p style={{ fontSize: '0.92rem', color: 'var(--ink-2)', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '0.92rem', color: 'var(--ink-2)', lineHeight: 1.65 }}>
                 <strong>VisvasaHome Technologies Private Limited</strong><br />
-                Registered in Jaipur, Rajasthan, India<br />
-                CIN / Registration: Verified Domestic Services Enterprise
+                <strong>CIN:</strong> U49219RJ2026PTC118954<br />
+                <strong>Incorporated:</strong> 15 October 2026<br />
+                <strong>Website:</strong> <a href="https://www.visvasahome.com" style={{ color: 'var(--primary)', fontWeight: 600 }}>visvasahome.com</a>
               </p>
             </div>
 
@@ -419,9 +446,10 @@ export default function OfficialPage() {
               <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--ink-0)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <MapPin size={18} color="var(--primary)" /> Headquarters
               </h4>
-              <p style={{ fontSize: '0.92rem', color: 'var(--ink-2)', lineHeight: 1.6 }}>
-                VisvasaHome Corporate & Operations Hub<br />
-                Vaishali Nagar / C-Scheme, Jaipur, Rajasthan 302021, India<br />
+              <p style={{ fontSize: '0.92rem', color: 'var(--ink-2)', lineHeight: 1.65 }}>
+                117 Shiv Vihar E, Gandhi Path Road,<br />
+                Lalarpura, Jaipur, Rajasthan 302021, India<br />
+                <strong>Contact:</strong> <a href="tel:+919057567160" style={{ color: 'var(--primary)', fontWeight: 600 }}>+91 9057567160</a> · @visvasahome.in<br />
                 Support Hub: Open 7:00 AM - 10:00 PM (All 7 Days)
               </p>
             </div>
@@ -433,7 +461,11 @@ export default function OfficialPage() {
               </h4>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.9rem' }}>
                 <div>
-                  <span style={{ color: 'var(--ink-4)' }}>Support & Help: </span>
+                  <span style={{ color: 'var(--ink-4)' }}>Official Email: </span>
+                  <a href="mailto:info@visvasahome.com" style={{ color: 'var(--primary)', fontWeight: 600 }}>info@visvasahome.com</a>
+                </div>
+                <div>
+                  <span style={{ color: 'var(--ink-4)' }}>Support &amp; Help: </span>
                   <a href="mailto:help@visvasahome.com" style={{ color: 'var(--primary)', fontWeight: 600 }}>help@visvasahome.com</a>
                 </div>
                 <div>
@@ -441,11 +473,11 @@ export default function OfficialPage() {
                   <a href="mailto:founder@visvasahome.com" style={{ color: 'var(--primary)', fontWeight: 600 }}>founder@visvasahome.com</a>
                 </div>
                 <div>
-                  <span style={{ color: 'var(--ink-4)' }}>Careers & Talent: </span>
+                  <span style={{ color: 'var(--ink-4)' }}>Careers &amp; Talent: </span>
                   <a href="mailto:careers@visvasahome.com" style={{ color: 'var(--primary)', fontWeight: 600 }}>careers@visvasahome.com</a>
                 </div>
                 <div>
-                  <span style={{ color: 'var(--ink-4)' }}>Press & Media: </span>
+                  <span style={{ color: 'var(--ink-4)' }}>Press &amp; Media: </span>
                   <a href="mailto:press@visvasahome.com" style={{ color: 'var(--primary)', fontWeight: 600 }}>press@visvasahome.com</a>
                 </div>
               </div>

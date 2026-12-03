@@ -497,7 +497,7 @@ export default function BuddyPage() {
       </main>
 
       {/* ── 7. Footer (Preserved VisvasaHome Footer) ─────────────────────── */}
-      <PartnerFooter activeLang={activeLang} email="help@visvasahome.com" />
+      <PartnerFooter activeLang={activeLang} email="info@visvasahome.com" />
 
       {/* ── Interactive Walkthrough Preview Modal ────────────────────────── */}
       {previewMode && (

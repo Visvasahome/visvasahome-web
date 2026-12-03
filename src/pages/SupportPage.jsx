@@ -58,7 +58,10 @@ export default function SupportPage() {
               <p style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--ink-4)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '12px' }}>
                 Email Support
               </p>
-              <a href="mailto:help@visvasahome.com" style={{ display: 'block', color: 'var(--primary)', fontWeight: 800, fontSize: '1.15rem', marginBottom: '10px', wordBreak: 'break-word' }}>
+              <a href="mailto:info@visvasahome.com" style={{ display: 'block', color: 'var(--primary)', fontWeight: 800, fontSize: '1.15rem', marginBottom: '6px', wordBreak: 'break-word' }}>
+                info@visvasahome.com
+              </a>
+              <a href="mailto:help@visvasahome.com" style={{ display: 'block', color: 'var(--ink-2)', fontWeight: 700, fontSize: '0.92rem', marginBottom: '10px', wordBreak: 'break-word' }}>
                 help@visvasahome.com
               </a>
               <p style={{ color: 'var(--ink-4)', fontSize: '0.92rem', margin: 0, lineHeight: 1.5 }}>
@@ -76,13 +79,13 @@ export default function SupportPage() {
                 </div>
               </div>
               <p style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--ink-4)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '12px' }}>
-                Direct Helpline (Jaipur Hub)
+                Direct Helpline (Jaipur HQ)
               </p>
               <p style={{ color: 'var(--primary)', fontWeight: 900, fontSize: '1.3rem', margin: '0 0 10px 0' }}>
-                +91 90575 67160
+                +91 9057567160
               </p>
-              <p style={{ color: 'var(--ink-4)', fontSize: '0.92rem', margin: 0, lineHeight: 1.5 }}>
-                Tap to call immediately for instant booking assistance.
+              <p style={{ color: 'var(--ink-4)', fontSize: '0.88rem', margin: 0, lineHeight: 1.5 }}>
+                117 Shiv Vihar E, Gandhi Path Road, Lalarpura, Jaipur · @visvasahome.in
               </p>
             </div>
           </a>
