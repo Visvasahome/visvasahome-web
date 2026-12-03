@@ -46,6 +46,13 @@ export default function SEO({
     }
     canonicalLink.setAttribute('href', fullCanonicalUrl);
 
+    for (const lang of ['en-IN', 'x-default']) {
+      const altLink = document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`);
+      if (altLink) {
+        altLink.setAttribute('href', fullCanonicalUrl);
+      }
+    }
+
     // 3. Helper to update/create meta tag
     const setMeta = (attrName, attrValue, content) => {
       if (!content) return;

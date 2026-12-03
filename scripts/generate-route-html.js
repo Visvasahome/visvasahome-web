@@ -35,13 +35,18 @@ function buildHtml(template, { title, description, canonical, ogImage, noindex =
     ? 'noindex, nofollow'
     : 'index, follow, max-snippet:-1, max-image-preview:large';
 
+  const canonicalHref = `${BASE_URL}${canonical === '/' ? '/' : canonical}`;
+
   return template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapedTitle}</title>`)
     .replace(/<meta name="title" content="[^"]*"\s*\/>/, `<meta name="title" content="${escapedTitle}" />`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapedDesc}" />`)
     .replace(/<meta name="robots" content="[^"]*"\s*\/>/, `<meta name="robots" content="${robotsValue}" />`)
     .replace(/<meta name="googlebot" content="[^"]*"\s*\/>/, `<meta name="googlebot" content="${googlebotValue}" />`)
-    .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${escapeHtml(fullUrl)}" />`)
+    .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${escapeHtml(canonicalHref)}" />`)
+    .replace(/<link rel="alternate" hreflang="en-IN" href="[^"]*"\s*\/>/, `<link rel="alternate" hreflang="en-IN" href="${escapeHtml(canonicalHref)}" />`)
+    .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*"\s*\/>/, `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalHref)}" />`)
+    .replace(/\s*<!-- 2\. WebSite Schema with Sitelinks SearchBox -->[\s\S]*?<\/script>/, '')
     .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${escapeHtml(fullUrl)}" />`)
     .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapedTitle}" />`)
     .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapedDesc}" />`)
