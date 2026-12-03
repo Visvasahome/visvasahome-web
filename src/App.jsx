@@ -9,39 +9,15 @@ import ScrollToTop from './components/ScrollToTop.jsx';
 
 // Eager primary entry
 import Home from './pages/Home.jsx';
-
-const CHUNK_RELOAD_KEY = 'vh_chunk_reload_at';
+import { isChunkLoadError, reloadOncePerBuild } from './utils/chunkRecovery.js';
 
 function lazyWithRetry(importFn) {
   return lazy(async () => {
     try {
-      const mod = await importFn();
-      try {
-        window.sessionStorage.removeItem(CHUNK_RELOAD_KEY);
-      } catch {
-        // Ignore storage failures
-      }
-      return mod;
+      return await importFn();
     } catch (error) {
-      const msg = String(error?.message || error || '');
-      const isChunkErr =
-        msg.includes('Failed to fetch dynamically imported module') ||
-        msg.includes('Importing a module script failed') ||
-        msg.includes('error loading dynamically imported module') ||
-        error?.name === 'ChunkLoadError';
-
-      if (isChunkErr && typeof window !== 'undefined') {
-        try {
-          const lastReload = Number(window.sessionStorage.getItem(CHUNK_RELOAD_KEY) || 0);
-          if (Date.now() - lastReload > 15000) {
-            window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
-            window.location.reload();
-            return new Promise(() => {});
-          }
-        } catch {
-          window.location.reload();
-          return new Promise(() => {});
-        }
+      if (isChunkLoadError(error) && reloadOncePerBuild(String(error?.message || ''))) {
+        return new Promise(() => {});
       }
       throw error;
     }

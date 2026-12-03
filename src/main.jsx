@@ -2,37 +2,12 @@ import { StrictMode, Component } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App.jsx';
-
-const CHUNK_RELOAD_KEY = 'vh_chunk_reload_at';
-
-function isChunkLoadError(error) {
-  const msg = String(error?.message || error || '');
-  return (
-    msg.includes('Failed to fetch dynamically imported module') ||
-    msg.includes('Importing a module script failed') ||
-    msg.includes('error loading dynamically imported module') ||
-    error?.name === 'ChunkLoadError'
-  );
-}
-
-function tryChunkReload() {
-  try {
-    const lastReload = Number(window.sessionStorage.getItem(CHUNK_RELOAD_KEY) || 0);
-    if (Date.now() - lastReload > 15000) {
-      window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
-      window.location.reload();
-      return true;
-    }
-  } catch {
-    // Ignore storage failures in private browsing
-  }
-  return false;
-}
+import { isChunkLoadError, reloadOncePerBuild } from './utils/chunkRecovery.js';
 
 if (typeof window !== 'undefined') {
   window.addEventListener('vite:preloadError', (event) => {
     event.preventDefault();
-    tryChunkReload();
+    reloadOncePerBuild(String(event?.payload?.message || 'vite-preload'));
   });
 }
 
@@ -48,7 +23,7 @@ class ErrorBoundary extends Component {
 
   componentDidCatch(error) {
     if (isChunkLoadError(error)) {
-      tryChunkReload();
+      reloadOncePerBuild(String(error?.message || 'chunk-error'));
     }
   }
 
@@ -81,7 +56,7 @@ class ErrorBoundary extends Component {
             </h1>
             <p style={{ fontSize: '0.9rem', color: '#4B5563', lineHeight: 1.55, marginBottom: 20 }}>
               {chunkErr
-                ? 'The site was recently updated. Tap below to refresh and load the latest page.'
+                ? 'A newer version of VisvasaHome was published. Reload to fetch the latest page.'
                 : 'An unexpected error interrupted loading this page.'}
             </p>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
