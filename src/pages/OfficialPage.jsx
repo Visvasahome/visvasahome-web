@@ -423,7 +423,7 @@ export default function OfficialPage() {
               <p style={{ fontSize: '0.92rem', color: 'var(--ink-2)', lineHeight: 1.6 }}>
                 VisvasaHome Corporate & Operations Hub<br />
                 Vaishali Nagar, Jaipur, Rajasthan 302021, India<br />
-                <strong>Contact:</strong> <a href="tel:+919057567160" style={{ color: 'var(--primary)', fontWeight: 600 }}>+91 9057567160</a> · @visvasahome.in<br />
+                <strong>Contact:</strong> <a href="tel:+919057567160" style={{ color: 'var(--primary)', fontWeight: 600 }}>+91 9057567160</a> · <a href="https://www.instagram.com/visvasahome.in/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)', fontWeight: 600 }}>@visvasahome.in</a>
               </p>
             </div>
 

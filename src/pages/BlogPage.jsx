@@ -127,6 +127,10 @@ export default function BlogPage() {
             <img
               src={selectedPost.imageUrl}
               alt={selectedPost.title}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = '/media/services/catalog/hourly-bookings.png';
+              }}
               style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: selectedPost.imagePosition || 'center' }}
             />
           </div>
@@ -192,7 +196,15 @@ export default function BlogPage() {
         {visiblePosts.map((post) => (
           <article key={post.id} style={{ display: 'flex', flexDirection: 'column', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '16px', overflow: 'hidden', transition: 'box-shadow 0.2s' }}>
             <Link to={`/blog/${post.id}`} style={{ height: '200px', width: '100%', overflow: 'hidden', display: 'block', background: 'var(--bg-page)' }}>
-              <img src={post.imageUrl} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: post.imagePosition || 'center' }} />
+              <img
+                src={post.imageUrl}
+                alt={post.title}
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = '/media/services/catalog/hourly-bookings.png';
+                }}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: post.imagePosition || 'center' }}
+              />
             </Link>
 
             <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', flex: 1 }}>

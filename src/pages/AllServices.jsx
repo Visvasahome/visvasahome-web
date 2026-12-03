@@ -176,6 +176,7 @@ export default function AllServices() {
   const [flatServices, setFlatServices] = useState(ALL_SERVICES_FLAT);
 
   useEffect(() => {
+    if (!import.meta.env.VITE_API_URL) return;
     async function loadCatalog() {
       try {
         const res = await Api.getServices();
