@@ -9,8 +9,8 @@ import {
 import Api from '../api/apiClient.js';
 import logoUrl from '../assets/logo.svg';
 import founderKunalImg from '../assets/founder_kunal.jpg';
-import { PartnerHeaderBar } from '../components/PartnerNavFooter.jsx';
-import { POLICY_SUPPORTED_LANGS, VALID_PB_LANGS } from '../data/partnerLanguages.js';
+import { PartnerHeaderBar, PartnerFooter } from '../components/PartnerNavFooter.jsx';
+import { VALID_PB_LANGS } from '../data/partnerLanguages.js';
 import { partnerContentByLang } from '../data/partnerTranslations.js';
 
 /* ─── Icons & Constants ─────────────────────────────────────────────────── */
@@ -159,7 +159,37 @@ export default function PartnerPage() {
   const founderBlock = pData.anjali || partnerContentByLang.en.anjali;
   const trustItems = pData.trust_stats?.items || partnerContentByLang.en.trust_stats.items;
   const footerCta = pData.footer_cta || partnerContentByLang.en.footer_cta;
-  const policyLang = POLICY_SUPPORTED_LANGS.includes(activeLang) ? activeLang : 'en';
+
+  const partnerSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': 'https://www.visvasahome.com/partner#webpage',
+        url: 'https://www.visvasahome.com/partner',
+        name: 'Join as Service Partner | Visvasa Home',
+        description: 'Earn up to ₹55,000/month as a verified Visvasa Home partner in Jaipur. Free 3-day training, health insurance, weekly/monthly payouts, and flexible shifts.',
+        inLanguage: activeLang,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.visvasahome.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Become a Service Partner', item: 'https://www.visvasahome.com/partner' },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: (faqGroups || []).flatMap((grp) =>
+          (grp.items || []).map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        ),
+      },
+    ],
+  };
 
   useEffect(() => {
     document.documentElement.lang = activeLang;
@@ -245,10 +275,12 @@ export default function PartnerPage() {
       color: '#111827',
     }}>
       <SEO
-        title="Join as Service Partner | VisvasaHome"
-        description="Earn up to ₹55,000/month as a verified VisvasaHome partner in Jaipur. Timely payouts, free 3-day training, health insurance, and flexible shifts."
+        title="Join as Service Partner | Visvasa Home"
+        description="Earn up to ₹55,000/month as a verified Visvasa Home partner in Jaipur. Free 3-day training, health insurance, weekly/monthly payouts, and flexible shifts."
         canonical="/partner"
-        keywords="visvasa partner, home service jobs Jaipur, maid jobs Jaipur, electrician jobs Jaipur, AC technician Jaipur"
+        ogImage="/visvasa_partner_hero.png"
+        keywords="visvasa partner, home service jobs Jaipur, maid jobs Jaipur, electrician jobs Jaipur, AC technician Jaipur, domestic helper jobs India"
+        schema={partnerSchema}
       />
 
       {/* ── 1 & 2. Shared Sticky Header + 8-Language Selector ──────────── */}
@@ -264,32 +296,26 @@ export default function PartnerPage() {
         {/* ── 3. Top Photo Strip + Split Hero + Compact Form Card ───────── */}
         <section style={{
           background: 'linear-gradient(180deg, #FFFFFF 0%, #F7F9FC 65%, #F4F6FB 100%)',
-          padding: '20px 20px clamp(44px, 6vw, 68px)',
+          padding: '24px 0 clamp(44px, 6vw, 72px)',
         }}>
           {/* Top 3-Photo Banner */}
-          <div style={{ maxWidth: 960, margin: '0 auto 32px' }}>
+          <div className="pb-container" style={{ marginBottom: 36 }}>
             <div
               className="pb-hero-mosaic"
               style={{
-                borderRadius: 14,
+                borderRadius: 16,
                 overflow: 'hidden',
                 boxShadow: '0 8px 24px rgba(15, 23, 42, 0.08)',
               }}
             >
-              <img src={HERO_PHOTOS[0].src} alt={HERO_PHOTOS[0].alt} style={{ width: '100%', height: 200, objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }} />
-              <img className="partner-hero-img-tablet" src={HERO_PHOTOS[1].src} alt={HERO_PHOTOS[1].alt} style={{ width: '100%', height: 200, objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }} />
-              <img className="partner-hero-img-desktop" src={HERO_PHOTOS[2].src} alt={HERO_PHOTOS[2].alt} style={{ width: '100%', height: 200, objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }} />
+              <img src={HERO_PHOTOS[0].src} alt={HERO_PHOTOS[0].alt} style={{ width: '100%', height: 220, objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }} />
+              <img className="partner-hero-img-tablet" src={HERO_PHOTOS[1].src} alt={HERO_PHOTOS[1].alt} style={{ width: '100%', height: 220, objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }} />
+              <img className="partner-hero-img-desktop" src={HERO_PHOTOS[2].src} alt={HERO_PHOTOS[2].alt} style={{ width: '100%', height: 220, objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }} />
             </div>
           </div>
 
           {/* 2-Column Split Hero */}
-          <div
-            className="pb-split-hero-partner"
-            style={{
-              maxWidth: 960,
-              margin: '0 auto',
-            }}
-          >
+          <div className="pb-container pb-split-hero-partner">
             {/* Left Copy + Trust Markers */}
             <div className="pb-hero-copy-mobile-center" style={{ paddingTop: 6 }}>
               <h1 style={{
@@ -608,10 +634,10 @@ export default function PartnerPage() {
         {/* ── 4. Hear from our Visvasa Pros (Video Showcase + 2x2 Quotes) ── */}
         <section style={{
           background: '#F4F6F9',
-          padding: 'clamp(44px, 6vw, 68px) 20px',
+          padding: 'clamp(48px, 6vw, 72px) 20px',
           borderTop: '1px solid #EAECEF',
         }}>
-          <div style={{ maxWidth: 720, margin: '0 auto' }}>
+          <div style={{ maxWidth: 840, margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 24 }}>
               <h2 style={{
                 fontSize: 'clamp(1.65rem, 3.2vw, 2.2rem)',
@@ -656,6 +682,7 @@ export default function PartnerPage() {
               <img
                 src={PRO_STORY_MEDIA}
                 alt={pData.partner_stories?.h2 || 'Visvasa Pro story showcase'}
+                loading="lazy"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }}
               />
               <span style={{
@@ -730,9 +757,9 @@ export default function PartnerPage() {
         {/* ── 5. Become a Visvasa Pro in 3 easy steps ────────────────────── */}
         <section style={{
           background: '#FFFFFF',
-          padding: 'clamp(44px, 6vw, 68px) 20px',
+          padding: 'clamp(48px, 6vw, 72px) 0',
         }}>
-          <div style={{ maxWidth: 960, margin: '0 auto' }}>
+          <div className="pb-container">
             <h2 style={{
               fontSize: 'clamp(1.65rem, 3.2vw, 2.2rem)',
               fontWeight: 900,
@@ -793,9 +820,9 @@ export default function PartnerPage() {
         {/* ── 6. 8 ways VisvasaHome supports you (4x2 Bento) ───────────── */}
         <section style={{
           background: '#FFFFFF',
-          padding: 'clamp(28px, 4vw, 48px) 20px clamp(44px, 6vw, 68px)',
+          padding: 'clamp(28px, 4vw, 48px) 0 clamp(48px, 6vw, 72px)',
         }}>
-          <div style={{ maxWidth: 960, margin: '0 auto' }}>
+          <div className="pb-container">
             <h2 style={{
               fontSize: 'clamp(1.65rem, 3.2vw, 2.2rem)',
               fontWeight: 900,
@@ -857,10 +884,10 @@ export default function PartnerPage() {
         {/* ── 7. Workshops every month, from our hubs (2 Stacked Cards) ─── */}
         <section style={{
           background: '#F4F6F9',
-          padding: 'clamp(44px, 6vw, 68px) 20px',
+          padding: 'clamp(48px, 6vw, 72px) 20px',
           borderTop: '1px solid #EAECEF',
         }}>
-          <div style={{ maxWidth: 720, margin: '0 auto' }}>
+          <div style={{ maxWidth: 840, margin: '0 auto' }}>
             <h2 style={{
               fontSize: 'clamp(1.65rem, 3.2vw, 2.2rem)',
               fontWeight: 900,
@@ -902,6 +929,7 @@ export default function PartnerPage() {
                     <img
                       src={item.src}
                       alt={item.alt}
+                      loading="lazy"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
                     <span style={{
@@ -940,19 +968,14 @@ export default function PartnerPage() {
         {founderBlock?.quote && (
           <section style={{
             background: '#FFFFFF',
-            padding: 'clamp(44px, 6vw, 68px) 20px',
+            padding: 'clamp(48px, 6vw, 72px) 0',
           }}>
-            <div
-              className="pb-founder-grid"
-              style={{
-                maxWidth: 960,
-                margin: '0 auto',
-              }}
-            >
+            <div className="pb-container pb-founder-grid">
               <div style={{ borderRadius: 14, overflow: 'hidden', boxShadow: '0 10px 26px rgba(15, 23, 42, 0.1)' }}>
                 <img
                   src={founderKunalImg}
                   alt={founderBlock.attribution || 'Kunal Mittal, Founder, VisvasaHome'}
+                  loading="lazy"
                   style={{ width: '100%', aspectRatio: '5 / 4', objectFit: 'cover', objectPosition: 'center 15%', display: 'block' }}
                 />
               </div>
@@ -999,13 +1022,13 @@ export default function PartnerPage() {
           </section>
         )}
 
-        {/* ── 9. Stacked Grouped FAQs (Exact Screenshot Structure) ──────── */}
+        {/* ── 9. Stacked Grouped FAQs (Matches Site-Wide 768px FAQ Width) ── */}
         {faqGroups.length > 0 && (
           <section style={{
             background: '#FFFFFF',
-            padding: 'clamp(36px, 5vw, 60px) 20px',
+            padding: 'clamp(40px, 5vw, 64px) 20px',
           }}>
-            <div style={{ maxWidth: 560, margin: '0 auto' }}>
+            <div style={{ maxWidth: 768, margin: '0 auto' }}>
               <h2 style={{
                 fontSize: 'clamp(1.65rem, 3.2vw, 2.2rem)',
                 fontWeight: 900,
@@ -1161,9 +1184,9 @@ export default function PartnerPage() {
         {/* ── 11. Bottom Logo Row + 3 Big Trust Stats Cards ─────────────── */}
         <section style={{
           background: '#FFFFFF',
-          padding: 'clamp(28px, 4vw, 44px) 20px clamp(44px, 6vw, 64px)',
+          padding: 'clamp(32px, 4vw, 48px) 0 clamp(48px, 6vw, 68px)',
         }}>
-          <div style={{ maxWidth: 960, margin: '0 auto' }}>
+          <div className="pb-container">
             <div style={{
               display: 'flex',
               alignItems: 'center',
@@ -1232,35 +1255,8 @@ export default function PartnerPage() {
         </section>
       </main>
 
-      {/* ── 12. Preserved VisvasaHome Footer ─────────────────────────────── */}
-      <footer style={{
-        background: '#F5F5F5',
-        color: '#262626',
-        padding: 'clamp(36px, 4vw, 56px) 20px 36px',
-        borderTop: '1px solid #E5E7EB',
-      }}>
-        <div style={{ maxWidth: 960, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-          <Link to="/" aria-label="Visvasahome" style={{ display: 'inline-block', marginBottom: 16 }}>
-            <img src={logoUrl} alt="VisvasaHome" style={{ height: 32, width: 'auto', display: 'block' }} />
-          </Link>
-
-          <p style={{ color: '#666666', marginBottom: 6, fontSize: '0.90rem' }}>
-            {uiText.help}
-          </p>
-          <a
-            href="mailto:partners@visvasahome.com"
-            style={{ color: '#0E1DC7', fontWeight: 700, fontSize: '0.95rem', marginBottom: 24, display: 'inline-block', textDecoration: 'none' }}
-          >
-            partners@visvasahome.com
-          </a>
-
-          <div style={{ width: '100%', borderTop: '1px solid #E5E7EB', paddingTop: 20, color: '#737373', fontSize: '0.84rem', display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '8px 24px' }}>
-            <span>© 2026 VisvasaHome Pvt. Ltd.</span>
-            <Link to={`/policies?countryId=IND&language=${policyLang}&policyType=partner_terms&userType=partner`} style={{ color: '#545454', fontWeight: 500, textDecoration: 'none' }}>{uiText.terms}</Link>
-            <Link to={`/policies?countryId=IND&language=${policyLang}&policyType=privacy_policy&userType=partner`} style={{ color: '#545454', fontWeight: 500, textDecoration: 'none' }}>{uiText.privacy}</Link>
-          </div>
-        </div>
-      </footer>
+      {/* ── 12. Shared Site-Aligned Footer ────────────────────────────── */}
+      <PartnerFooter activeLang={activeLang} email="partners@visvasahome.com" />
 
       {/* ── Interactive Media / Workshop Showcase Modal ──────────────────── */}
       {mediaModal && (

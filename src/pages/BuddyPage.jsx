@@ -74,6 +74,35 @@ export default function BuddyPage() {
   const steps = langData.steps || buddyContentByLang.en.steps;
   const currentSlide = steps[previewStepIdx % steps.length] || steps[0];
 
+  const buddySchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': 'https://www.visvasahome.com/buddy#webpage',
+        url: 'https://www.visvasahome.com/buddy',
+        name: 'Visvasa Buddy Program | Refer Partners & Earn | Visvasa Home',
+        description: 'Join the Visvasa Buddy Program. Refer verified service professionals in Jaipur and earn up to ₹3,000 per referral.',
+        inLanguage: activeLang,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.visvasahome.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Visvasa Buddy Program', item: 'https://www.visvasahome.com/buddy' },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: (langData.faqs || []).map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  };
+
   const openPreview = (mode) => {
     setPreviewStepIdx(0);
     setPreviewMode(mode);
@@ -83,14 +112,16 @@ export default function BuddyPage() {
     <div style={{
       background: '#FFFFFF',
       minHeight: '100vh',
-      color: '#111827',
+      color: 'var(--ink-0)',
       fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
     }}>
       <SEO
         title="Visvasa Buddy Program | Refer Partners & Earn"
-        description="Become a Visvasa Buddy. Earn up to ₹3,000 per referral through the Visvasa Partner app."
+        description="Join the Visvasa Buddy Program. Refer verified service professionals in Jaipur and earn up to ₹3,000 per referral."
         canonical="/buddy"
-        keywords="visvasa buddy, partner referral Jaipur, earn commissions Jaipur"
+        ogImage="/visvasa_partner_hero.png"
+        keywords="visvasa buddy, partner referral Jaipur, refer and earn Jaipur, home service partner referral India"
+        schema={buddySchema}
       />
 
       {/* ── 1 & 2. Header + Language Selector Bar ──────────────────────── */}
@@ -103,37 +134,32 @@ export default function BuddyPage() {
       />
 
       <main>
-        {/* ── 3. Split Hero Section (Exact Screenshot Layout) ────────────── */}
+        {/* ── 3. Split Hero Section (Site-Aligned 1200px Container) ──────── */}
         <section style={{
-          background: '#F7F8FA',
-          padding: 'clamp(40px, 6vw, 68px) 20px',
+          background: 'var(--bg-page)',
+          padding: 'clamp(40px, 6vw, 72px) 0',
+          borderBottom: '1px solid #EAECEF',
         }}>
-          <div
-            className="pb-split-hero-buddy"
-            style={{
-              maxWidth: 960,
-              margin: '0 auto',
-            }}
-          >
+          <div className="pb-container pb-split-hero-buddy">
             {/* Left Copy + Black Pill CTA */}
             <div className="pb-hero-copy-mobile-center" style={{ textAlign: 'left' }}>
               <h1 style={{
-                fontSize: 'clamp(1.9rem, 3.8vw, 2.75rem)',
+                fontSize: 'clamp(2rem, 4vw, 3rem)',
                 fontWeight: 900,
-                color: '#111827',
+                color: 'var(--ink-0)',
                 lineHeight: 1.12,
                 letterSpacing: '-0.025em',
-                marginBottom: 14,
+                marginBottom: 16,
               }}>
                 {langData.heroTitle}
               </h1>
 
               <p style={{
-                fontSize: '0.96rem',
-                color: '#4B5563',
+                fontSize: 'clamp(0.96rem, 1.5vw, 1.06rem)',
+                color: 'var(--ink-4)',
                 lineHeight: 1.6,
-                marginBottom: 24,
-                maxWidth: 420,
+                marginBottom: 26,
+                maxWidth: 480,
               }}>
                 {langData.heroSub}
               </p>
@@ -204,9 +230,9 @@ export default function BuddyPage() {
         {/* ── 4. How to become a Buddy (Pure White Section) ──────────────── */}
         <section style={{
           background: '#FFFFFF',
-          padding: 'clamp(52px, 7vw, 80px) 20px',
+          padding: 'clamp(56px, 7vw, 88px) 0',
         }}>
-          <div style={{ maxWidth: 960, margin: '0 auto' }}>
+          <div className="pb-container">
             {/* Centered Header */}
             <div style={{ textAlign: 'center', maxWidth: 480, margin: '0 auto 36px' }}>
               <h2 style={{
@@ -251,6 +277,7 @@ export default function BuddyPage() {
                 <img
                   src="/media/buddy/walkthrough-thumb.jpg"
                   alt={langData.walkthroughLabel}
+                  loading="lazy"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />
                 <span style={{
@@ -295,6 +322,7 @@ export default function BuddyPage() {
                     <img
                       src={st.img}
                       alt={st.title}
+                      loading="lazy"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
                   </div>
@@ -350,10 +378,11 @@ export default function BuddyPage() {
 
         {/* ── 5. Frequently Asked Questions ──────────────────────────────── */}
         <section style={{
-          background: '#FFFFFF',
-          padding: 'clamp(40px, 6vw, 72px) 24px',
+          background: 'var(--bg-page)',
+          padding: 'clamp(48px, 6vw, 76px) 20px',
+          borderTop: '1px solid var(--border)',
         }}>
-          <div style={{ maxWidth: 580, margin: '0 auto' }}>
+          <div style={{ maxWidth: 768, margin: '0 auto' }}>
             <h2 style={{
               fontSize: 'clamp(2rem, 4vw, 2.75rem)',
               fontWeight: 900,

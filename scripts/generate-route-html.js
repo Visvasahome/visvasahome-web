@@ -168,20 +168,24 @@ const coreRoutes = [
     path: '/partner',
     canonical: '/partner',
     hasDir: true,
+    ogImage: '/visvasa_partner_hero.png',
     title: 'Join as Service Partner | Visvasa Home',
-    description: 'Earn up to ₹55,000/month as a verified Visvasa Home partner in Jaipur. Weekly payouts, flexible hours, accident cover, and guaranteed bookings.'
+    description: 'Earn up to ₹55,000/month as a verified Visvasa Home partner in Jaipur. Free 3-day training, health insurance, weekly/monthly payouts, and flexible shifts.'
   },
   {
     path: '/buddy',
     canonical: '/buddy',
+    hasDir: true,
+    ogImage: '/visvasa_partner_hero.png',
     title: 'Visvasa Buddy Program | Refer Partners & Earn',
-    description: 'Join the Visvasa Buddy Program. Onboard and refer verified service professionals in Jaipur and earn recurring commissions and incentives.'
+    description: 'Join the Visvasa Buddy Program. Refer verified service professionals in Jaipur and earn up to ₹3,000 per referral.'
   },
   {
     path: '/partner/buddy',
     canonical: '/buddy',
+    ogImage: '/visvasa_partner_hero.png',
     title: 'Visvasa Buddy Program | Refer Partners & Earn',
-    description: 'Join the Visvasa Buddy Program. Onboard and refer verified service professionals in Jaipur and earn recurring commissions and incentives.'
+    description: 'Join the Visvasa Buddy Program. Refer verified service professionals in Jaipur and earn up to ₹3,000 per referral.'
   },
   {
     path: '/policies',
