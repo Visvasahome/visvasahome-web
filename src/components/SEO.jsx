@@ -18,7 +18,7 @@ export default function SEO({
   const location = useLocation();
 
   useEffect(() => {
-    const siteTitle = 'Visvasa Home';
+    const siteTitle = 'Visvasahome';
     const defaultDesc = 'Book background-verified home cleaning, kitchen prep, dusting & mopping, bathroom cleaning, and hourly domestic assistance in Jaipur in 15 minutes.';
     const baseUrl = 'https://www.visvasahome.com';
 
@@ -33,10 +33,10 @@ export default function SEO({
     const fullCanonicalUrl = rawCanonicalPath.startsWith('http')
       ? (rawCanonicalPath.endsWith('.com/') ? rawCanonicalPath : rawCanonicalPath.replace(/\/+$/, ''))
       : (() => {
-          const withLeadingSlash = rawCanonicalPath.startsWith('/') ? rawCanonicalPath : `/${rawCanonicalPath}`;
-          const normalized = withLeadingSlash.length > 1 ? withLeadingSlash.replace(/\/+$/, '') : '/';
-          return `${baseUrl}${normalized}`;
-        })();
+        const withLeadingSlash = rawCanonicalPath.startsWith('/') ? rawCanonicalPath : `/${rawCanonicalPath}`;
+        const normalized = withLeadingSlash.length > 1 ? withLeadingSlash.replace(/\/+$/, '') : '/';
+        return `${baseUrl}${normalized}`;
+      })();
 
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
@@ -96,19 +96,23 @@ export default function SEO({
       setMeta('name', 'twitter:image', fullImg);
     }
 
-    // 4. Inject Dynamic JSON-LD Structured Data Schema (if provided)
-    let scriptTag = null;
-    if (schema) {
-      scriptTag = document.createElement('script');
+    // 4. Inject Dynamic JSON-LD Structured Data Schema(s) (if provided)
+    const scriptTags = [];
+    const schemaList = Array.isArray(schema) ? schema.filter(Boolean) : (schema ? [schema] : []);
+    for (const schemaItem of schemaList) {
+      const scriptTag = document.createElement('script');
       scriptTag.type = 'application/ld+json';
       scriptTag.setAttribute('data-dynamic-seo-schema', 'true');
-      scriptTag.text = JSON.stringify(schema);
+      scriptTag.text = JSON.stringify(schemaItem);
       document.head.appendChild(scriptTag);
+      scriptTags.push(scriptTag);
     }
 
     return () => {
-      if (scriptTag && scriptTag.parentNode) {
-        scriptTag.parentNode.removeChild(scriptTag);
+      for (const tag of scriptTags) {
+        if (tag.parentNode) {
+          tag.parentNode.removeChild(tag);
+        }
       }
     };
   }, [title, description, canonical, ogImage, keywords, schema, noindex, location.pathname]);

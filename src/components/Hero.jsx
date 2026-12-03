@@ -82,15 +82,15 @@ export default function Hero() {
           {/* Headline */}
           <h1
             style={{
-              fontSize: 'clamp(2rem, 5.5vw, 4.3rem)',
+              fontSize: 'clamp(1.9rem, 4.2vw, 3.25rem)',
               fontWeight: 900,
               color: '#1B212C',
-              lineHeight: 1.08,
-              letterSpacing: '-0.035em',
+              lineHeight: 1.12,
+              letterSpacing: '-0.03em',
               marginBottom: '16px',
             }}
           >
-            Trusted house help<br />in minutes!
+            Trusted Home Services &amp; Construction Professionals in Jaipur
           </h1>
 
           {/* Subtitle */}
@@ -99,11 +99,11 @@ export default function Hero() {
               fontSize: 'clamp(1rem, 1.8vw, 1.15rem)',
               color: '#5E6879',
               lineHeight: 1.55,
-              maxWidth: '480px',
+              maxWidth: '540px',
               marginBottom: '18px',
             }}
           >
-            Your home, professionally cleaned - exactly when you need it.
+            Connect with verified electricians, plumbers, carpenters, AC repair technicians, cleaners, and construction professionals in Jaipur through one platform.
           </p>
 
           {/* Request Link */}
@@ -274,7 +274,7 @@ export default function Hero() {
         >
           <img
             src="/visvasa_partner_hero.png"
-            alt="Visvasahome Verified Partner"
+            alt="VisvasaHome verified home services professional in Jaipur"
             style={{
               maxHeight: '540px',
               width: 'auto',

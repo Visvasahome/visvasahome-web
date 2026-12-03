@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ALL_SERVICES_FLAT } from '../src/data/servicesData.js';
 import { SERVICE_SLUG_ALIASES, getServiceImage } from '../src/data/serviceImages.js';
+import { getServiceSeoProfile } from '../src/data/serviceSeoSpecs.js';
 
 const BASE_URL = 'https://www.visvasahome.com';
 const DIST_DIR = path.resolve('dist');
@@ -39,22 +40,22 @@ function buildHtml(template, { title, description, canonical, ogImage, noindex =
 
   return template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapedTitle}</title>`)
-    .replace(/<meta name="title" content="[^"]*"\s*\/>/, `<meta name="title" content="${escapedTitle}" />`)
-    .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapedDesc}" />`)
-    .replace(/<meta name="robots" content="[^"]*"\s*\/>/, `<meta name="robots" content="${robotsValue}" />`)
-    .replace(/<meta name="googlebot" content="[^"]*"\s*\/>/, `<meta name="googlebot" content="${googlebotValue}" />`)
-    .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${escapeHtml(canonicalHref)}" />`)
-    .replace(/<link rel="alternate" hreflang="en-IN" href="[^"]*"\s*\/>/, `<link rel="alternate" hreflang="en-IN" href="${escapeHtml(canonicalHref)}" />`)
-    .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*"\s*\/>/, `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalHref)}" />`)
+    .replace(/<meta\s+name="title"\s+content="[^"]*"\s*\/>/, `<meta name="title" content="${escapedTitle}" />`)
+    .replace(/<meta\s+name="description"[\s\S]*?content="[^"]*"\s*\/>/, `<meta name="description" content="${escapedDesc}" />`)
+    .replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/>/, `<meta name="robots" content="${robotsValue}" />`)
+    .replace(/<meta\s+name="googlebot"\s+content="[^"]*"\s*\/>/, `<meta name="googlebot" content="${googlebotValue}" />`)
+    .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/, `<link rel="canonical" href="${escapeHtml(canonicalHref)}" />`)
+    .replace(/<link\s+rel="alternate"\s+hreflang="en-IN"\s+href="[^"]*"\s*\/>/, `<link rel="alternate" hreflang="en-IN" href="${escapeHtml(canonicalHref)}" />`)
+    .replace(/<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/>/, `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalHref)}" />`)
     .replace(/\s*<!-- 2\. WebSite Schema with Sitelinks SearchBox -->[\s\S]*?<\/script>/, '')
-    .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${escapeHtml(fullUrl)}" />`)
-    .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapedTitle}" />`)
-    .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapedDesc}" />`)
-    .replace(/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${escapeHtml(fullImg)}" />`)
-    .replace(/<meta name="twitter:url" content="[^"]*"\s*\/>/, `<meta name="twitter:url" content="${escapeHtml(fullUrl)}" />`)
-    .replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapedTitle}" />`)
-    .replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapedDesc}" />`)
-    .replace(/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${escapeHtml(fullImg)}" />`);
+    .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url" content="${escapeHtml(fullUrl)}" />`)
+    .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapedTitle}" />`)
+    .replace(/<meta\s+property="og:description"[\s\S]*?content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapedDesc}" />`)
+    .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/, `<meta property="og:image" content="${escapeHtml(fullImg)}" />`)
+    .replace(/<meta\s+name="twitter:url"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:url" content="${escapeHtml(fullUrl)}" />`)
+    .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapedTitle}" />`)
+    .replace(/<meta\s+name="twitter:description"[\s\S]*?content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapedDesc}" />`)
+    .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${escapeHtml(fullImg)}" />`);
 }
 
 function writeHtmlFile(relPath, html) {
@@ -68,114 +69,132 @@ const coreRoutes = [
     path: '/services',
     canonical: '/services',
     hasDir: true,
-    title: 'All Home Services & Upfront Pricing | Visvasa Home',
-    description: 'Browse 100+ verified home services in Jaipur: home cleaning, bathroom cleaning, kitchen prep, maid help, AC servicing, plumbing, and electrical works.'
+    title: 'Home Services in Jaipur | Electrician, Plumber, AC Repair & Cleaning - VisvasaHome',
+    description: 'Explore verified home services in Jaipur on VisvasaHome: electricians, plumbers, carpenters, AC repair, bathroom and home cleaning, painting, and hourly maintenance.'
   },
   {
     path: '/cities',
     canonical: '/cities',
-    title: 'Service Areas & Localities in Jaipur | Visvasa Home',
-    description: '15-minute home service availability across Jaipur: Vaishali Nagar, Mansarovar, Malviya Nagar, C-Scheme, Raja Park, Jagatpura, Bani Park, and Tonk Road.'
+    title: 'Home Services in Jaipur Areas | Vaishali Nagar, Mansarovar, Jagatpura, Malviya Nagar - VisvasaHome',
+    description: 'Explore VisvasaHome service coverage across Jaipur, including Vaishali Nagar, Mansarovar, Jagatpura, Malviya Nagar, C-Scheme, Raja Park, and surrounding areas.'
   },
   {
     path: '/frequently-asked-questions',
     canonical: '/frequently-asked-questions',
-    title: 'Frequently Asked Questions (FAQ) | Visvasa Home',
+    title: 'Frequently Asked Questions (FAQ) | Visvasahome',
     description: 'Get instant answers about VisvasaHome 15-minute home services, police background verification, upfront pricing, rescheduling, and support in Jaipur.'
   },
   {
     path: '/support',
     canonical: '/support',
-    title: 'Customer Support & Help Center | Visvasa Home',
-    description: '24x7 customer support, booking inquiries, grievance redressal, and safety assistance for Visvasa Home users in Jaipur.'
+    title: 'Customer Support & Help Center | Visvasahome',
+    description: '24x7 customer support, booking inquiries, grievance redressal, and safety assistance for Visvasahome users in Jaipur.'
   },
   {
     path: '/blog',
     canonical: '/blog',
     hasDir: true,
-    title: 'Home Care Blog & Maintenance Guides | Visvasa Home',
-    description: 'Expert cleaning tips, seasonal home maintenance, electrical safety, and urban living advice for Jaipur households.'
+    title: 'Home Care Blog & Jaipur Maintenance Guides | VisvasaHome',
+    description: 'Expert electrician, plumbing, AC care, cleaning, and home maintenance guides for Jaipur households from VisvasaHome.'
   },
   {
     path: '/blog/1',
     canonical: '/blog/1',
-    title: 'VisvasaHome: Our Journey in the Pink City | Visvasa Home Blog',
+    title: 'VisvasaHome: Our Journey in the Pink City | VisvasaHome Blog',
     description: 'How we started building the most reliable home services platform in Jaipur, and our vision for the future of local services in India.'
   },
   {
     path: '/blog/2',
     canonical: '/blog/2',
-    title: '5 Tips for Maintaining Your AC During Summer | Visvasa Home Blog',
+    title: '5 Tips for Maintaining Your AC During Summer | VisvasaHome Blog',
     description: 'Keep your cooling systems running efficiently with these simple, expert-approved maintenance tips before the intense summer hits.'
   },
   {
     path: '/blog/3',
     canonical: '/blog/3',
-    title: 'Why We Background Check Every Professional | Visvasa Home Blog',
+    title: 'Why We Background Check Every Professional | VisvasaHome Blog',
     description: 'Trust is the foundation of VisvasaHome. Learn about our rigorous multi-step verification process for every service partner we onboard.'
   },
   {
     path: '/blog/4',
     canonical: '/blog/4',
-    title: 'Monsoon Home Prep: Preventing Dampness, Pests & Leaks | Visvasa Home Blog',
+    title: 'Monsoon Home Prep: Preventing Dampness, Pests & Leaks | VisvasaHome Blog',
     description: 'A practical Jaipur homeowner checklist for clearing balcony drains, sealing seepage points, and keeping pests out during monsoon rains.'
   },
   {
     path: '/blog/5',
     canonical: '/blog/5',
-    title: 'How Hourly Bookings Save Time for Busy Households | Visvasa Home Blog',
+    title: 'How Hourly Bookings Save Time for Busy Households | VisvasaHome Blog',
     description: 'Why stacking dusting, utensils, laundry folding, and kitchen prep into a single 60-minute booking beats juggling multiple schedules.'
+  },
+  {
+    path: '/blog/6',
+    canonical: '/blog/6',
+    title: 'How to Choose a Reliable Electrician in Jaipur | VisvasaHome Blog',
+    description: 'Safety checks, transparent scope, and what to look for before hiring an electrician for switchboards, MCB repairs, or appliance wiring in Jaipur.'
+  },
+  {
+    path: '/blog/7',
+    canonical: '/blog/7',
+    title: '7 Signs Your Home Needs Professional Plumbing Repairs | VisvasaHome Blog',
+    description: 'From slow bathroom drains to damp wall patches and dripping mixers, spot plumbing faults early before water damage escalates.'
+  },
+  {
+    path: '/blog/8',
+    canonical: '/blog/8',
+    title: 'AC Servicing vs AC Repair: What Does Your Home Need? | VisvasaHome Blog',
+    description: 'Understand the difference between routine AC filter/coil servicing and targeted AC repair for cooling loss or indoor water leaks.'
   },
   {
     path: '/about',
     canonical: '/about',
-    title: 'About VisvasaHome Technologies Private Limited | Corporate Hub Jaipur',
-    description: 'Official corporate identity, leadership, registration, safety ethics, and company details of VisvasaHome Technologies Private Limited.'
+    title: 'About VisvasaHome | Trusted Home Services & Construction Platform in Jaipur',
+    description: 'Learn about VisvasaHome Technologies Private Limited (CIN: U49219RJ2026PTC118954) — a Jaipur-based home services and construction platform for electricians, plumbers, carpenters, AC repair, cleaning, and renovation.'
   },
   {
     path: '/official',
     canonical: '/about',
-    title: 'About VisvasaHome Technologies Private Limited | Corporate Hub Jaipur',
-    description: 'Official corporate identity, leadership, registration, safety ethics, and company details of VisvasaHome Technologies Private Limited.'
+    title: 'About VisvasaHome | Trusted Home Services & Construction Platform in Jaipur',
+    description: 'Learn about VisvasaHome Technologies Private Limited (CIN: U49219RJ2026PTC118954) — a Jaipur-based home services and construction platform for electricians, plumbers, carpenters, AC repair, cleaning, and renovation.'
   },
   {
     path: '/founder',
     canonical: '/founder',
-    title: 'Founder Message | Visvasa Home',
-    description: 'A note from Kunal, Founder of Visvasa Home, on modernizing domestic help and building dignity, trust, and transparency for home services.'
+    title: 'Founder Message | Visvasahome',
+    description: 'A note from Kunal, Founder of Visvasahome, on modernizing domestic help and building dignity, trust, and transparency for home services.'
   },
   {
     path: '/careers',
     canonical: '/careers',
     hasDir: true,
-    title: 'Careers & Developer Roles | Join the Visvasa Home Team in Jaipur',
-    description: 'We are hiring Android Developers, Full Stack Developers, Database Engineers, UI/UX Designers, and Operations Associates at Visvasa Home in Jaipur.'
+    title: 'Careers & Developer Roles | Join the Visvasahome Team in Jaipur',
+    description: 'We are hiring Android Developers, Full Stack Developers, Database Engineers, UI/UX Designers, and Operations Associates at Visvasahome in Jaipur.'
   },
   {
     path: '/jobs',
     canonical: '/careers',
-    title: 'Careers & Developer Roles | Join the Visvasa Home Team in Jaipur',
-    description: 'We are hiring Android Developers, Full Stack Developers, Database Engineers, UI/UX Designers, and Operations Associates at Visvasa Home in Jaipur.'
+    title: 'Careers & Developer Roles | Join the Visvasahome Team in Jaipur',
+    description: 'We are hiring Android Developers, Full Stack Developers, Database Engineers, UI/UX Designers, and Operations Associates at Visvasahome in Jaipur.'
   },
   {
     path: '/internships',
     canonical: '/careers',
-    title: 'Careers & Developer Roles | Join the Visvasa Home Team in Jaipur',
-    description: 'We are hiring Android Developers, Full Stack Developers, Database Engineers, UI/UX Designers, and Operations Associates at Visvasa Home in Jaipur.'
+    title: 'Careers & Developer Roles | Join the Visvasahome Team in Jaipur',
+    description: 'We are hiring Android Developers, Full Stack Developers, Database Engineers, UI/UX Designers, and Operations Associates at Visvasahome in Jaipur.'
   },
   {
     path: '/careers/apply',
     canonical: '/careers',
-    title: 'Careers & Developer Roles | Join the Visvasa Home Team in Jaipur',
-    description: 'We are hiring Android Developers, Full Stack Developers, Database Engineers, UI/UX Designers, and Operations Associates at Visvasa Home in Jaipur.'
+    title: 'Careers & Developer Roles | Join the Visvasahome Team in Jaipur',
+    description: 'We are hiring Android Developers, Full Stack Developers, Database Engineers, UI/UX Designers, and Operations Associates at Visvasahome in Jaipur.'
   },
   {
     path: '/partner',
     canonical: '/partner',
     hasDir: true,
     ogImage: '/visvasa_partner_hero.png',
-    title: 'Join as Service Partner | Visvasa Home',
-    description: 'Earn up to ₹55,000/month as a verified Visvasa Home partner in Jaipur. Free 3-day training, health insurance, weekly/monthly payouts, and flexible shifts.'
+    title: 'Join as Service Partner | Visvasahome',
+    description: 'Earn up to ₹55,000/month as a verified Visvasahome partner in Jaipur. Free 3-day training, health insurance, weekly/monthly payouts, and flexible shifts.'
   },
   {
     path: '/buddy',
@@ -195,74 +214,74 @@ const coreRoutes = [
   {
     path: '/policies',
     canonical: '/policies',
-    title: 'Customer Terms and Conditions | Visvasa Home',
+    title: 'Customer Terms and Conditions | Visvasahome',
     description: 'Official Customer Terms and Conditions, Privacy Policy, and legal governance for VisvasaHome Technologies Private Limited in India.'
   },
   {
     path: '/terms',
     canonical: '/terms',
-    title: 'Customer Terms and Conditions | Visvasa Home',
+    title: 'Customer Terms and Conditions | Visvasahome',
     description: 'Official Customer Terms and Conditions for VisvasaHome Technologies Private Limited in India.'
   },
   {
     path: '/terms-and-conditions',
     canonical: '/terms-and-conditions',
-    title: 'Customer Terms and Conditions | Visvasa Home',
+    title: 'Customer Terms and Conditions | Visvasahome',
     description: 'Official Customer Terms and Conditions for VisvasaHome Technologies Private Limited in India.'
   },
   {
     path: '/terms-of-use',
     canonical: '/terms-of-use',
-    title: 'Customer Terms and Conditions | Visvasa Home',
+    title: 'Customer Terms and Conditions | Visvasahome',
     description: 'Official Customer Terms of Use for VisvasaHome Technologies Private Limited in India.'
   },
   {
     path: '/privacy',
     canonical: '/privacy',
-    title: 'Customer Privacy Policy | Visvasa Home',
+    title: 'Customer Privacy Policy | Visvasahome',
     description: 'Official Privacy Policy for VisvasaHome Technologies Private Limited in India.'
   },
   {
     path: '/privacy-policy',
     canonical: '/privacy-policy',
-    title: 'Customer Privacy Policy | Visvasa Home',
+    title: 'Customer Privacy Policy | Visvasahome',
     description: 'Official Privacy Policy for VisvasaHome Technologies Private Limited in India.'
   },
   {
     path: '/cancellation',
     canonical: '/cancellation',
-    title: 'Cancellation & Refund Policy | Visvasa Home',
+    title: 'Cancellation & Refund Policy | Visvasahome',
     description: 'Official Cancellation & Refund Policy for VisvasaHome Technologies Private Limited in India.'
   },
   {
     path: '/cancellation-policy',
     canonical: '/cancellation-policy',
-    title: 'Cancellation & Refund Policy | Visvasa Home',
+    title: 'Cancellation & Refund Policy | Visvasahome',
     description: 'Official Cancellation & Refund Policy for VisvasaHome Technologies Private Limited in India.'
   },
   {
     path: '/safety',
     canonical: '/safety',
-    title: 'Safety Guidelines | Visvasa Home',
+    title: 'Safety Guidelines | Visvasahome',
     description: 'Official Safety Guidelines and background verification standards for VisvasaHome Technologies Private Limited in India.'
   },
   {
     path: '/safety-guidelines',
     canonical: '/safety-guidelines',
-    title: 'Safety Guidelines | Visvasa Home',
+    title: 'Safety Guidelines | Visvasahome',
     description: 'Official Safety Guidelines and background verification standards for VisvasaHome Technologies Private Limited in India.'
   },
   {
     path: '/photo-credits',
     canonical: '/photo-credits',
-    title: 'Photo & Media Credits | Visvasa Home',
+    title: 'Photo & Media Credits | Visvasahome',
     description: 'Official Photo & Media Credits for VisvasaHome Technologies Private Limited.'
   },
   {
     path: '/delete-account',
     canonical: '/delete-account',
     noindex: true,
-    title: 'Delete Your Account | Visvasa Home',
+    title: 'Delete Your Account | Visvasahome',
     description: 'Submit a permanent account and personal data deletion request for VisvasaHome.'
   }
 ];
@@ -285,9 +304,10 @@ for (const svc of ALL_SERVICES_FLAT) {
   if (seenServices.has(svc.id)) continue;
   seenServices.add(svc.id);
   const img = getServiceImage(svc);
+  const seoProfile = getServiceSeoProfile(svc.id, svc);
   const html = buildHtml(templateHtml, {
-    title: `${svc.name} in Jaipur | Under 15 Min Arrival | Visvasa Home`,
-    description: `Book verified ${svc.name} in Jaipur starting at ₹${svc.price || 299}. 15-minute doorstep arrival, background-checked pros, transparent pricing.`,
+    title: seoProfile.title,
+    description: seoProfile.description,
     canonical: `/services/${svc.id}`,
     ogImage: img
   });
@@ -300,9 +320,10 @@ for (const [alias, targetId] of Object.entries(SERVICE_SLUG_ALIASES)) {
   if (seenServices.has(alias)) continue;
   const targetSvc = ALL_SERVICES_FLAT.find((s) => s.id === targetId) || { id: targetId, name: 'Home Service', price: 299 };
   const img = getServiceImage(targetSvc);
+  const seoProfile = getServiceSeoProfile(targetId, targetSvc);
   const html = buildHtml(templateHtml, {
-    title: `${targetSvc.name} in Jaipur | Under 15 Min Arrival | Visvasa Home`,
-    description: `Book verified ${targetSvc.name} in Jaipur starting at ₹${targetSvc.price || 299}. 15-minute doorstep arrival, background-checked pros, transparent pricing.`,
+    title: seoProfile.title,
+    description: seoProfile.description,
     canonical: `/services/${targetId}`,
     ogImage: img
   });

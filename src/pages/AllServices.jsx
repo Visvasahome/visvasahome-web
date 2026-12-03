@@ -174,6 +174,19 @@ export default function AllServices() {
   });
   const [selectedSubId, setSelectedSubId] = useState(null);
   const [flatServices, setFlatServices] = useState(ALL_SERVICES_FLAT);
+  const currentQueryString = searchParams.toString();
+  const [prevQueryString, setPrevQueryString] = useState(currentQueryString);
+
+  if (currentQueryString !== prevQueryString) {
+    setPrevQueryString(currentQueryString);
+    const cat = searchParams.get('category');
+    const q = searchParams.get('q');
+    setSelectedCatId(cat && CATALOG.some(c => c.id === cat) ? cat : null);
+    setSelectedSubId(null);
+    if (typeof q === 'string') {
+      setSearchTerm(q);
+    }
+  }
 
   useEffect(() => {
     if (!import.meta.env.VITE_API_URL) return;
@@ -226,8 +239,8 @@ export default function AllServices() {
   const displayedServices = activeSub
     ? activeSub.services.map(s => ({ ...s, categoryAccent: '#0E1DC7' }))
     : activeCat
-    ? activeCat.subCategories.flatMap(sub => sub.services.map(s => ({ ...s, categoryAccent: '#0E1DC7' })))
-    : [];
+      ? activeCat.subCategories.flatMap(sub => sub.services.map(s => ({ ...s, categoryAccent: '#0E1DC7' })))
+      : [];
 
   // Trending services for main page
   const trendingServices = useMemo(() => {
@@ -251,13 +264,32 @@ export default function AllServices() {
     'Utensils', 'Cockroach Gel', 'Tap Repair', 'Hourly Help'
   ];
 
+  const servicesHubSchema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Home Services in Jaipur | VisvasaHome',
+      url: 'https://www.visvasahome.com/services',
+      description: 'Browse verified home services in Jaipur including electricians, plumbers, carpenters, AC repair, home cleaning, painting, and recurring home maintenance.'
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.visvasahome.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Home Services in Jaipur', item: 'https://www.visvasahome.com/services' }
+      ]
+    }
+  ];
+
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-page)', color: 'var(--ink-0)' }}>
       <SEO
-        title="All Home Services & Upfront Pricing | Visvasa Home"
-        description="Browse 100+ verified home services in Jaipur: home cleaning, bathroom cleaning, kitchen prep, maid help, AC servicing, plumbing, and electrical works."
+        title="Home Services in Jaipur | Electrician, Plumber, AC Repair & Cleaning - VisvasaHome"
+        description="Explore verified home services in Jaipur on VisvasaHome: electricians, plumbers, carpenters, AC repair, bathroom and home cleaning, painting, and hourly maintenance."
         canonical="/services"
-        keywords="home services list, cleaning services Jaipur, plumber Jaipur, electrician Jaipur, AC repair Jaipur, kitchen helper Jaipur"
+        keywords="home services in Jaipur, electrician in Jaipur, plumber in Jaipur, AC repair in Jaipur, carpenter in Jaipur, home cleaning services Jaipur"
+        schema={servicesHubSchema}
       />
 
       {/* ─── 1. Clean Luminous Hero Banner ─────────────────────────────────── */}
@@ -269,7 +301,7 @@ export default function AllServices() {
         position: 'relative',
       }}>
         <div style={{ maxWidth: 840, margin: '0 auto' }}>
-          
+
           {/* Trust Tag */}
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,

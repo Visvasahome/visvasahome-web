@@ -36,15 +36,25 @@ const upcomingCities = [
 ];
 
 export default function CitiesPage() {
+  const citiesSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.visvasahome.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Jaipur Service Areas', item: 'https://www.visvasahome.com/cities' }
+    ]
+  };
+
   return (
     <div className="page-container" style={{ padding: 'clamp(36px, 6vw, 64px) clamp(16px, 4vw, 24px) 80px', maxWidth: '1000px', margin: '0 auto', minHeight: '80vh' }}>
       <SEO
-        title="Service Areas & Localities in Jaipur | Visvasa Home"
-        description="15-minute home service availability across Jaipur: Vaishali Nagar, Mansarovar, Malviya Nagar, C-Scheme, Raja Park, Jagatpura, and all residential zones."
+        title="Home Services in Jaipur Areas | Vaishali Nagar, Mansarovar, Jagatpura, Malviya Nagar - VisvasaHome"
+        description="Explore VisvasaHome service coverage across Jaipur, including Vaishali Nagar, Mansarovar, Jagatpura, Malviya Nagar, C-Scheme, Raja Park, and surrounding areas."
         canonical="/cities"
-        keywords="home service Jaipur areas, maid service Vaishali Nagar, house cleaning Mansarovar, deep cleaning Malviya Nagar, Raja Park, C-Scheme"
+        keywords="home services Vaishali Nagar, home services Mansarovar, home services Jagatpura, home services Malviya Nagar, home services C-Scheme Jaipur"
+        schema={citiesSchema}
       />
-      
+
       {/* Header */}
       <div style={{ textAlign: 'center', marginBottom: 'clamp(32px, 5vw, 56px)' }}>
         <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--primary)', letterSpacing: '0.12em', textTransform: 'uppercase', display: 'inline-block', marginBottom: '12px' }}>
@@ -59,13 +69,13 @@ export default function CitiesPage() {
       </div>
 
       {/* Main Active City Showcase */}
-      <div style={{ 
-        background: 'var(--surface)', 
-        borderRadius: '24px', 
-        border: '1.5px solid #BFDBFE', 
-        padding: 'clamp(20px, 4vw, 36px)', 
-        boxShadow: 'var(--shadow-md)', 
-        marginBottom: '48px' 
+      <div style={{
+        background: 'var(--surface)',
+        borderRadius: '24px',
+        border: '1.5px solid #BFDBFE',
+        padding: 'clamp(20px, 4vw, 36px)',
+        boxShadow: 'var(--shadow-md)',
+        marginBottom: '48px'
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '28px', borderBottom: '1px solid var(--border)', paddingBottom: '20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
@@ -131,13 +141,79 @@ export default function CitiesPage() {
         </div>
       </div>
 
+      {/* Locality Service Links & Area FAQs */}
+      <div style={{
+        background: 'var(--surface)',
+        borderRadius: '24px',
+        border: '1px solid var(--border)',
+        padding: 'clamp(22px, 4vw, 32px)',
+        marginBottom: '48px'
+      }}>
+        <h2 style={{ fontSize: 'clamp(1.35rem, 2.8vw, 1.75rem)', fontWeight: 900, color: 'var(--ink-0)', marginBottom: '10px' }}>
+          Services Available Across Jaipur Neighborhoods
+        </h2>
+        <p style={{ fontSize: '0.94rem', color: 'var(--ink-3)', lineHeight: 1.6, marginBottom: '18px' }}>
+          Homeowners and tenants in Vaishali Nagar, Mansarovar, Jagatpura, Malviya Nagar, and C-Scheme can book the following home services directly:
+        </p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '26px' }}>
+          {[
+            { label: 'Electrician in Jaipur', to: '/services/switch-socket-repair' },
+            { label: 'Plumber in Jaipur', to: '/services/pipe-leak-repair' },
+            { label: 'AC Repair in Jaipur', to: '/services/ac-basic-service' },
+            { label: 'Carpenter in Jaipur', to: '/services/door-repair' },
+            { label: 'Home Cleaning Jaipur', to: '/services/1bhk-deep-clean' },
+            { label: 'Bathroom Cleaning', to: '/services/bathroom-basic' },
+            { label: 'Browse All Services', to: '/services' }
+          ].map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              style={{
+                padding: '8px 14px',
+                borderRadius: '999px',
+                border: '1px solid #C7D2FE',
+                background: '#EEF0FF',
+                color: 'var(--primary-dark)',
+                fontWeight: 700,
+                fontSize: '0.86rem',
+                textDecoration: 'none'
+              }}
+            >
+              {item.label} →
+            </Link>
+          ))}
+        </div>
+
+        <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--ink-0)', marginBottom: '12px' }}>
+          Jaipur Coverage FAQs
+        </h3>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '14px' }}>
+          <div style={{ background: 'var(--bg-page)', borderRadius: '14px', padding: '16px', border: '1px solid var(--border)' }}>
+            <strong style={{ display: 'block', color: 'var(--ink-0)', fontSize: '0.94rem', marginBottom: '6px' }}>
+              Are electricians, plumbers, and AC technicians available in Vaishali Nagar, Mansarovar &amp; Jagatpura?
+            </strong>
+            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-3)', lineHeight: 1.55 }}>
+              Yes, VisvasaHome covers West, South, East, Central, and North Jaipur zones including Vaishali Nagar, Mansarovar, Jagatpura, Malviya Nagar, and C-Scheme.
+            </p>
+          </div>
+          <div style={{ background: 'var(--bg-page)', borderRadius: '14px', padding: '16px', border: '1px solid var(--border)' }}>
+            <strong style={{ display: 'block', color: 'var(--ink-0)', fontSize: '0.94rem', marginBottom: '6px' }}>
+              How do I book a local service in my Jaipur society?
+            </strong>
+            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-3)', lineHeight: 1.55 }}>
+              Browse any service page for scope and pricing details, call our Jaipur helpline at +91 90575 67160, or book through the VisvasaHome mobile app.
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Locality Request Banner */}
-      <div style={{ 
-        background: 'linear-gradient(135deg, var(--ink-0) 0%, var(--primary-dark) 100%)', 
-        borderRadius: '24px', 
-        padding: 'clamp(32px, 5vw, 48px) clamp(16px, 4vw, 32px)', 
-        color: 'white', 
-        textAlign: 'center' 
+      <div style={{
+        background: 'linear-gradient(135deg, var(--ink-0) 0%, var(--primary-dark) 100%)',
+        borderRadius: '24px',
+        padding: 'clamp(32px, 5vw, 48px) clamp(16px, 4vw, 32px)',
+        color: 'white',
+        textAlign: 'center'
       }}>
         <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: 800, marginBottom: '12px' }}>
           Want VisvasaHome in your society or city?

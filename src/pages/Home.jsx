@@ -4,6 +4,7 @@ import Hero from '../components/Hero.jsx';
 import FeaturedIn from '../components/FeaturedIn.jsx';
 import Features from '../components/Features.jsx';
 import Services from '../components/Services.jsx';
+import HomeSeoGeoSection from '../components/HomeSeoGeoSection.jsx';
 import HowItWorks from '../components/HowItWorks.jsx';
 import Testimonials from '../components/Testimonials.jsx';
 import FAQ from '../components/FAQ.jsx';
@@ -13,15 +14,16 @@ export default function Home() {
   return (
     <main>
       <SEO
-        title="Visvasa Home | On-Demand Home Services & Verified House Help in Jaipur"
-        description="Book background-verified home cleaning, kitchen prep, dusting & mopping, bathroom cleaning, and hourly domestic assistance in Jaipur in 15 minutes. 100% trusted professionals, upfront pricing."
+        title="VisvasaHome | Trusted Home Services & Construction in Jaipur"
+        description="Find trusted home services in Jaipur with VisvasaHome. Book electricians, plumbers, carpenters, AC repair, cleaning and skilled construction professionals for your home."
         canonical="/"
-        keywords="Visvasa Home, home services Jaipur, house cleaning Jaipur, maid service Jaipur, deep cleaning Jaipur, instant house help, Vaishali Nagar, Mansarovar, Malviya Nagar"
+        keywords="home services in Jaipur, home maintenance services Jaipur, electrician in Jaipur, plumber in Jaipur, AC repair in Jaipur, carpenter in Jaipur, home cleaning services Jaipur, home construction contractors Jaipur, Vaishali Nagar, Mansarovar, Malviya Nagar"
       />
       <Hero />
       <FeaturedIn />
       <Features />
       <Services />
+      <HomeSeoGeoSection />
       <HowItWorks />
       <Testimonials />
       <FAQ />
