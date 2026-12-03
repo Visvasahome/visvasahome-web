@@ -79,13 +79,13 @@ export default function SupportPage() {
                 </div>
               </div>
               <p style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--ink-4)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '12px' }}>
-                Direct Helpline (Jaipur HQ)
+                Direct Helpline (Jaipur Hub)
               </p>
               <p style={{ color: 'var(--primary)', fontWeight: 900, fontSize: '1.3rem', margin: '0 0 10px 0' }}>
-                +91 9057567160
+                +91 90575 67160
               </p>
-              <p style={{ color: 'var(--ink-4)', fontSize: '0.88rem', margin: 0, lineHeight: 1.5 }}>
-                117 Shiv Vihar E, Gandhi Path Road, Lalarpura, Jaipur · @visvasahome.in
+              <p style={{ color: 'var(--ink-4)', fontSize: '0.92rem', margin: 0, lineHeight: 1.5 }}>
+                Tap to call immediately for instant booking assistance.
               </p>
             </div>
           </a>

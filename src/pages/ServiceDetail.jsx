@@ -207,14 +207,11 @@ export default function ServiceDetail() {
     'provider': {
       '@type': 'LocalBusiness',
       'name': 'Visvasa Home',
-      'telephone': '+91-9057567160',
-      'email': 'info@visvasahome.com',
+      'telephone': '+91-90575-67160',
       'address': {
         '@type': 'PostalAddress',
-        'streetAddress': '117 Shiv Vihar E, Gandhi Path Road, Lalarpura',
         'addressLocality': 'Jaipur',
         'addressRegion': 'Rajasthan',
-        'postalCode': '302021',
         'addressCountry': 'IN'
       }
     },

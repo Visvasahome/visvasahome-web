@@ -604,7 +604,7 @@ export default function ProviderTermsContent({
           <p style={bodyP}>Name: Dhruv Dua</p>
           <p style={bodyP}>Designation: Associate Vice President - Cx &amp; Px</p>
           <p style={bodyP}>Email Address: <a href="mailto:grievanceofficer@visvasahome.com" style={{ color: 'var(--primary)', textDecoration: 'none' }}>grievanceofficer@visvasahome.com</a></p>
-          <p style={bodyP}>Address: 117 Shiv Vihar E, Gandhi Path Road, Lalarpura, Jaipur, Rajasthan 302021, India</p>
+          <p style={bodyP}>Address: VisvasaHome Corporate Hub, Vaishali Nagar / C-Scheme, Jaipur, Rajasthan 302021</p>
           <p style={bodyP}><strong>(b)</strong> We shall ensure that your complaint is resolved within timelines prescribed by applicable laws.</p>
           <p style={bodyP}><strong>(c)</strong> Subject to the Terms, it is hereby clarified that visvasahome will not penalise you in any form or manner if you are found to have membership in a trade union or engaging/ participating in any form of collective action, bargaining, etc.</p>
         </div>
@@ -854,7 +854,7 @@ export default function ProviderTermsContent({
           <p style={bodyP}>Name: Dhruv Dua</p>
           <p style={bodyP}>Designation: Associate Vice President - Cx &amp; Px</p>
           <p style={bodyP}>Email Address: <a href="mailto:grievanceofficer@visvasahome.com" style={{ color: 'var(--primary)', textDecoration: 'none' }}>grievanceofficer@visvasahome.com</a></p>
-          <p style={bodyP}>Address: 117 Shiv Vihar E, Gandhi Path Road, Lalarpura, Jaipur, Rajasthan 302021, India</p>
+          <p style={bodyP}>Address: VisvasaHome Corporate Hub, Vaishali Nagar, Jaipur, Rajasthan 302021</p>
           <p style={bodyP}>We shall ensure that your complaint is resolved within timelines prescribed by applicable laws.</p>
           <p style={bodyP}>Subject to the Terms, it is hereby clarified that visvasahome will not penalise you in any form or manner if you are found to have membership in a trade union or engaging/ participating in any form of collective action, bargaining, etc.</p>
         </div>

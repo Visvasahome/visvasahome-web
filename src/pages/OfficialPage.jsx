@@ -71,73 +71,47 @@ export default function OfficialPage() {
     }
   ];
 
-  const corporateSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': 'https://www.visvasahome.com/#organization',
-    name: 'Visvasa Home',
-    legalName: 'VisvasaHome Technologies Private Limited',
-    url: 'https://www.visvasahome.com',
-    foundingDate: '2026-10-15',
-    identifier: {
-      '@type': 'PropertyValue',
-      propertyID: 'CIN',
-      value: 'U49219RJ2026PTC118954',
-    },
-    email: 'info@visvasahome.com',
-    telephone: '+91-9057567160',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '117 Shiv Vihar E, Gandhi Path Road, Lalarpura',
-      addressLocality: 'Jaipur',
-      addressRegion: 'Rajasthan',
-      postalCode: '302021',
-      addressCountry: 'IN',
-    },
-  };
-
   return (
     <div className="page-container" style={{ background: 'var(--bg-page)', minHeight: '100vh', paddingBottom: '96px' }}>
       <SEO
         title="About VisvasaHome Technologies Private Limited | Corporate Hub Jaipur"
-        description="Official corporate identity, CIN U49219RJ2026PTC118954, incorporated 15 October 2026, registered headquarters in Lalarpura Jaipur, and leadership details of VisvasaHome Technologies Private Limited."
+        description="Official corporate identity, leadership, CIN, registered address, safety ethics, and company details of VisvasaHome Technologies Private Limited."
         canonical="/about"
-        keywords="VisvasaHome Technologies Private Limited, U49219RJ2026PTC118954, Visvasa Home corporate, Lalarpura Jaipur, Kunal Mittal founder"
-        schema={corporateSchema}
+        keywords="VisvasaHome Technologies Private Limited, Visvasa Home corporate, Kunal founder, Jaipur startup"
       />
-      
+
       {/* ── TOP HERO HEADER ──────────────────────────────────────────────── */}
-      <section style={{ 
-        position: 'relative', 
-        overflow: 'hidden', 
+      <section style={{
+        position: 'relative',
+        overflow: 'hidden',
         padding: '72px 24px 64px',
         background: 'linear-gradient(180deg, #EEF0FF 0%, var(--bg-page) 100%)',
         borderBottom: '1px solid rgba(14, 29, 199, 0.1)'
       }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'center' }}>
-          
+
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'var(--surface)', border: '1px solid #BFDBFE', padding: '6px 16px', borderRadius: '999px', fontSize: '0.82rem', fontWeight: 700, color: 'var(--primary-dark)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '20px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
             <Building2 size={15} color="var(--primary)" /> Official Corporate Profile
           </div>
 
-          <h1 style={{ 
-            fontSize: 'clamp(2.5rem, 4.5vw, 3.6rem)', 
-            fontWeight: 900, 
-            lineHeight: 1.15, 
-            letterSpacing: '-0.03em', 
-            color: 'var(--ink-0)', 
-            maxWidth: '900px', 
-            margin: '0 auto 20px' 
+          <h1 style={{
+            fontSize: 'clamp(2.5rem, 4.5vw, 3.6rem)',
+            fontWeight: 900,
+            lineHeight: 1.15,
+            letterSpacing: '-0.03em',
+            color: 'var(--ink-0)',
+            maxWidth: '900px',
+            margin: '0 auto 20px'
           }}>
             Organizing India’s Home Services with <span style={{ color: 'var(--primary)' }}>Technology & Trust.</span>
           </h1>
 
-          <p style={{ 
-            fontSize: '1.2rem', 
-            color: 'var(--ink-4)', 
-            maxWidth: '720px', 
+          <p style={{
+            fontSize: '1.2rem',
+            color: 'var(--ink-4)',
+            maxWidth: '720px',
             margin: '0 auto 32px',
-            lineHeight: 1.6 
+            lineHeight: 1.6
           }}>
             VisvasaHome Technologies is building the most dependable, transparent, and dignified local home services ecosystem across India.
           </p>
@@ -146,36 +120,36 @@ export default function OfficialPage() {
             <Link to="/founder" className="btn-primary" style={{ padding: '12px 26px', fontSize: '1rem', borderRadius: '999px', boxShadow: '0 8px 20px rgba(14, 29, 199, 0.25)' }}>
               Meet Our Founder & Story <ArrowRight size={18} />
             </Link>
-            <a 
-              href="#governance" 
-              style={{ 
+            <a
+              href="#governance"
+              style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                padding: '12px 24px', 
-                fontSize: '0.95rem', 
+                padding: '12px 24px',
+                fontSize: '0.95rem',
                 fontWeight: 600,
                 borderRadius: '999px',
                 border: '1.5px solid var(--border)',
                 background: 'var(--surface)',
-                color: 'var(--ink-0)' 
+                color: 'var(--ink-0)'
               }}
             >
               Corporate Governance
             </a>
-            <a 
-              href="#press-kit" 
-              style={{ 
+            <a
+              href="#press-kit"
+              style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                padding: '12px 24px', 
-                fontSize: '0.95rem', 
+                padding: '12px 24px',
+                fontSize: '0.95rem',
                 fontWeight: 600,
                 borderRadius: '999px',
                 border: '1.5px solid var(--border)',
                 background: 'var(--surface)',
-                color: 'var(--ink-0)' 
+                color: 'var(--ink-0)'
               }}
             >
               <Download size={16} color="var(--primary)" /> Media Kit
@@ -188,10 +162,10 @@ export default function OfficialPage() {
 
       {/* ── IMPACT IN NUMBERS ────────────────────────────────────────────── */}
       <section style={{ maxWidth: '1200px', margin: '-32px auto 0', padding: '0 24px', position: 'relative', zIndex: 10 }}>
-        <div style={{ 
-          background: 'var(--surface)', 
-          borderRadius: '24px', 
-          padding: 'clamp(24px, 4vw, 36px) clamp(16px, 4vw, 32px)', 
+        <div style={{
+          background: 'var(--surface)',
+          borderRadius: '24px',
+          padding: 'clamp(24px, 4vw, 36px) clamp(16px, 4vw, 32px)',
           boxShadow: '0 16px 40px rgba(27,33,44,0.06)',
           border: '1px solid var(--border)',
           display: 'grid',
@@ -225,10 +199,10 @@ export default function OfficialPage() {
 
       {/* ── HEADQUARTERS & WORKSPACE FEATURE ──────────────────────────────── */}
       <section style={{ maxWidth: '1200px', margin: 'clamp(48px, 6vw, 80px) auto 0', padding: '0 16px' }}>
-        <div style={{ 
-          background: 'var(--surface)', 
-          borderRadius: '28px', 
-          overflow: 'hidden', 
+        <div style={{
+          background: 'var(--surface)',
+          borderRadius: '28px',
+          overflow: 'hidden',
           border: '1px solid var(--border)',
           boxShadow: 'var(--shadow-sm)',
           display: 'grid',
@@ -263,9 +237,9 @@ export default function OfficialPage() {
           </div>
 
           <div style={{ height: '100%', minHeight: '360px' }}>
-            <img 
-              src={hqImg} 
-              alt="VisvasaHome Headquarters Operations Team" 
+            <img
+              src={hqImg}
+              alt="VisvasaHome Headquarters Operations Team"
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
           </div>
@@ -306,10 +280,10 @@ export default function OfficialPage() {
 
       {/* ── LEADERSHIP SPOTLIGHT (FOUNDER LINK) ───────────────────────────── */}
       <section style={{ maxWidth: '1200px', margin: 'clamp(48px, 6vw, 80px) auto 0', padding: '0 16px' }}>
-        <div style={{ 
-          background: 'linear-gradient(135deg, var(--primary-light) 0%, var(--surface) 100%)', 
-          borderRadius: '28px', 
-          padding: 'clamp(28px, 5vw, 48px) clamp(16px, 4vw, 40px)', 
+        <div style={{
+          background: 'linear-gradient(135deg, var(--primary-light) 0%, var(--surface) 100%)',
+          borderRadius: '28px',
+          padding: 'clamp(28px, 5vw, 48px) clamp(16px, 4vw, 40px)',
           border: '1.5px solid #BFDBFE',
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
@@ -317,9 +291,9 @@ export default function OfficialPage() {
           alignItems: 'center'
         }}>
           <div style={{ display: 'flex', gap: '20px', alignItems: 'center', flexWrap: 'wrap' }}>
-            <img 
-              src={founderImg} 
-              alt="Kunal Mittal, Founder & CEO" 
+            <img
+              src={founderImg}
+              alt="Kunal Mittal, Founder & CEO"
               style={{ width: '110px', height: '110px', borderRadius: '50%', objectFit: 'cover', objectPosition: 'center 15%', border: '4px solid white', boxShadow: '0 8px 20px rgba(0,0,0,0.1)' }}
             />
             <div>
@@ -340,26 +314,26 @@ export default function OfficialPage() {
               <Link to="/founder" className="btn-primary" style={{ padding: '10px 22px', fontSize: '0.9rem' }}>
                 Read Founder's Full Story <ArrowRight size={16} />
               </Link>
-              <a 
-                href="https://www.linkedin.com/in/kunal-mittal-6a988634a/" 
-                target="_blank" 
+              <a
+                href="https://www.linkedin.com/in/kunal-mittal-6a988634a/"
+                target="_blank"
                 rel="noreferrer"
-                style={{ 
-                  display: 'inline-flex', 
-                  alignItems: 'center', 
-                  gap: '6px', 
-                  padding: '10px 18px', 
-                  borderRadius: '999px', 
-                  background: '#0A66C2', 
-                  color: '#FFFFFF', 
-                  fontWeight: 700, 
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '10px 18px',
+                  borderRadius: '999px',
+                  background: '#0A66C2',
+                  color: '#FFFFFF',
+                  fontWeight: 700,
                   fontSize: '0.88rem',
                   textDecoration: 'none',
                   boxShadow: '0 2px 8px rgba(10, 102, 194, 0.2)'
                 }}
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64c-.95 0-1.72.77-1.72 1.72s.77 1.72 1.72 1.72 1.72-.77 1.72-1.72-.77-1.72-1.72z"/>
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64c-.95 0-1.72.77-1.72 1.72s.77 1.72 1.72 1.72 1.72-.77 1.72-1.72-.77-1.72-1.72z" />
                 </svg>
                 LinkedIn Profile
               </a>
@@ -406,14 +380,14 @@ export default function OfficialPage() {
 
       {/* ── CORPORATE GOVERNANCE & OFFICIAL CONTACTS ─────────────────────── */}
       <section id="governance" style={{ maxWidth: '1200px', margin: '80px auto 0', padding: '0 24px' }}>
-        <div style={{ 
-          background: 'var(--surface)', 
-          borderRadius: '28px', 
-          padding: 'clamp(24px, 4vw, 48px) clamp(18px, 4vw, 36px)', 
+        <div style={{
+          background: 'var(--surface)',
+          borderRadius: '28px',
+          padding: 'clamp(24px, 4vw, 48px) clamp(18px, 4vw, 36px)',
           border: '1px solid var(--border)',
-          boxShadow: '0 12px 36px rgba(27,33,44,0.04)' 
+          boxShadow: '0 12px 36px rgba(27,33,44,0.04)'
         }}>
-          
+
           <div style={{ borderBottom: '1px solid var(--border)', paddingBottom: '24px', marginBottom: '32px' }}>
             <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
               Corporate Governance
@@ -427,7 +401,7 @@ export default function OfficialPage() {
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '32px' }}>
-            
+
             {/* Registered Entity */}
             <div>
               <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--ink-0)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -446,11 +420,10 @@ export default function OfficialPage() {
               <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--ink-0)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <MapPin size={18} color="var(--primary)" /> Headquarters
               </h4>
-              <p style={{ fontSize: '0.92rem', color: 'var(--ink-2)', lineHeight: 1.65 }}>
-                117 Shiv Vihar E, Gandhi Path Road,<br />
-                Lalarpura, Jaipur, Rajasthan 302021, India<br />
+              <p style={{ fontSize: '0.92rem', color: 'var(--ink-2)', lineHeight: 1.6 }}>
+                VisvasaHome Corporate & Operations Hub<br />
+                Vaishali Nagar, Jaipur, Rajasthan 302021, India<br />
                 <strong>Contact:</strong> <a href="tel:+919057567160" style={{ color: 'var(--primary)', fontWeight: 600 }}>+91 9057567160</a> · @visvasahome.in<br />
-                Support Hub: Open 7:00 AM - 10:00 PM (All 7 Days)
               </p>
             </div>
 
@@ -491,10 +464,10 @@ export default function OfficialPage() {
 
       {/* ── PRESS & MEDIA KIT SECTION ────────────────────────────────────── */}
       <section id="press-kit" style={{ maxWidth: '1200px', margin: 'clamp(48px, 6vw, 80px) auto 0', padding: '0 16px' }}>
-        <div style={{ 
-          background: 'linear-gradient(135deg, var(--ink-0) 0%, var(--primary-dark) 100%)', 
-          borderRadius: '28px', 
-          padding: 'clamp(28px, 5vw, 48px) clamp(16px, 4vw, 36px)', 
+        <div style={{
+          background: 'linear-gradient(135deg, var(--ink-0) 0%, var(--primary-dark) 100%)',
+          borderRadius: '28px',
+          padding: 'clamp(28px, 5vw, 48px) clamp(16px, 4vw, 36px)',
           color: 'white',
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
@@ -514,15 +487,15 @@ export default function OfficialPage() {
           </div>
 
           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'flex-start' }}>
-            <a 
-              href="mailto:press@visvasahome.com?subject=Press%20Kit%20Request" 
-              className="btn-primary" 
+            <a
+              href="mailto:press@visvasahome.com?subject=Press%20Kit%20Request"
+              className="btn-primary"
               style={{ background: '#0E1DC7', color: '#FFFFFF', fontWeight: 700, padding: '12px 24px' }}
             >
               <Download size={16} /> Request Press Kit (.ZIP)
             </a>
-            <Link 
-              to="/partner" 
+            <Link
+              to="/partner"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(255,255,255,0.12)', color: 'white', padding: '12px 22px', borderRadius: '999px', fontWeight: 600, border: '1px solid rgba(255,255,255,0.2)' }}
             >
               Partner Network Details →
