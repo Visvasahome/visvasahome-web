@@ -2,9 +2,15 @@ import { StrictMode, Component } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App.jsx';
-import { isChunkLoadError, reloadOncePerBuild } from './utils/chunkRecovery.js';
+import {
+  forceCacheBustedReload,
+  isChunkLoadError,
+  reloadOncePerBuild,
+  stripCacheBustParam,
+} from './utils/chunkRecovery.js';
 
 if (typeof window !== 'undefined') {
+  stripCacheBustParam();
   window.addEventListener('vite:preloadError', (event) => {
     event.preventDefault();
     reloadOncePerBuild(String(event?.payload?.message || 'vite-preload'));
@@ -62,7 +68,7 @@ class ErrorBoundary extends Component {
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
               <button
                 type="button"
-                onClick={() => window.location.reload()}
+                onClick={forceCacheBustedReload}
                 style={{
                   padding: '10px 20px',
                   borderRadius: 9999,
