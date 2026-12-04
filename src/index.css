@@ -2438,6 +2438,7 @@ textarea {
 
     .hero-img-col img {
       max-height: 320px !important;
+      width: auto !important;
     }
   }
 
@@ -2447,7 +2448,8 @@ textarea {
     }
 
     .hero-img-col img {
-      max-height: 240px !important;
+      max-height: 270px !important;
+      width: auto !important;
     }
 
     input,
