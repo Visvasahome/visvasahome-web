@@ -150,53 +150,32 @@ export default function HomeSeoGeoSection() {
         </div>
 
         {/* 7 Core Service Categories Grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-          gap: 18,
-          marginBottom: 'clamp(40px, 5vw, 56px)'
-        }}>
-          {SERVICE_OVERVIEW_CARDS.map((card) => {
+        <div className="seo-services-grid">
+          {SERVICE_OVERVIEW_CARDS.map((card, idx) => {
             const Icon = card.icon;
+            const isFeaturedWide = idx === SERVICE_OVERVIEW_CARDS.length - 1;
             return (
               <article
                 key={card.title}
-                style={{
-                  background: 'var(--bg-page)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 20,
-                  padding: 24,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  gap: 14
-                }}
+                className={isFeaturedWide ? 'seo-service-card seo-service-card-wide' : 'seo-service-card'}
               >
-                <div>
-                  <div style={{
-                    width: 42,
-                    height: 42,
-                    borderRadius: 12,
-                    background: 'var(--primary-light)',
-                    color: 'var(--primary)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginBottom: 14
-                  }}>
+                <div className="seo-service-card-body">
+                  <div className="seo-service-card-icon">
                     <Icon size={20} />
                   </div>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--ink-0)', marginBottom: 8 }}>
-                    <Link to={card.categoryHref} style={{ color: 'inherit', textDecoration: 'none' }}>
-                      {card.title}
-                    </Link>
-                  </h3>
-                  <p style={{ fontSize: '0.94rem', color: 'var(--ink-3)', lineHeight: 1.6, margin: 0 }}>
-                    {card.desc}
-                  </p>
+                  <div>
+                    <h3 style={{ fontSize: '1.12rem', fontWeight: 800, color: 'var(--ink-0)', marginBottom: 6 }}>
+                      <Link to={card.categoryHref} style={{ color: 'inherit', textDecoration: 'none' }}>
+                        {card.title}
+                      </Link>
+                    </h3>
+                    <p style={{ fontSize: '0.93rem', color: 'var(--ink-3)', lineHeight: 1.58, margin: 0 }}>
+                      {card.desc}
+                    </p>
+                  </div>
                 </div>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12, paddingTop: 12, borderTop: '1px solid var(--border)' }}>
+                <div className="seo-service-card-footer">
                   <Link
                     to={card.directHref}
                     style={{
@@ -206,7 +185,8 @@ export default function HomeSeoGeoSection() {
                       fontSize: '0.86rem',
                       fontWeight: 700,
                       color: 'var(--primary)',
-                      textDecoration: 'none'
+                      textDecoration: 'none',
+                      whiteSpace: 'nowrap'
                     }}
                   >
                     {card.directLabel} <ArrowRight size={14} />
@@ -218,12 +198,7 @@ export default function HomeSeoGeoSection() {
         </div>
 
         {/* Why Choose VisvasaHome + Local Focus */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-          gap: 24,
-          alignItems: 'stretch'
-        }}>
+        <div className="seo-why-grid">
           <div style={{
             background: 'var(--bg-page)',
             border: '1px solid var(--border)',

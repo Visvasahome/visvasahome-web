@@ -304,15 +304,15 @@ export default function AllServices() {
 
           {/* Trust Tag */}
           <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6,
+            display: 'inline-flex', alignItems: 'center', gap: 7,
             background: 'var(--primary-light)', color: 'var(--primary)',
-            borderRadius: 9999, padding: '5px 14px',
-            fontSize: '0.75rem', fontWeight: 800,
-            letterSpacing: '0.06em', textTransform: 'uppercase',
-            marginBottom: 16, border: '1px solid rgba(14, 29, 199, 0.15)'
+            borderRadius: 9999, padding: '6px 14px',
+            fontSize: 'clamp(0.7rem, 2.5vw, 0.76rem)', fontWeight: 800,
+            letterSpacing: '0.05em', textTransform: 'uppercase', lineHeight: 1.35,
+            marginBottom: 16, border: '1px solid rgba(14, 29, 199, 0.15)', maxWidth: '100%'
           }}>
-            <Sparkles size={13} fill="currentColor" />
-            Jaipur&apos;s Trusted Service Network · {CATALOG.length} Categories · {ALL_SERVICES_FLAT.length}+ Services
+            <Sparkles size={13} fill="currentColor" style={{ flexShrink: 0 }} />
+            <span>Jaipur&apos;s Trusted Service Network · {ALL_SERVICES_FLAT.length}+ Services</span>
           </div>
 
           <h1 style={{
@@ -408,9 +408,9 @@ export default function AllServices() {
           {/* Quick Search Chips */}
           <div style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            gap: 8, flexWrap: 'wrap', marginTop: 18,
+            gap: 6, flexWrap: 'wrap', marginTop: 16,
           }}>
-            <span style={{ fontSize: '0.78rem', color: 'var(--ink-6)', fontWeight: 600 }}>Popular:</span>
+            <span style={{ fontSize: '0.76rem', color: 'var(--ink-6)', fontWeight: 600 }}>Popular:</span>
             {QUICK_SEARCH_TAGS.map(tag => (
               <button
                 key={tag}
@@ -421,8 +421,8 @@ export default function AllServices() {
                   border: '1px solid var(--border)',
                   color: 'var(--ink-2)',
                   borderRadius: 999,
-                  padding: '4px 12px',
-                  fontSize: '0.78rem',
+                  padding: '4px 10px',
+                  fontSize: '0.75rem',
                   fontWeight: 600,
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
@@ -455,16 +455,7 @@ export default function AllServices() {
           zIndex: 30,
         }}
       >
-        <div style={{
-          maxWidth: 1280,
-          margin: '0 auto',
-          padding: '10px 16px',
-          display: 'flex',
-          gap: 8,
-          overflowX: 'auto',
-          WebkitOverflowScrolling: 'touch',
-          scrollbarWidth: 'none',
-        }}>
+        <div className="services-cat-rail">
           {/* All Categories Pill */}
           <button
             type="button"

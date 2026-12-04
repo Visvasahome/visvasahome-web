@@ -14,7 +14,7 @@ const blogPosts = [
     author: 'Kunal Mittal',
     category: 'Company News',
     imageUrl: founderImg,
-    imagePosition: 'center 20%',
+    imagePosition: 'center 70%',
     content: [
       'When we launched VisvasaHome in Jaipur, our goal was simple: make booking a trustworthy, trained domestic professional as reliable and transparent as ordering groceries in 15 minutes.',
       'Across Vaishali Nagar, Mansarovar, Malviya Nagar, and C-Scheme, families told us the same story — unpredictable absences, unclear pricing, and constant anxiety about letting unverified help into their homes.',

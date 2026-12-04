@@ -49,18 +49,18 @@ export default function Hero() {
 
           {/* Pill Badge */}
           <div
+            className="hero-trust-pill"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              flexWrap: 'wrap',
               gap: '8px',
-              padding: '6px 14px',
+              padding: '7px 14px',
               borderRadius: '9999px',
               background: '#E8E9EE',
               border: '1px solid #D6D8E0',
               boxShadow: '0 2px 6px rgba(27,33,44,0.04)',
-              marginBottom: '20px',
+              marginBottom: '18px',
               maxWidth: '100%',
             }}
           >
@@ -71,10 +71,11 @@ export default function Hero() {
                 borderRadius: '50%',
                 background: '#0E1DC7',
                 display: 'inline-block',
+                flexShrink: 0,
                 boxShadow: '0 0 0 2px rgba(14, 29, 199, 0.25)',
               }}
             />
-            <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#1B212C', letterSpacing: '0.01em' }}>
+            <span style={{ fontSize: 'clamp(0.74rem, 2.7vw, 0.82rem)', fontWeight: 700, color: '#1B212C', letterSpacing: '0.01em', lineHeight: 1.3, textAlign: 'left' }}>
               Trusted by 1,000+ households · Verified House Help in 15 Mins
             </span>
           </div>
@@ -82,12 +83,13 @@ export default function Hero() {
           {/* Headline */}
           <h1
             style={{
-              fontSize: 'clamp(1.9rem, 4.2vw, 3.25rem)',
+              fontSize: 'clamp(1.85rem, 3.8vw, 3.25rem)',
               fontWeight: 900,
               color: '#1B212C',
               lineHeight: 1.12,
               letterSpacing: '-0.03em',
-              marginBottom: '16px',
+              textWrap: 'balance',
+              marginBottom: '14px',
             }}
           >
             Trusted Home Services &amp; Construction Professionals in Jaipur
@@ -197,13 +199,13 @@ export default function Hero() {
           </div>
 
           {/* Stars Rating */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '28px', flexWrap: 'wrap', justifyContent: 'inherit' }}>
-            <div style={{ display: 'flex', gap: '3px', color: '#F59E0B' }}>
+          <div className="hero-rating-row" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px', flexWrap: 'wrap', justifyContent: 'inherit' }}>
+            <div className="star-rating" style={{ display: 'inline-flex', gap: '2px', color: '#F59E0B', flexShrink: 0 }}>
               {[1, 2, 3, 4, 5].map((i) => (
-                <Star key={i} size={15} fill="#F59E0B" color="#F59E0B" />
+                <Star key={i} size={14} fill="#F59E0B" color="#F59E0B" />
               ))}
             </div>
-            <span style={{ fontSize: '0.86rem', color: '#5E6879' }}>
+            <span style={{ fontSize: 'clamp(0.8rem, 2.8vw, 0.86rem)', color: '#5E6879' }}>
               <strong style={{ color: '#1B212C', fontWeight: 700 }}>4.8</strong> from 1,000+ happy Jaipur households
             </span>
           </div>

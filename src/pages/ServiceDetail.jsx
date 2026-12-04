@@ -286,7 +286,7 @@ export default function ServiceDetail() {
               <p className="sd-hero-desc">{specs.tagline}</p>
 
               {/* Store Download Badges + Actions */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', marginBottom: 20 }}>
+              <div className="sd-store-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginBottom: 18 }}>
                 {/* Google Play */}
                 <a
                   href="https://play.google.com"
@@ -373,19 +373,9 @@ export default function ServiceDetail() {
               </div>
 
               {/* Instant Online Booking Bar */}
-              <div style={{
-                display: 'inline-flex',
-                gap: 10,
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                background: '#FFFFFF',
-                border: '1px solid #D6D8E0',
-                padding: '10px 12px',
-                borderRadius: 14,
-                boxShadow: '0 2px 10px rgba(27,33,44,0.04)'
-              }}>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '0 6px' }}>
-                  <MapPin size={15} color="#0E1DC7" />
+              <div className="sd-booking-bar">
+                <div className="sd-booking-locality">
+                  <MapPin size={15} color="#0E1DC7" style={{ flexShrink: 0 }} />
                   <select
                     aria-label="Select Jaipur locality"
                     value={selectedLocality}
@@ -397,7 +387,8 @@ export default function ServiceDetail() {
                       fontWeight: 700,
                       fontSize: '0.88rem',
                       outline: 'none',
-                      cursor: 'pointer'
+                      cursor: 'pointer',
+                      width: '100%'
                     }}
                   >
                     {JAIPUR_LOCALITIES.map((loc) => (
@@ -408,21 +399,7 @@ export default function ServiceDetail() {
 
                 <a
                   href="tel:+919057567160"
-                  style={{
-                    background: '#0E1DC7',
-                    color: '#FFFFFF',
-                    borderRadius: 10,
-                    padding: '10px 20px',
-                    fontSize: '0.95rem',
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 8,
-                    transition: 'opacity 0.15s ease'
-                  }}
-                  onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.9'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.opacity = '1'; }}
+                  className="sd-booking-call-btn"
                 >
                   <Phone size={15} />
                   <span>Call to Book (Starts ₹{servicePrice})</span>

@@ -143,13 +143,14 @@ export default function OfficialPage() {
           </div>
 
           <h1 style={{
-            fontSize: 'clamp(2.5rem, 4.5vw, 3.6rem)',
+            fontSize: 'clamp(1.85rem, 4vw, 3.25rem)',
             fontWeight: 900,
             lineHeight: 1.15,
             letterSpacing: '-0.03em',
+            textWrap: 'balance',
             color: 'var(--ink-0)',
-            maxWidth: '900px',
-            margin: '0 auto 20px'
+            maxWidth: '980px',
+            margin: '0 auto 18px'
           }}>
             Organizing India’s Home Services with <span style={{ color: 'var(--primary)' }}>Technology & Trust.</span>
           </h1>
