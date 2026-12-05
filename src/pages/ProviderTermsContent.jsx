@@ -339,7 +339,7 @@ export default function ProviderTermsContent({
           </div>
           <div style={{ gridColumn: '1 / -1' }}>
             <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 2 }}>Office Address</div>
-            <div style={{ fontSize: '0.84rem', color: '#424242', lineHeight: 1.45 }}>7th Floor, Plot no. 183, Goworks Towers, Rajiv Nagar, Udyog Vihar, Phase 2, Sector 20, Gurgaon 122016</div>
+            <div style={{ fontSize: '0.84rem', color: '#424242', lineHeight: 1.45 }}>117 Shiv Vihar E, Gandhi Path Road, Lalarpura, Jaipur, Rajasthan 302021, India</div>
           </div>
         </div>
         <p style={bodyP}>

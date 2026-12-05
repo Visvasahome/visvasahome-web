@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ChevronDown, ArrowRight, Phone, Sparkles, MapPin } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import logoUrl from '../assets/logo.svg';
@@ -39,12 +39,41 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [citiesOpen, setCitiesOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const [prevPathname, setPrevPathname] = useState(location.pathname);
+  const headerRef = useRef(null);
+
+  if (location.pathname !== prevPathname) {
+    setPrevPathname(location.pathname);
+    setOpen(false);
+    setServicesOpen(false);
+    setCitiesOpen(false);
+    setOpenDropdown(null);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!openDropdown) return undefined;
+    const handlePointerDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setOpenDropdown(null);
+      }
+    };
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') setOpenDropdown(null);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [openDropdown]);
 
   // Lock body scroll when mobile drawer is open
   useEffect(() => {
@@ -58,15 +87,16 @@ export default function Header() {
         document.body.style.overflow = '';
         window.removeEventListener('keydown', handleKeyDown);
       };
-    } else {
-      document.body.style.overflow = '';
     }
+    document.body.style.overflow = '';
+    return undefined;
   }, [open]);
 
   const closeDrawer = () => {
     setOpen(false);
     setServicesOpen(false);
     setCitiesOpen(false);
+    setOpenDropdown(null);
   };
 
   const handleAnchorNav = (sectionId) => {
@@ -80,7 +110,7 @@ export default function Header() {
   };
 
   return (
-    <header className={scrolled ? 'header header--scrolled' : 'header'}>
+    <header ref={headerRef} className={scrolled ? 'header header--scrolled' : 'header'}>
       <div className="header-container">
 
         {/* Brand Logo */}
@@ -95,8 +125,14 @@ export default function Header() {
           <Link to="/#why-us" className="nav-link" onClick={() => handleAnchorNav('why-us')}>Why us</Link>
 
           {/* 2. Services Mega Dropdown */}
-          <div className="nav-dropdown-wrapper">
-            <button type="button" className="nav-dropdown-trigger" aria-haspopup="true">
+          <div className={`nav-dropdown-wrapper${openDropdown === 'services' ? ' open' : ''}`}>
+            <button
+              type="button"
+              className="nav-dropdown-trigger"
+              aria-haspopup="true"
+              aria-expanded={openDropdown === 'services'}
+              onClick={() => setOpenDropdown((prev) => (prev === 'services' ? null : 'services'))}
+            >
               Services
               <ChevronDown size={14} strokeWidth={2.5} />
             </button>
@@ -108,6 +144,7 @@ export default function Header() {
                       key={service.id}
                       to={`/services/${service.id}`}
                       className="mega-menu-item"
+                      onClick={closeDrawer}
                     >
                       <div className="mega-menu-icon" style={{ width: 24, height: 24, borderRadius: 6, overflow: 'hidden', background: '#F7F7F8', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <img src={service.img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -116,7 +153,7 @@ export default function Header() {
                     </Link>
                   ))}
                 </div>
-                <Link to="/services" className="dropdown-footer-link">
+                <Link to="/services" className="dropdown-footer-link" onClick={closeDrawer}>
                   <span>View all 108+ services &rarr;</span>
                 </Link>
               </div>
@@ -124,8 +161,14 @@ export default function Header() {
           </div>
 
           {/* 3. Cities Dropdown */}
-          <div className="nav-dropdown-wrapper">
-            <button type="button" className="nav-dropdown-trigger" aria-haspopup="true">
+          <div className={`nav-dropdown-wrapper${openDropdown === 'cities' ? ' open' : ''}`}>
+            <button
+              type="button"
+              className="nav-dropdown-trigger"
+              aria-haspopup="true"
+              aria-expanded={openDropdown === 'cities'}
+              onClick={() => setOpenDropdown((prev) => (prev === 'cities' ? null : 'cities'))}
+            >
               Cities
               <ChevronDown size={14} strokeWidth={2.5} />
             </button>
@@ -145,12 +188,13 @@ export default function Header() {
                       key={city}
                       to="/cities"
                       className="cities-menu-item"
+                      onClick={closeDrawer}
                     >
                       {city}
                     </Link>
                   ))}
                 </div>
-                <Link to="/cities" className="dropdown-footer-link">
+                <Link to="/cities" className="dropdown-footer-link" onClick={closeDrawer}>
                   <span>View all Jaipur areas &amp; expansions &rarr;</span>
                 </Link>
               </div>

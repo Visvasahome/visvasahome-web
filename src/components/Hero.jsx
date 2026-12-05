@@ -262,7 +262,7 @@ export default function Hero() {
 
         </div>
 
-        {/* ── Right Column: VisvasaHome Verified Professionals Team ──────── */}
+        {/* ── Right Column: Visvasa Home Official Verified Partner ───────── */}
         <div
           style={{
             flex: '1 1 380px',
@@ -276,7 +276,7 @@ export default function Hero() {
         >
           <img
             src="/visvasa_partner_hero.png"
-            alt="VisvasaHome verified electrician and home cleaning team in Jaipur"
+            alt="VisvasaHome verified home services professional in Jaipur"
             style={{
               maxHeight: '520px',
               width: '100%',

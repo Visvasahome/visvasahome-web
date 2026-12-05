@@ -162,7 +162,7 @@ export default function OfficialPage() {
             margin: '0 auto 32px',
             lineHeight: 1.6
           }}>
-            VisvasaHome Technologies is building the most dependable, transparent, and dignified local home services ecosystem across India.
+            VisvasaHome Technologies is building the most dependable, transparent, and dignified local home services ecosystem across Jaipur.
           </p>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
@@ -225,7 +225,7 @@ export default function OfficialPage() {
           <div>
             <div style={{ fontSize: '2.5rem', fontWeight: 900, color: 'var(--primary)', letterSpacing: '-0.02em' }}>1,000+</div>
             <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--ink-0)', marginTop: '4px' }}>Households Protected</div>
-            <div style={{ fontSize: '0.82rem', color: 'var(--ink-4)', marginTop: '2px' }}>Across 11+ Indian metros</div>
+            <div style={{ fontSize: '0.82rem', color: 'var(--ink-4)', marginTop: '2px' }}>Exclusively serving Jaipur</div>
           </div>
           <div>
             <div style={{ fontSize: '2.5rem', fontWeight: 900, color: 'var(--ink-0)', letterSpacing: '-0.02em' }}>2,500+</div>
@@ -235,7 +235,7 @@ export default function OfficialPage() {
           <div>
             <div style={{ fontSize: '2.5rem', fontWeight: 900, color: 'var(--accent)', letterSpacing: '-0.02em' }}>4.8 / 5.0</div>
             <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--ink-0)', marginTop: '4px' }}>Average User Rating</div>
-            <div style={{ fontSize: '0.82rem', color: 'var(--ink-4)', marginTop: '2px' }}>Over 120,000+ verified reviews</div>
+            <div style={{ fontSize: '0.82rem', color: 'var(--ink-4)', marginTop: '2px' }}>Verified Jaipur homeowner ratings</div>
           </div>
           <div>
             <div style={{ fontSize: '2.5rem', fontWeight: 900, color: 'var(--primary-dark)', letterSpacing: '-0.02em' }}>100%</div>
@@ -521,7 +521,8 @@ export default function OfficialPage() {
               </h4>
               <p style={{ fontSize: '0.92rem', color: 'var(--ink-2)', lineHeight: 1.6 }}>
                 VisvasaHome Corporate & Operations Hub<br />
-                Vaishali Nagar, Jaipur, Rajasthan 302021, India<br />
+                117 Shiv Vihar E, Gandhi Path Road, Lalarpura,<br />
+                Jaipur, Rajasthan 302021, India<br />
                 <strong>Contact:</strong> <a href="tel:+919057567160" style={{ color: 'var(--primary)', fontWeight: 600 }}>+91 9057567160</a> · <a href="https://www.instagram.com/visvasahome.in/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)', fontWeight: 600 }}>@visvasahome.in</a>
               </p>
             </div>

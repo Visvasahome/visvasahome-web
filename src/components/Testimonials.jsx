@@ -176,7 +176,7 @@ export default function Testimonials() {
           Loved by VisvasaHome homes.
         </h2>
         <p style={{ fontSize: '1.08rem', color: 'var(--ink-4)', lineHeight: 1.6, maxWidth: '580px', margin: '0 auto' }}>
-          Real verified reviews from families and homeowners across India.
+          Real verified reviews from families and homeowners across Jaipur.
         </p>
       </div>
 

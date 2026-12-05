@@ -91,11 +91,16 @@ export default function Services() {
   }
 
   const pageSize = 24;
-  const totalPages = Math.max(1, Math.ceil(allTabServices.length / pageSize));
+  const page0Size = PAGE_1_SERVICES.length;
+  const totalPages = activeTab === 'All'
+    ? (allTabServices.length <= page0Size ? 1 : 1 + Math.ceil((allTabServices.length - page0Size) / pageSize))
+    : Math.max(1, Math.ceil(allTabServices.length / pageSize));
 
-  // Current page items
-  const currentServices = activeTab === 'All' && page === 0
-    ? PAGE_1_SERVICES
+  // Keep page 0 on the curated 20-card shelf, then continue seamlessly from index 20 on page 1+.
+  const currentServices = activeTab === 'All'
+    ? (page === 0
+      ? PAGE_1_SERVICES
+      : allTabServices.slice(page0Size + (page - 1) * pageSize, page0Size + page * pageSize))
     : allTabServices.slice(page * pageSize, (page + 1) * pageSize);
 
   const handlePrev = () => {
