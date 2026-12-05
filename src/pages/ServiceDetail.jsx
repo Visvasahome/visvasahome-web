@@ -466,59 +466,6 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      {/* ── 3B. Common Problems, Service Process & Local FAQs (SEO + GEO) ── */}
-      {(seoProfile.commonProblems || seoProfile.processSteps || seoProfile.faqs) && (
-        <section style={{ padding: 'clamp(44px, 6vw, 64px) 0', background: '#FFFFFF', borderTop: '1px solid #D6D8E0' }}>
-          <div style={{ maxWidth: 1040, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>
-            {(seoProfile.commonProblems || seoProfile.processSteps) && (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 24, marginBottom: seoProfile.faqs ? 36 : 0 }}>
-                {seoProfile.commonProblems && (
-                  <div style={{ background: '#F7F7F8', border: '1px solid #D6D8E0', borderRadius: 20, padding: 24 }}>
-                    <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1B212C', marginBottom: 14 }}>
-                      Common Problems Covered in Jaipur
-                    </h2>
-                    <ul style={{ margin: 0, paddingLeft: 20, color: '#3A4253', lineHeight: 1.65, display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.95rem' }}>
-                      {seoProfile.commonProblems.map((prob) => (
-                        <li key={prob}>{prob}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {seoProfile.processSteps && (
-                  <div style={{ background: '#F7F7F8', border: '1px solid #D6D8E0', borderRadius: 20, padding: 24 }}>
-                    <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1B212C', marginBottom: 14 }}>
-                      How Our Service Process Works
-                    </h2>
-                    <ol style={{ margin: 0, paddingLeft: 20, color: '#3A4253', lineHeight: 1.65, display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.95rem' }}>
-                      {seoProfile.processSteps.map((step) => (
-                        <li key={step}>{step}</li>
-                      ))}
-                    </ol>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {seoProfile.faqs && (
-              <div>
-                <h2 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#1B212C', marginBottom: 16 }}>
-                  Frequently Asked Questions — {serviceName} in Jaipur
-                </h2>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 16 }}>
-                  {seoProfile.faqs.map((faq) => (
-                    <div key={faq.q} style={{ background: '#F7F7F8', border: '1px solid #D6D8E0', borderRadius: 16, padding: 20 }}>
-                      <h3 style={{ fontSize: '1.02rem', fontWeight: 800, color: '#1B212C', marginBottom: 8 }}>{faq.q}</h3>
-                      <p style={{ fontSize: '0.92rem', color: '#4B5563', lineHeight: 1.6, margin: 0 }}>{faq.a}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
       {/* ── 4. Available across Jaipur Localities ───────────────────────────── */}
       <section style={{ padding: 'clamp(56px, 8vw, 80px) 0' }}>
         <div style={{ maxWidth: 1040, margin: '0 auto', padding: '0 clamp(16px, 4vw, 32px)' }}>

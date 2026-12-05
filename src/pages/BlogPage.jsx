@@ -89,73 +89,12 @@ const blogPosts = [
       'With VisvasaHome Hourly Bookings, you choose 30, 60, or 120 minutes and prioritize whichever chores matter most that day: sweeping & mopping, dishwashing, ironing, or vegetable prep.',
       'One verified Pro handles your custom checklist in a single visit at a flat, upfront hourly rate.'
     ]
-  },
-  {
-    id: 6,
-    title: 'How to Choose a Reliable Electrician in Jaipur',
-    excerpt: 'Safety checks, transparent scope, and what to look for before hiring an electrician for switchboards, MCB repairs, or appliance wiring in Jaipur.',
-    date: 'Nov 12, 2026',
-    readTime: '4 min read',
-    author: 'VisvasaHome Editorial',
-    category: 'Electrical Safety',
-    imageUrl: '/media/services/catalog/hourly-bookings.png',
-    imagePosition: 'center center',
-    relatedLinks: [
-      { label: 'Switch & Socket Repair in Jaipur', to: '/services/switch-socket-repair' },
-      { label: 'MCB & Fuse Box Repair', to: '/services/mcb-fuse-repair' }
-    ],
-    content: [
-      'Electrical faults such as loose power sockets, sparking switches, or repeated MCB tripping require timely inspection by a trained technician rather than temporary fixes.',
-      '1. Check clear scope before work starts: confirm whether the issue needs a switch replacement, earthing check, or dedicated AC/geyser wiring line.',
-      '2. Verify safety habits: proper insulation testing, correct wire gauge sizing for heavy loads, and turning off mains supply before servicing distribution boards.',
-      '3. Prefer upfront labour estimates so there are no surprises after installation or repair work.'
-    ]
-  },
-  {
-    id: 7,
-    title: '7 Signs Your Home Needs Professional Plumbing Repairs',
-    excerpt: 'From slow bathroom drains to damp wall patches and dripping mixers, spot plumbing faults early before water damage escalates.',
-    date: 'Nov 18, 2026',
-    readTime: '4 min read',
-    author: 'VisvasaHome Editorial',
-    category: 'Plumbing Guide',
-    imageUrl: '/media/services/catalog/bathroom-cleaning.png',
-    imagePosition: 'center center',
-    relatedLinks: [
-      { label: 'Pipe Leak Repair in Jaipur', to: '/services/pipe-leak-repair' },
-      { label: 'Drainage & Blockage Clearing', to: '/services/drainage-blockage' }
-    ],
-    content: [
-      'Minor plumbing leaks often go unnoticed for weeks behind vanity cabinets or under kitchen sinks, slowly swelling woodwork and staining walls.',
-      'Watch out for continuous dripping taps, low shower water pressure, gurgling floor drains, damp ceiling spots below bathrooms, foul sink odours, noisy motor pumps, or loose flush valves.',
-      'Scheduling prompt pipe leak inspection or tap washer replacement keeps water wastage low and protects bathroom tiles and cabinetry.'
-    ]
-  },
-  {
-    id: 8,
-    title: 'AC Servicing vs AC Repair: What Does Your Home Need?',
-    excerpt: 'Understand the difference between routine AC filter/coil servicing and targeted AC repair for cooling loss or indoor water leaks.',
-    date: 'Nov 25, 2026',
-    readTime: '3 min read',
-    author: 'Home Care Desk',
-    category: 'AC Care',
-    imageUrl: '/media/services/catalog/fan-cleaning.png',
-    imagePosition: 'center center',
-    relatedLinks: [
-      { label: 'AC Basic & Deep Service in Jaipur', to: '/services/ac-deep-service' },
-      { label: 'AC Not Cooling Repair', to: '/services/ac-not-cooling' }
-    ],
-    content: [
-      'Homeowners often confuse seasonal AC servicing with fault repair. Routine AC Basic or Deep Service is ideal before summer or after dust storms to remove dust from evaporator coils, filters, and drain lines.',
-      'However, if your split or window AC runs continuously without cooling, drips water indoors, trips power, or shows PCB error codes, you need a dedicated AC repair inspection.',
-      'Booking the right scope upfront helps technicians arrive prepared for cleaning or diagnostic fault-finding in Jaipur homes.'
-    ]
   }
 ];
 
 export default function BlogPage() {
   const { id } = useParams();
-  const [visibleCount, setVisibleCount] = useState(6);
+  const [visibleCount, setVisibleCount] = useState(3);
 
   const selectedPost = id ? blogPosts.find(p => String(p.id) === String(id)) : null;
 
@@ -243,29 +182,6 @@ export default function BlogPage() {
                 <p key={idx}>{para}</p>
               ))}
             </div>
-
-            {selectedPost.relatedLinks && (
-              <div style={{ marginTop: 24, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                {selectedPost.relatedLinks.map((rl) => (
-                  <Link
-                    key={rl.to}
-                    to={rl.to}
-                    style={{
-                      padding: '8px 14px',
-                      borderRadius: 999,
-                      border: '1px solid #C7D2FE',
-                      background: '#EEF0FF',
-                      color: 'var(--primary-dark)',
-                      fontWeight: 700,
-                      fontSize: '0.86rem',
-                      textDecoration: 'none'
-                    }}
-                  >
-                    {rl.label} &rarr;
-                  </Link>
-                ))}
-              </div>
-            )}
 
             <div style={{ marginTop: 36, paddingTop: 24, borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
               <Link to="/services" className="btn-primary">

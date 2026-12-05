@@ -2993,75 +2993,7 @@ textarea {
     }
   }
 
-  /* ── SEO / GEO SECTION & SERVICES RAIL RESPONSIVE POLISH ── */
-  .seo-services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: clamp(36px, 5vw, 52px);
-  }
-
-  .seo-service-card {
-    background: var(--bg-page);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-  }
-
-  .seo-service-card-body {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .seo-service-card-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: var(--primary-light);
-    color: var(--primary);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .seo-service-card-footer {
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-  }
-
-  .seo-service-card-wide {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-  }
-
-  .seo-service-card-wide .seo-service-card-body {
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .seo-service-card-wide .seo-service-card-footer {
-    padding-top: 0;
-    border-top: none;
-    flex-shrink: 0;
-  }
-
-  .seo-why-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    align-items: stretch;
-  }
-
+  /* ── SERVICES CATEGORY RAIL RESPONSIVE POLISH ── */
   .services-cat-rail {
     max-width: 1280px;
     margin: 0 auto;
@@ -3079,46 +3011,5 @@ textarea {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    .seo-services-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 860px) {
-    .seo-why-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .seo-services-grid {
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .seo-service-card {
-      padding: 18px;
-    }
-
-    .seo-service-card-wide {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
-    .seo-service-card-wide .seo-service-card-body {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .seo-service-card-wide .seo-service-card-footer {
-      width: 100%;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
     }
   }

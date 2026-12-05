@@ -91,33 +91,6 @@ export default function OfficialPage() {
     }
   ];
 
-  const geoFacts = [
-    {
-      q: 'What is VisvasaHome?',
-      a: 'VisvasaHome is a Jaipur-based home services and construction platform that helps customers connect with local professionals for home repairs, maintenance, cleaning, renovation and construction work.'
-    },
-    {
-      q: 'Where does VisvasaHome operate?',
-      a: 'VisvasaHome currently focuses on Jaipur, Rajasthan, India.'
-    },
-    {
-      q: 'What services does VisvasaHome provide?',
-      a: 'Its service categories include electricians, plumbing, carpentry, AC repair, home cleaning, construction, renovation and annual maintenance services.'
-    },
-    {
-      q: 'How does VisvasaHome help customers?',
-      a: 'VisvasaHome aims to simplify the process of finding home-service professionals by bringing multiple service categories together, improving coordination and promoting trust and accountability.'
-    },
-    {
-      q: 'Who can use VisvasaHome?',
-      a: 'Homeowners, tenants and other customers in Jaipur who need home repair, maintenance, cleaning, renovation or construction assistance can explore the platform.'
-    },
-    {
-      q: 'What makes VisvasaHome different?',
-      a: 'VisvasaHome focuses on building a trusted local professional network and making home-service discovery and coordination more organised for customers and service providers.'
-    }
-  ];
-
   return (
     <div className="page-container" style={{ background: 'var(--bg-page)', minHeight: '100vh', paddingBottom: '96px' }}>
       <SEO
@@ -423,56 +396,6 @@ export default function OfficialPage() {
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-
-      {/* ── ABOUT VISVASAHOME: PLATFORM FACTS & GEO SUMMARY ────────────────── */}
-      <section id="about-visvasahome" style={{ maxWidth: '1200px', margin: 'clamp(48px, 6vw, 80px) auto 0', padding: '0 24px' }}>
-        <div style={{
-          background: 'var(--surface)',
-          borderRadius: '28px',
-          padding: 'clamp(24px, 4vw, 44px) clamp(18px, 4vw, 36px)',
-          border: '1px solid var(--border)',
-          boxShadow: 'var(--shadow-sm)'
-        }}>
-          <div style={{ marginBottom: '28px' }}>
-            <span style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--primary)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-              Platform Overview &amp; Verified Facts
-            </span>
-            <h2 style={{ fontSize: 'clamp(1.7rem, 3.2vw, 2.3rem)', fontWeight: 900, color: 'var(--ink-0)', marginTop: '6px', letterSpacing: '-0.02em' }}>
-              About VisvasaHome
-            </h2>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '18px', marginBottom: '28px' }}>
-            {geoFacts.map((item) => (
-              <div key={item.q} style={{ background: 'var(--bg-page)', borderRadius: '18px', padding: '20px', border: '1px solid var(--border)' }}>
-                <h3 style={{ fontSize: '1.02rem', fontWeight: 800, color: 'var(--ink-0)', marginBottom: '8px' }}>{item.q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'var(--ink-2)', lineHeight: 1.6, margin: 0 }}>{item.a}</p>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ background: '#F4F6FF', borderRadius: '18px', padding: '20px 24px', border: '1px solid #C7D2FE' }}>
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--ink-0)', marginBottom: '12px' }}>
-              Business Identity
-            </h3>
-            <dl style={{
-              margin: 0,
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
-              gap: '10px 24px',
-              fontSize: '0.92rem'
-            }}>
-              <div><dt style={{ fontWeight: 700, color: 'var(--ink-0)', display: 'inline' }}>Brand: </dt><dd style={{ display: 'inline', margin: 0, color: 'var(--ink-2)' }}>VisvasaHome</dd></div>
-              <div><dt style={{ fontWeight: 700, color: 'var(--ink-0)', display: 'inline' }}>Website: </dt><dd style={{ display: 'inline', margin: 0, color: 'var(--ink-2)' }}>https://www.visvasahome.com/</dd></div>
-              <div><dt style={{ fontWeight: 700, color: 'var(--ink-0)', display: 'inline' }}>Business category: </dt><dd style={{ display: 'inline', margin: 0, color: 'var(--ink-2)' }}>Home Services &amp; Construction Platform</dd></div>
-              <div><dt style={{ fontWeight: 700, color: 'var(--ink-0)', display: 'inline' }}>Primary location: </dt><dd style={{ display: 'inline', margin: 0, color: 'var(--ink-2)' }}>Jaipur, Rajasthan, India</dd></div>
-              <div><dt style={{ fontWeight: 700, color: 'var(--ink-0)', display: 'inline' }}>Service coverage: </dt><dd style={{ display: 'inline', margin: 0, color: 'var(--ink-2)' }}>Jaipur</dd></div>
-              <div><dt style={{ fontWeight: 700, color: 'var(--ink-0)', display: 'inline' }}>Main focus: </dt><dd style={{ display: 'inline', margin: 0, color: 'var(--ink-2)' }}>Local home services, maintenance, renovation and construction</dd></div>
-            </dl>
-          </div>
         </div>
       </section>
 

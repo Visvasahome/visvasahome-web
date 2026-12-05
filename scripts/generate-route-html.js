@@ -128,24 +128,6 @@ const coreRoutes = [
     description: 'Why stacking dusting, utensils, laundry folding, and kitchen prep into a single 60-minute booking beats juggling multiple schedules.'
   },
   {
-    path: '/blog/6',
-    canonical: '/blog/6',
-    title: 'How to Choose a Reliable Electrician in Jaipur | VisvasaHome Blog',
-    description: 'Safety checks, transparent scope, and what to look for before hiring an electrician for switchboards, MCB repairs, or appliance wiring in Jaipur.'
-  },
-  {
-    path: '/blog/7',
-    canonical: '/blog/7',
-    title: '7 Signs Your Home Needs Professional Plumbing Repairs | VisvasaHome Blog',
-    description: 'From slow bathroom drains to damp wall patches and dripping mixers, spot plumbing faults early before water damage escalates.'
-  },
-  {
-    path: '/blog/8',
-    canonical: '/blog/8',
-    title: 'AC Servicing vs AC Repair: What Does Your Home Need? | VisvasaHome Blog',
-    description: 'Understand the difference between routine AC filter/coil servicing and targeted AC repair for cooling loss or indoor water leaks.'
-  },
-  {
     path: '/about',
     canonical: '/about',
     title: 'About VisvasaHome | Trusted Home Services & Construction Platform in Jaipur',
